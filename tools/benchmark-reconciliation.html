@@ -1,0 +1,414 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark answer reconciliation</title>
+<style>
+  /* ================================================================
+     Benchmark answer reconciliation — the same medical exam question
+     published twice with two different official answers, and a reasoned
+     read of which one is right.
+
+     Sibling of benchmark-monitor.html and deliberately a separate page:
+     that one is mechanical and re-derivable by anyone, this one is a
+     judgement. Mixing them would let the monitor's "no model, no
+     judgement" claim quietly cover work that is nothing but judgement.
+     Same tokens so they read as one system.
+     ================================================================ */
+  :root {
+    --paper:#edf0f1; --surface:#fbfcfc; --surface-2:#f4f6f6; --surface-3:#eef1f2;
+    --ink:#14181b; --ink-soft:#55606a; --ink-faint:#8a949b;
+    --rule:#d2d8db; --rule-soft:#e3e7e9;
+    --slate:#2d4f63; --slate-2:#44718b; --slate-soft:rgba(45,79,99,.10);
+    --rust:#a8452a; --rust-soft:rgba(168,69,42,.10); --rust-line:rgba(168,69,42,.30);
+    --ok:#3d6b4a; --ok-soft:rgba(61,107,74,.10); --ok-line:rgba(61,107,74,.32);
+    --amber:#8a6514; --amber-soft:rgba(138,101,20,.10); --amber-line:rgba(138,101,20,.30);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --mono:"SF Mono",SFMono-Regular,ui-monospace,"DejaVu Sans Mono","Roboto Mono",Menlo,Consolas,monospace;
+    --maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:#0e1316; --surface:#161d21; --surface-2:#1b2327; --surface-3:#202a2f;
+      --ink:#e7ecee; --ink-soft:#a1acb2; --ink-faint:#6b767c;
+      --rule:#2a3439; --rule-soft:#222b30;
+      --slate:#7fb0c8; --slate-2:#9ac4d8; --slate-soft:rgba(127,176,200,.14);
+      --rust:#e4836b; --rust-soft:rgba(228,131,107,.14); --rust-line:rgba(228,131,107,.38);
+      --ok:#7fc08f; --ok-soft:rgba(127,192,143,.14); --ok-line:rgba(127,192,143,.36);
+      --amber:#d9ab52; --amber-soft:rgba(217,171,82,.14); --amber-line:rgba(217,171,82,.36);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:#0e1316; --surface:#161d21; --surface-2:#1b2327; --surface-3:#202a2f;
+    --ink:#e7ecee; --ink-soft:#a1acb2; --ink-faint:#6b767c;
+    --rule:#2a3439; --rule-soft:#222b30;
+    --slate:#7fb0c8; --slate-2:#9ac4d8; --slate-soft:rgba(127,176,200,.14);
+    --rust:#e4836b; --rust-soft:rgba(228,131,107,.14); --rust-line:rgba(228,131,107,.38);
+    --ok:#7fc08f; --ok-soft:rgba(127,192,143,.14); --ok-line:rgba(127,192,143,.36);
+    --amber:#d9ab52; --amber-soft:rgba(217,171,82,.14); --amber-line:rgba(217,171,82,.36);
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+         font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%; }
+  .wrap { max-width:var(--maxw); margin:0 auto; padding:30px 16px 70px; }
+
+  header h1 { font-family:var(--serif); font-size:1.85rem; margin:0 0 6px; font-weight:600; letter-spacing:-.01em; }
+  header .lede { color:var(--ink-soft); margin:0 0 10px; max-width:70ch; }
+  .stamp { font-family:var(--mono); font-size:.78rem; color:var(--ink-faint); margin-top:10px; }
+  .sib { font-size:.9rem; margin:14px 0 0; }
+
+  .scope { background:var(--surface-2); border:1px solid var(--rule); border-left:4px solid var(--rust);
+           border-radius:4px; padding:12px 14px; margin:20px 0 6px; color:var(--ink-soft);
+           font-size:.92rem; max-width:80ch; }
+  .scope b { color:var(--ink); }
+  .scope p { margin:0 0 8px; }
+  .scope p:last-child { margin-bottom:0; }
+
+  .totals { display:flex; flex-wrap:wrap; gap:14px; margin:22px 0 0; }
+  .tot { background:var(--surface); border:1px solid var(--rule); border-radius:5px; padding:12px 16px; min-width:142px; }
+  .tot .n { font-family:var(--mono); font-size:1.5rem; font-weight:600; display:block; }
+  .tot .k { font-size:.82rem; color:var(--ink-soft); }
+  .tot.flag .n { color:var(--rust); }
+  .tot.good .n { color:var(--ok); }
+
+  .agree { background:var(--surface); border:1px solid var(--rule); border-radius:6px;
+           padding:14px 16px; margin:22px 0 0; max-width:80ch; }
+  .agree h2 { font-family:var(--serif); font-size:1.08rem; margin:0 0 8px; font-weight:600; }
+  .agree p { margin:0 0 8px; color:var(--ink-soft); font-size:.93rem; }
+  .agree p:last-child { margin-bottom:0; }
+  .agree .fig { font-family:var(--mono); color:var(--ink); font-weight:600; }
+
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:26px 0 4px; }
+  .controls label { font-size:.82rem; color:var(--ink-faint); text-transform:uppercase;
+                    letter-spacing:.06em; margin-right:2px; }
+  select, button, input[type=search] { font:inherit; font-size:.9rem; color:var(--ink);
+    background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:6px 10px; }
+  select, button { cursor:pointer; }
+  input[type=search] { min-width:200px; }
+  button.on { background:var(--slate-soft); border-color:var(--slate); color:var(--slate); }
+  .count { font-size:.88rem; color:var(--ink-faint); margin:10px 0 0; font-family:var(--mono); }
+
+  .g { background:var(--surface); border:1px solid var(--rule); border-radius:6px; margin:12px 0; overflow:hidden; }
+  .g > .head { padding:12px 16px; cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:4px 14px; }
+  .g > .head:hover { background:var(--surface-2); }
+  .g.open > .head { background:var(--surface-3); border-bottom:1px solid var(--rule); }
+  .g .q { font-size:.97rem; }
+  .g .q::before { content:"▸ "; color:var(--ink-faint); }
+  .g.open .q::before { content:"▾ "; color:var(--slate); }
+  .g .meta { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center;
+             font-size:.83rem; color:var(--ink-faint); }
+  .g .tags { display:flex; flex-wrap:wrap; gap:6px; align-self:start; justify-self:end; }
+
+  .tag { display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.04em;
+         text-transform:uppercase; border-radius:3px; padding:2px 7px; white-space:nowrap; }
+  .tag.v-a, .tag.v-b { color:var(--ok); background:var(--ok-soft); border:1px solid var(--ok-line); }
+  .tag.v-either, .tag.v-neither, .tag.v-unanswerable {
+         color:var(--amber); background:var(--amber-soft); border:1px solid var(--amber-line); }
+  .tag.c-high { color:var(--ok); background:var(--ok-soft); border:1px solid var(--ok-line); }
+  .tag.c-medium { color:var(--ink-soft); background:var(--surface-2); border:1px solid var(--rule); }
+  .tag.c-low { color:var(--rust); background:var(--rust-soft); border:1px solid var(--rust-line); }
+  .tag.w { color:var(--slate); background:var(--slate-soft); border:1px solid var(--rule); }
+  .tag.src { color:var(--slate); background:var(--slate-soft); border:1px solid var(--slate); }
+
+  .body { padding:4px 16px 16px; }
+  .opts { list-style:none; margin:12px 0; padding:0; }
+  .opts li { border:1px solid var(--rule-soft); border-radius:4px; padding:8px 11px; margin:5px 0;
+             display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; font-size:.93rem; }
+  .opts li.keyed { border-color:var(--rust-line); background:var(--rust-soft); }
+  .opts li.won { border-color:var(--ok-line); background:var(--ok-soft); }
+  .opts .who { font-size:.74rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+               margin-left:auto; white-space:nowrap; }
+  .opts li.keyed .who { color:var(--rust); }
+  .opts li.won .who { color:var(--ok); }
+  .note { font-size:.9rem; color:var(--ink-soft); margin:10px 0; }
+  .note b { color:var(--ink); }
+  .flaw { border-left:3px solid var(--amber); background:var(--amber-soft); padding:8px 11px;
+          border-radius:3px; font-size:.9rem; margin:10px 0; }
+  .cite { border-left:3px solid var(--slate); background:var(--slate-soft); padding:8px 11px;
+          border-radius:3px; font-size:.89rem; margin:10px 0; }
+  .ids { font-family:var(--mono); font-size:.76rem; color:var(--ink-faint); word-break:break-all; margin:10px 0 0; }
+
+  .msg { padding:40px 16px; text-align:center; color:var(--ink-soft); }
+  .err { border-left:4px solid var(--rust); background:var(--rust-soft); padding:12px 14px;
+         border-radius:4px; margin:12px 0; }
+  footer { margin-top:40px; padding-top:14px; border-top:1px solid var(--rule); color:var(--ink-faint); font-size:.85rem; }
+  footer p { margin:0 0 7px; }
+  a { color:var(--slate); }
+  @media (max-width:640px) {
+    .wrap { padding:20px 14px 50px; }
+    .g > .head { grid-template-columns:1fr; }
+    .g .tags { justify-self:start; }
+    input[type=search] { min-width:0; width:100%; }
+  }
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Benchmark answer reconciliation</h1>
+  <p class="lede">MedMCQA publishes 291 medical exam questions twice or more, each time with a different
+  official answer. Both copies are in the dataset models are scored on, so one of them marks a correct
+  answer wrong. This is a read of all 291, asking which answer is actually right.</p>
+  <p class="lede">Unlike the <a href="benchmark-monitor.html">item monitor</a>, nothing here is mechanical.
+  Every verdict below is a reasoned judgement and is labelled with how much evidence stands behind it.</p>
+  <div class="stamp" id="stamp">loading…</div>
+</header>
+
+<div class="scope" id="scope"></div>
+
+<div class="totals" id="totals"></div>
+
+<section class="agree" id="agree"></section>
+
+<div class="controls">
+  <label for="q">Find</label>
+  <input type="search" id="q" placeholder="question or answer text">
+  <label for="v">Verdict</label>
+  <select id="v"><option value="">all</option></select>
+  <label for="c">Confidence</label>
+  <select id="c"><option value="">all</option></select>
+  <label for="w">Outside evidence</label>
+  <select id="w"><option value="">all</option></select>
+  <label for="s">Subject</label>
+  <select id="s"><option value="">all</option></select>
+  <button id="sourced" type="button">only the ones with a fetched source</button>
+</div>
+<p class="count" id="count"></p>
+
+<div id="out"><div class="msg">Loading the adjudication…</div></div>
+
+<footer>
+  <p>Questions and answer keys are quoted from
+  <a href="https://huggingface.co/datasets/openlifescienceai/medmcqa">openlifescienceai/medmcqa</a>, released
+  under Apache-2.0, for the purpose of reporting and correcting defects in it. The dataset is described in
+  <a href="https://proceedings.mlr.press/v174/pal22a.html">Pal, Umapathi &amp; Sankarasubbu (CHIL 2022)</a>.</p>
+  <p>Detection of the duplicate pairs, the witness search and the verdicts:
+  <a href="https://github.com/dom-martinelli/Growth-MedQA">dom-martinelli/Growth-MedQA</a>. The data behind
+  this page is <a href="data/reconciliation.json"><code>reconciliation.json</code></a>, one record per group,
+  including the item identifiers so any verdict can be traced to the rows it was read from.</p>
+  <p>These are defects in a published dataset, reported so they can be fixed. Nothing here is a claim about
+  anyone's competence or conduct, and a verdict against a published key is an argument, not a correction of
+  record.</p>
+</footer>
+</div>
+
+<script>
+const DATA = "data/reconciliation.json";
+const state = { d:null, q:"", v:"", c:"", w:"", s:"", sourced:false };
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = n => n == null ? "—" : n.toLocaleString();
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "—";
+
+// What each verdict means, spelled out rather than left as a letter. "neither"
+// is the most interesting case and the easiest to misread: both published keys
+// are wrong and the right answer is an option the question already offers.
+const VERDICT = {
+  A: "the first key",
+  B: "the second key",
+  either: "either is defensible",
+  neither: "neither key is right",
+  unanswerable: "cannot be answered",
+};
+const WITNESS = {
+  "independent exam": "a different exam keys it",
+  "derived benchmark": "only a rebuild of this dataset",
+  "same-source copy": "another copy in the same dataset",
+  "third copy, same source": "a third copy, same dataset",
+  none: "nothing outside the pair",
+  unknown: "not loaded",
+};
+
+async function load() {
+  try {
+    const r = await fetch(DATA, { cache: "no-cache" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    state.d = await r.json();
+  } catch (e) {
+    document.getElementById("out").innerHTML =
+      '<div class="err">Could not load the adjudication (' + esc(e.message) + "). " +
+      'It lives at <a href="' + DATA + '">' + DATA + "</a>.</div>";
+    document.getElementById("stamp").textContent = "";
+    return;
+  }
+  const d = state.d, c = d.counts, a = d.agreement;
+
+  document.getElementById("stamp").textContent =
+    "adjudicated " + d.analysed + "  ·  " + num(c.groups) + " groups  ·  " + num(c.items) + " items";
+
+  document.getElementById("scope").innerHTML =
+    "<p><b>Read this before quoting a verdict.</b> Of the " + num(c.groups) + " groups, <b>" +
+    num(c.sources_fetched) + "</b> had a source fetched and quoted, and <b>" +
+    num(c.witness["independent exam"] || 0) + "</b> was settled by a question set with a different author. " +
+    "For <b>" + num(c.witness["none"] || 0) + "</b> there is no outside witness at all: the verdict is one " +
+    "reader against the two published keys, and it carries a confidence label and nothing stronger.</p>" +
+    "<p><b>Some questions below are misspelled.</b> Words are missing the letters <code>rt</code>: " +
+    "artery reads as aery, heart as hea, vertically as veically. That is in the dataset as published and is " +
+    "quoted as found, not cleaned up.</p>" +
+    "<p>That gap is the finding, not a disclaimer. Reconciling a contradiction properly needs a second, " +
+    "independent exam that asks the same question, and inside one dataset there almost never is one. The " +
+    "place to find them is across benchmarks, where this same detection turns up 37,707 near-identical pairs " +
+    "whose keys disagree. None of those are adjudicated here.</p>";
+
+  const tots = [
+    [num(c.groups), "contradictions", "flag"],
+    [num(c.items), "items affected", ""],
+    [num((c.verdicts.A || 0) + (c.verdicts.B || 0)), "resolve to one key", "good"],
+    [num((c.verdicts.either || 0) + (c.verdicts.neither || 0) + (c.verdicts.unanswerable || 0)),
+      "no single right answer", ""],
+    [num(c.sources_fetched), "sources fetched", ""],
+  ];
+  document.getElementById("totals").innerHTML = tots.map(([n, k, cls]) =>
+    '<div class="tot ' + cls + '"><span class="n">' + n + '</span><span class="k">' + k + "</span></div>").join("");
+
+  // Both agreement figures, with the exclusion named. The narrower one is the
+  // flattering one, and it is flattering precisely because it drops the groups
+  // the read would not commit on, which are the hard ones.
+  document.getElementById("agree").innerHTML =
+    "<h2>How far can these verdicts be checked?</h2>" +
+    "<p>On " + num(a.with_majority) + " groups the copies and witnesses taken together point at one of the " +
+    "two keys without any input from the reader. The verdicts agree with that pointer <span class='fig'>" +
+    num(a.agree) + " of " + num(a.with_majority) + " times (" + pct(a.agree, a.with_majority) + ")</span>.</p>" +
+    "<p>Counting only the " + num(a.committed) + " of those where the read commits to one of the two keys, " +
+    "agreement is <span class='fig'>" + num(a.agree_committed) + " of " + num(a.committed) + " (" +
+    pct(a.agree_committed, a.committed) + ")</span>. The second figure is the one worth being suspicious of: " +
+    "it is higher because it drops the groups the read called undecidable, which are the hard ones.</p>" +
+    "<p>Neither figure is independent confirmation. Almost every pointer comes from another copy of the same " +
+    "dataset, so the two can agree and both still be wrong about the medicine. Treat it as a check that the " +
+    "reading is not erratic, not as evidence that it is right.</p>";
+
+  fill("v", Object.keys(c.verdicts).sort(), k => (VERDICT[k] || k) + " (" + c.verdicts[k] + ")");
+  fill("c", ["high", "medium", "low"].filter(k => c.confidence[k]), k => k + " (" + c.confidence[k] + ")");
+  fill("w", Object.keys(c.witness).sort((x, y) => c.witness[y] - c.witness[x]),
+       k => (WITNESS[k] || k) + " (" + c.witness[k] + ")");
+  fill("s", [...new Set(d.groups.map(g => g.subject))].sort(), k => k);
+
+  ["q", "v", "c", "w", "s"].forEach(id => {
+    const el = document.getElementById(id);
+    el.oninput = el.onchange = e => { state[id] = e.target.value; render(); };
+  });
+  const btn = document.getElementById("sourced");
+  btn.onclick = () => { state.sourced = !state.sourced; btn.classList.toggle("on", state.sourced); render(); };
+  render();
+}
+
+function fill(id, keys, label) {
+  const sel = document.getElementById(id);
+  keys.forEach(k => {
+    const o = document.createElement("option");
+    o.value = k; o.textContent = label(k);
+    sel.append(o);
+  });
+}
+
+function matches(g) {
+  if (state.v && g.verdict !== state.v) return false;
+  if (state.c && g.confidence !== state.c) return false;
+  if (state.w && g.witness !== state.w) return false;
+  if (state.s && g.subject !== state.s) return false;
+  if (state.sourced && !g.source) return false;
+  if (state.q) {
+    const hay = (g.question + " " + g.options.join(" ") + " " + g.key_a + " " + g.key_b).toLowerCase();
+    if (!hay.includes(state.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+function votesFor(g, i) {
+  // Kept apart on purpose: a key confirmed twice by the same dataset and a key
+  // confirmed by a different exam are not the same evidence, and the source
+  // table sums them into one tally that reads like a vote of the copies alone.
+  const parts = [];
+  if (g.copy_votes && g.copy_votes[i]) parts.push(g.copy_votes[i] + (g.copy_votes[i] > 1 ? " copies" : " copy"));
+  if (g.same_votes && g.same_votes[i]) parts.push(g.same_votes[i] + " same-dataset");
+  if (g.ind_votes && g.ind_votes[i]) parts.push(g.ind_votes[i] + " independent");
+  return parts.join(", ");
+}
+
+function card(g) {
+  const chosen = g.verdict === "A" ? g.key_a : g.verdict === "B" ? g.key_b : null;
+  const tags = [
+    '<span class="tag v-' + esc(g.verdict) + '">' + esc(VERDICT[g.verdict] || g.verdict) + "</span>",
+    '<span class="tag c-' + esc(g.confidence) + '">' + esc(g.confidence) + " confidence</span>",
+    '<span class="tag w">' + esc(WITNESS[g.witness] || g.witness) + "</span>",
+  ];
+  if (g.source) tags.push('<span class="tag src">source quoted</span>');
+
+  const opts = g.options.map(o => {
+    const isA = o === g.key_a, isB = o === g.key_b;
+    const won = chosen !== null && o === chosen;
+    const who = [];
+    if (isA) who.push("keyed, copy A");
+    if (isB) who.push("keyed, copy B");
+    if (won) who.push("← reads correct");
+    const i = isA ? 0 : isB ? 1 : -1;
+    const v = i >= 0 ? votesFor(g, i) : "";
+    return '<li class="' + (won ? "won" : (isA || isB) ? "keyed" : "") + '">' +
+           "<span>" + esc(o) + "</span>" +
+           (v ? '<span style="font-size:.8rem;color:var(--ink-faint)">' + esc(v) + "</span>" : "") +
+           (who.length ? '<span class="who">' + esc(who.join("  ")) + "</span>" : "") + "</li>";
+  }).join("");
+
+  let verdictLine;
+  if (chosen !== null) {
+    verdictLine = "<b>Reads as: " + esc(chosen) + ".</b> The other copy marks that answer wrong.";
+  } else if (g.verdict === "either") {
+    verdictLine = "<b>Both keys are defensible.</b> The question does not have one right answer as written, " +
+                  "so neither copy is wrong and both are unfair to grade on.";
+  } else if (g.verdict === "neither") {
+    verdictLine = "<b>Neither published key is right.</b> The correct answer is one of the options the question " +
+                  "already offers, and no copy keys it.";
+  } else {
+    verdictLine = "<b>Cannot be answered from what the dataset carries.</b>";
+  }
+
+  return '<section class="g" data-g="' + g.group + '">' +
+    '<div class="head" role="button" tabindex="0" aria-expanded="false">' +
+      '<div class="q">' + esc(g.question) + "</div>" +
+      '<div class="tags">' + tags.join("") + "</div>" +
+      '<div class="meta"><span>' + esc(g.subject) + "</span><span>·</span><span>" +
+        esc(g.copies) + " copies</span><span>·</span><span>" +
+        esc(g.key_a) + "  vs  " + esc(g.key_b) + "</span></div>" +
+    "</div>" +
+    '<div class="body" hidden>' +
+      "<ul class='opts'>" + opts + "</ul>" +
+      '<p class="note">' + verdictLine + "</p>" +
+      (g.flaw ? '<div class="flaw"><b>The question itself is flawed:</b> ' + esc(g.flaw) + "</div>" : "") +
+      (g.source
+        ? '<div class="cite"><b>Source checked.</b> ' + esc(g.source) +
+          (g.doi ? ' <a href="https://doi.org/' + esc(g.doi) + '">doi:' + esc(g.doi) + "</a>" : "") + "</div>"
+        : '<p class="note" style="color:var(--ink-faint)">No source was fetched for this one (' +
+          esc(g.source_search) + ").</p>") +
+      (g.ind_benchmarks && g.ind_benchmarks.length
+        ? '<p class="note">Also asked by: ' + esc(g.ind_benchmarks.join(", ")) + ".</p>" : "") +
+      '<p class="ids">group ' + g.group + " · " + esc(g.items.join(" ")) + "</p>" +
+    "</div></section>";
+}
+
+function render() {
+  const shown = state.d.groups.filter(matches);
+  document.getElementById("count").textContent =
+    shown.length === state.d.groups.length
+      ? num(shown.length) + " groups"
+      : num(shown.length) + " of " + num(state.d.groups.length) + " groups";
+
+  const out = document.getElementById("out");
+  if (!shown.length) { out.innerHTML = '<div class="msg">Nothing matches those filters.</div>'; return; }
+  out.innerHTML = shown.map(card).join("");
+
+  out.querySelectorAll(".g").forEach(sec => {
+    const head = sec.querySelector(".head");
+    const body = sec.querySelector(".body");
+    const toggle = () => {
+      body.hidden = !body.hidden;
+      sec.classList.toggle("open", !body.hidden);
+      head.setAttribute("aria-expanded", String(!body.hidden));
+    };
+    head.onclick = toggle;
+    head.onkeydown = e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    };
+  });
+}
+
+load();
+</script>

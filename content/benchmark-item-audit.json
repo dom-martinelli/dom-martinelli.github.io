@@ -47,40 +47,50 @@
   "AfriMed-QA keys 35 of its 412 pediatric multiple-choice items as a list, like 'option2,option3'. They are select-all questions rather than broken ones, and a single-answer scorer either marks them wrong, costing a model accuracy for a question nobody asked it, or drops them silently and moves the denominator. 192 of the 412 are padded out to five choices with a literal 'n/a'.",
   "92 of the 960 items in my own benchmark (9.6%) carry at least one of these defects: 74 have corrupted text, 19 are padded with a filler choice, and one is unanswerable. medmcqa::36109 offers options A, B and C as three copies of an image tag with an empty source, keyed A. The figure never reached the dataset. The item is not difficult, it is unanswerable, and it was being scored.",
   "the benchmark's own published statistics held up: all 160 confidence intervals in the supplementary table are exactly the Wilson interval for their own numerator and denominator, every accuracy matches its counts, and the prediction file and the table agree.",
-  "the first 100 rows of MedMCQA's live training split carry 15 corrupted items, one item offering the same answer twice with the key pointing at the duplicate, and one padded with a filler choice. The defects are not an artifact of my extract; they are what the dataset serves."
+  "the first 100 rows of MedMCQA's live training split carry 15 corrupted items, one item offering the same answer twice with the key pointing at the duplicate, and one padded with a filler choice. The defects are not an artifact of my extract; they are what the dataset serves.",
+  "across the whole of MedMCQA's 182,822-item training split, not just the pediatric slice, 291 questions appear two to five times with answer keys that disagree for a reason no mechanical rule explains. Reading all 291: 256 resolve to one of the two published keys, 29 are questions where either key is defensible, 5 key an answer that is wrong when the right one sits unchosen among the options the question already offers, and 1 cannot be answered because the image it refers to never reached the dataset. Every one of those is a question some model was marked wrong on for being right.",
+  "the evidence for those verdicts is thinner than the count suggests, and that is the real result. 15 of the 291 were settled by a fetched source. Exactly 1 was settled by a different exam asking the same question. For 192 there is no outside witness at all. Agreement with the pointer the data itself gives is 74 of 95 (78%), or 90% if you count only the groups where the read commits to one key, which drops the hard ones. A contradiction inside one dataset cannot be settled from inside that dataset; it needs a second question set with a different author, and the place those exist is across benchmarks."
  ],
  "so_what": [
   "a benchmark score carries two numbers that get conflated: how well the model answered, and how well the questions were written. Nine of every hundred items here were damaged, so the second number is not negligible and nobody was reporting it.",
   "the cheap checks are the ones worth having. Every finding above comes from the csv and re modules, runs in under a second, and needs no model calls, which is what lets it gate a pipeline instead of being a study of its own.",
-  "an exclusion is only legitimate if it is stated with its size and its cause. The check that matters most is not any single defect but the assertion that the number of items reported equals the number of items scored."
+  "an exclusion is only legitimate if it is stated with its size and its cause. The check that matters most is not any single defect but the assertion that the number of items reported equals the number of items scored.",
+  "the same detection run over 28 benchmarks finds 66,006 near-identical pairs across different question sets, 37,707 of them keyed differently. That is the set worth adjudicating, because a second benchmark is a second author and so is evidence in a way a second copy of the same dataset is not. The 291 here are the proof that the reading can be done and the measure of what it costs per item."
  ],
  "calls": [
   "decomposing the key conflicts instead of reporting the total. 144 is the headline number and 62 is the true one. A count that flatters the finding is worse than no finding, because the first reviewer who reads ten of them will find the typos.",
   "never letting a numeric answer be excused as a typo. '350 g' and '350 mg' are one character apart and a thousandfold apart; '14' against '4jan' is a spreadsheet eating a fraction.",
   "testing the pair rather than consulting a word list. Asking whether one string is the other with an 'rt' removed catches the pattern in words nobody thought to list, including words that were already misspelled. The hand-built list missed two of them.",
   "baselines that fail on change, not on imperfection. These defects are upstream and permanent, so asserting zero would fail by design; what must never happen is a question set changing quietly under numbers already computed from it.",
-  "asserting the join. A script that joins two sets of identifiers reports how many matched and warns when it is short, because a broken join is indistinguishable from a clean result."
+  "asserting the join. A script that joins two sets of identifiers reports how many matched and warns when it is short, because a broken join is indistinguishable from a clean result.",
+  "keeping the reconciliation on its own page instead of in the monitor. The monitor's claim is that every number on it is mechanical and anyone can re-derive it. Putting 291 judgement calls on the same page would have let that claim quietly cover work that is nothing but judgement."
  ],
  "broke": [
   "the corruption detector matched 'abo' as a corruption of 'abort' and 'pas' as a corruption of 'parts'. Both are real medical abbreviations, ABO incompatibility and the PAS stain, and every match was correctly spelled text. Reading the matched sentences rather than the counts is what exposed it.",
   "the first attempt to ask how much damage reached the scored items returned zero defects on every check, which read as a clean benchmark. The curated items are identified by row index and the raw question sets by UUID or hash, so the two share no identifier at all and every lookup missed. A dead join looks exactly like good news.",
   "the select-all detector reported 94 such items in MedQA, which is a single-answer exam. The comma it was keying on sat inside the answer text, in phrases like 'Non-enveloped with linear, double-stranded DNA'.",
-  "all three were caught by asking whether a number was plausible, not by the test suite. A suite confirms what you thought to check."
+  "all three were caught by asking whether a number was plausible, not by the test suite. A suite confirms what you thought to check.",
+  "the write-up reported 90% agreement with the data's own majority, computed over the groups where the verdict commits to one of the two keys. Over every group that has a majority it is 78%: the higher figure is higher because it excludes the ones called undecidable, which are the hard ones. The same file's tally column is described as a vote of the duplicate copies, but it sums the copies, sibling copies, and keys from other benchmarks, which is why a question with two copies can carry a tally of 2:1."
  ],
  "items": [
   "a live monitor that re-reads the published benchmarks on Hugging Face every morning and lists what is broken, with the rows it read stated for every split: [tools/benchmark-monitor.html](../tools/benchmark-monitor.html)",
+  "a reconciliation page: all 291 MedMCQA questions that carry contradictory answer keys, each with its options, both published keys, which one reads as correct, the confidence, and what evidence stands behind it: [tools/benchmark-reconciliation.html](../tools/benchmark-reconciliation.html)",
   "nine checks in `qa/dataset_checks.py`, each with its own controls, plus a report that joins them against the scored items",
   "committed baselines for six question sets, so a change upstream fails a test",
   "a test suite on this website: 227 checks over the content files and the generated html, and 203 browser tests on Chrome and mobile Safari, both running on every push. The first run found three bugs that were live: two project links resolving to a path that did not exist, and a page rendering one bullet per character because a field was written as text where a list belonged.",
   "a one-page test plan, including what is deliberately not tested and why"
  ],
  "not_shown": [
-  "the question text itself. These are redistributions of other people's datasets, so the defect counts and the item identifiers are here and the items are not."
+  "nothing is withheld on the reconciliation page: judging a contradiction means reading the question, so all 291 appear with their options and both keys. MedMCQA is Apache-2.0 and is quoted with attribution for the purpose of reporting defects in it. The other question sets are summarised by counts and item identifiers only, because nothing there needs the text to be understood."
  ],
  "links": [
   {
    "label": "open the monitor",
    "url": "../tools/benchmark-monitor.html"
+  },
+  {
+   "label": "the 291 contradictions, reconciled",
+   "url": "../tools/benchmark-reconciliation.html"
   },
   {
    "label": "the checks and what they found",

@@ -1,3 +1,4 @@
+<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmark answer reconciliation</title>
@@ -80,7 +81,8 @@
 
   .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:26px 0 4px; }
   .controls label { font-size:.82rem; color:var(--ink-faint); text-transform:uppercase;
-                    letter-spacing:.06em; margin-right:2px; }
+                    letter-spacing:.06em; }
+  .controls .pair { display:flex; gap:7px; align-items:center; }
   select, button, input[type=search] { font:inherit; font-size:.9rem; color:var(--ink);
     background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:6px 10px; }
   select, button { cursor:pointer; }
@@ -160,16 +162,16 @@
 <section class="agree" id="agree"></section>
 
 <div class="controls">
-  <label for="q">Find</label>
-  <input type="search" id="q" placeholder="question or answer text">
-  <label for="v">Verdict</label>
-  <select id="v"><option value="">all</option></select>
-  <label for="c">Confidence</label>
-  <select id="c"><option value="">all</option></select>
-  <label for="w">Outside evidence</label>
-  <select id="w"><option value="">all</option></select>
-  <label for="s">Subject</label>
-  <select id="s"><option value="">all</option></select>
+  <span class="pair"><label for="q">Find</label>
+    <input type="search" id="q" placeholder="question or answer text"></span>
+  <span class="pair"><label for="v">Verdict</label>
+    <select id="v"><option value="">all</option></select></span>
+  <span class="pair"><label for="c">Confidence</label>
+    <select id="c"><option value="">all</option></select></span>
+  <span class="pair"><label for="w">Outside evidence</label>
+    <select id="w"><option value="">all</option></select></span>
+  <span class="pair"><label for="s">Subject</label>
+    <select id="s"><option value="">all</option></select></span>
   <button id="sourced" type="button">only the ones with a fetched source</button>
 </div>
 <p class="count" id="count"></p>

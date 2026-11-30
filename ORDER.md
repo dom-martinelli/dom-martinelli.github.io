@@ -55,3 +55,5 @@ To move a card, change its `featured` number and run `python3 build.py`.
    <sub>featured 23 · in progress · 0 figures</sub>
 24. **subjectivity-codebook** — A codebook for what medical graders actually disagree about  
    <sub>featured 24 · in progress · 0 figures</sub>
+25. **healthchat-treatments** — What people actually ask an AI about when they ask about treatment  
+   <sub>featured 25 · in progress · 1 figure</sub>

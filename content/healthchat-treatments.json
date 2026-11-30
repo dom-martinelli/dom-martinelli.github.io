@@ -1,0 +1,83 @@
+{
+  "slug": "healthchat-treatments",
+  "tab": "medical-ai",
+  "title": "What people actually ask an AI about when they ask about treatment",
+  "status": "in progress",
+  "public": true,
+  "featured": 25,
+  "line": "all 10,965 HealthChat conversations read by a model: 21.7% ask about a treatment, and the single biggest category is supplements, not prescriptions",
+  "question": "Medical AI benchmarks are written by physicians imagining what a patient might ask. HealthChat-11K is 11,000 conversations where real people actually asked. What do they bring to a chatbot, and does it look anything like the benchmark?",
+  "tools": [
+    "Python",
+    "Claude Sonnet 4.6 via batched API calls",
+    "HealthChat-11K v2.1.0",
+    "pandas",
+    "matplotlib"
+  ],
+  "skills": [
+    "LLM-as-judge at corpus scale",
+    "prompt versioning with predictions written before the run",
+    "batched inference with cost control",
+    "parse assertions that catch silent loss",
+    "free-text category consolidation"
+  ],
+  "data": [
+    "HealthChat-11K v2.1.0, 10,965 conversations rebuilt from LMSYS-Chat-1M and WildChat-1M, from Kapar et al., EMNLP 2025 Findings",
+    "a keyword baseline over the 4,185 WildChat conversations and their 11,368 user turns, as a cross-check"
+  ],
+  "did": [
+    "read every one of the 10,965 conversations with Sonnet 4.6 rather than sampling: 465 batches, 6 workers, 23 minutes, $21.45 against a predicted $19.78 from the dry run.",
+    "versioned the prompt and tested version 2 on the same 50 conversations against six predictions written down before the run. All six held; three of 50 changed, all in the intended direction.",
+    "coded each conversation for whether it asks about a treatment, what the treatment is, whether the person sourced or managed it themselves, and whether the health system had failed them.",
+    "ran a keyword baseline over WildChat separately, so the model's reading could be checked against something dumb and reproducible.",
+    "consolidated 1,775 distinct free-text category strings into eleven buckets, keeping an explicit residual rather than forcing every string into a category."
+  ],
+  "found": [
+    "2,375 of 10,965 conversations ask about a treatment, 21.7%. The two source platforms agree closely despite different user bases: LMSYS 21.1%, WildChat 22.5%.",
+    "the largest single category is supplements, vitamins and herbals at 21.6% of treatment conversations, ahead of all non-psychiatric prescription medication at 18.6%.",
+    "adding the things a person can start without anyone's permission, supplements plus diet and fasting plus exercise plus alternative medicine, gets to 36.8%. People bring a chatbot the decisions they are already making alone.",
+    "the most frequently named single treatment is metformin, then fasting, creatine, sea moss, aspirin, antidepressants and berberine. A prescription diabetes drug and a seaweed supplement sit three names apart.",
+    "the two questions I most wanted answered mostly cannot be: of the 2,375, self-sourcing is clear in 298 and unclear in 2,077, and whether the system failed them is clear in 1,257 and unclear in 1,118. Most people never say where they got a treatment or how their care has gone.",
+    "the keyword baseline on WildChat flags 340 of 11,368 user turns, led by supplement, cost, alternative and peptide. It finds the same shape and about a seventh of the volume, which is roughly the cost of using a regex instead of a reader."
+  ],
+  "so_what": [
+    "the benchmark and the transcript disagree about what a patient is. A rubric written by physicians is largely about prescriptions, referral and triage; the corpus is substantially about whether to take a supplement.",
+    "that gap is not a scoring error, it is a coverage one. A model can score well on a checklist built around clinical decisions and still be doing most of its real work on a question the checklist never asks.",
+    "two thirds of the unclear answers are the honest result, not a reader failure. People do not narrate their access to care to a chatbot, which means a corpus of chat logs can say what people ask and cannot say what happened to them."
+  ],
+  "calls": [
+    "reading all 10,965 rather than sampling. At $21.45 the full corpus was affordable, and a sample would have put a confidence interval on a number whose denominator is already the whole population.",
+    "writing six predictions before running prompt version 2 and checking them after, so a prompt change could be falsified rather than justified afterwards.",
+    "keeping an 'everything else' bucket at 20.9% visible in the figure. Collapsing it into the named categories would have made supplements look larger than the data supports.",
+    "a keyword baseline alongside the model, so the expensive method has something cheap to be compared against."
+  ],
+  "broke": [
+    "the run's own assertion caught 243 of 10,965 conversations coming back unparsed, from two separate bugs. Mine: the JSON array was located with a greedy regex, and one reply ended with the model writing 'Wait, I need to fix a syntax error', so the match ran to the last bracket in that sentence. A regex cannot find a balanced array.",
+    "the model's: nine batches emitted an extra quote and comma between a value and its closing brace. That stray quote inverts the quoting for everything after it, so even a correct bracket-balancing scan never terminates. This is why the first fix recovered only one batch; the repair could not run because the array's bounds were never found.",
+    "without the assertion both bugs would have shown up as 243 conversations quietly coded 'no'."
+  ],
+  "not_shown": [
+    "no hand check of the model's labels at scale yet. Fifty were checked against predictions; 10,915 were not.",
+    "the 1,775 raw category strings are consolidated by pattern matching, which is a judgement call visible in the 20.9% residual.",
+    "no claim that these users are representative of patients. They are people who chose to ask a chatbot, which is a selected group in ways the logs cannot measure.",
+    "no participant-level content is reproduced here. Counts and categories only."
+  ],
+  "tried": "the design asked two questions beyond what people ask about: did they source the treatment themselves, and had the health system failed them. Both come back mostly unclear, and that is the result rather than a gap to fill with a better prompt. A chat log records what someone chose to type, not their situation.",
+  "figures": [
+    {
+      "file": "assets/fig/healthchat/what-people-ask-about.png",
+      "note": "**What people actually ask an AI about is mostly not a prescription.** The 2,375 of 10,965 HealthChat conversations that ask about a treatment, by kind. Red marks things a person can start without a prescription. 'everything else' is the 496 conversations whose category did not fit a bucket, kept visible rather than folded into its neighbours."
+    }
+  ],
+  "links": [
+    {
+      "label": "HealthChat-11K, the dataset",
+      "url": "https://arxiv.org/abs/2506.21532"
+    },
+    {
+      "label": "Which diseases the benchmarks test, for contrast",
+      "url": "icd-index.html"
+    }
+  ],
+  "acknowledgement": "Conversations are from HealthChat-11K (Kapar et al., \"What's Up, Doc?\", EMNLP 2025 Findings), rebuilt from LMSYS-Chat-1M and WildChat-1M under their respective licences."
+}

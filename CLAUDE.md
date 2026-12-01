@@ -90,6 +90,10 @@ page. Dominic asked for this on 26 Nov 2026.
 So: write the figure script to emit a bare image, and print the title and caption
 to stdout so they can be pasted into the card instead.
 
+Write the note as `**The headline.** then the caption.` `build.py` renders the
+leading `**bold**` as the figure's title and strips the markers out of the `alt`
+attribute, so a screen reader does not read the asterisks aloud.
+
 Render every figure and look at it before committing. Matplotlib will happily
 overlap a title with an axis label and report no error.
 

@@ -41,6 +41,24 @@ def esc(s: str) -> str:
     return html.escape(s or "", quote=True)
 
 
+BOLD = re.compile(r"\*\*(.+?)\*\*", re.S)
+
+
+def cap(s: str) -> str:
+    """A figure note, escaped, with **a leading headline** rendered bold.
+
+    The house rule is that a figure's title lives in the card text and never in
+    the PNG, so notes are written as "**Headline.** then the caption". Escaping
+    alone left the asterisks on the page.
+    """
+    return BOLD.sub(r"<strong>\1</strong>", esc(s))
+
+
+def plain(s: str) -> str:
+    """The same note with the markup removed, for an alt attribute."""
+    return esc(BOLD.sub(r"\1", s or ""))
+
+
 def load():
     site = json.loads((CONTENT / "_site.json").read_text())
     projects = []
@@ -116,7 +134,7 @@ def figure_panel(fig, depth: int, cls="panel", link=True, small=False) -> str:
         cls += " panel-dark"   # a screenshot of a dark UI, not a figure on paper
     src = f'{up}{esc(fig["file"])}'
     shown = f'{up}{esc(thumb(fig["file"]))}' if small else src
-    img = f'<img src="{shown}" alt="{esc(fig.get("note", ""))}" loading="lazy" decoding="async">'
+    img = f'<img src="{shown}" alt="{plain(fig.get("note", ""))}" loading="lazy" decoding="async">'
     # tiles are already links to the project page; everywhere else a figure
     # opens full size, in a lightbox with JS and as the raw file without
     inner = img if not link else f'<a class="zoom" href="{src}">{img}</a>'
@@ -170,7 +188,7 @@ def papers_section(live=frozenset()) -> str:
     cards = []
     for p in data.get("published", []):
         url = f"https://doi.org/{p['doi']}"
-        art = (f'<div class="panel"><img src="{esc(thumb(p["figure"]))}" alt="{esc(p["figure_note"])}" loading="lazy" decoding="async"></div>'
+        art = (f'<div class="panel"><img src="{esc(thumb(p["figure"]))}" alt="{plain(p["figure_note"])}" loading="lazy" decoding="async"></div>'
                if p.get("figure") else f'<div class="panel paper-nofig"><span class="big">{esc(p.get("stat", ""))}</span><span>{esc(p.get("stat_note", ""))}</span></div>')
         lic = f' · {esc(p["licence"])}' if p.get("licence") else ""
         # Only link a project page that actually ships; a held-back card
@@ -182,7 +200,7 @@ def papers_section(live=frozenset()) -> str:
   <div class="paper-body">
     <h3><a href="{url}">{esc(p['title'])}</a></h3>
     <p class="paper-venue">{esc(p['venue'])}, {p['year']}{lic}{proj}</p>
-    <p class="paper-note">{esc(p.get('figure_note', ''))}</p>
+    <p class="paper-note">{cap(p.get('figure_note', ''))}</p>
   </div>
 </article>""")
     drafts = "".join(f"<li><b>{esc(d['title'])}</b> &middot; {esc(d['note'])}</li>" for d in data.get("in_progress", []))
@@ -292,7 +310,7 @@ def build_project(site, p, tab_label):
         ) if v)
     figs = "".join(
         f'<figure class="fig">{figure_panel(f, depth)}'
-        f'<figcaption class="margin-note">{esc(f.get("note", ""))}</figcaption></figure>'
+        f'<figcaption class="margin-note">{cap(f.get("note", ""))}</figcaption></figure>'
         for f in (p.get("figures") or []))
     body = f"""{site_header(site, depth)}
 <main class="wrap article">
@@ -343,8 +361,8 @@ def build_gallery(site):
     for slug, items in by_slug.items():
         cards = "".join(
             f'<figure class="gcard"><div class="panel"><a class="zoom" href="{esc(i["file"])}">'
-            f'<img src="{esc(i["file"])}" alt="{esc(i["note"])}" loading="lazy"></a></div>'
-            f'<figcaption><span class="margin-note">{esc(i["note"])}</span>'
+            f'<img src="{esc(i["file"])}" alt="{plain(i["note"])}" loading="lazy"></a></div>'
+            f'<figcaption><span class="margin-note">{cap(i["note"])}</span>'
             f'<span class="gmeta mono">{esc(i["file"].split("/")[-1])} · rebuilt {esc(i["rebuilt"])}</span>'
             f'</figcaption></figure>' for i in items)
         blocks.append(

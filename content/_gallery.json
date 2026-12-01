@@ -1,6 +1,6 @@
 {
  "version": "2026-09-21 pastel-classes",
- "synced": "2026-11-25",
+ "synced": "2026-12-01",
  "figures": [
   {
    "file": "gallery/emory-pca-two-dots.png",
@@ -311,31 +311,52 @@
    "rebuilt": "2026-09-20"
   },
   {
-   "file": "assets/fig/generative-design-aae.webp",
+   "file": "assets/fig/molgen/chemical-space.png",
    "slug": "generative-design",
-   "note": "an adversarial autoencoder, one of the six model families the review covers. a discriminator pushes the encoder's latent codes toward a chosen prior, so sampling that prior gives the decoder valid starting points.",
-   "source": "assets/fig/generative-design-aae.webp",
-   "rebuilt": "2026-10-10"
+   "note": "**The model learned the distribution, not one corner of it.** The 12,000 training molecules as a density, with all 1,573 novel generated ones on top, in lipophilicity and polar surface area. Covering the distribution is what a collapsed model fails to do.",
+   "source": "assets/fig/molgen/chemical-space.png",
+   "rebuilt": "2026-11-26"
+  },
+  {
+   "file": "assets/fig/molgen/generated-grid.png",
+   "slug": "generative-design",
+   "note": "**Twelve molecules the model invented.** The most drug-like of the novel structures, with each one's QED, molecular weight and lipophilicity. None is in the training set, and none has a synthesis route or a target.",
+   "source": "assets/fig/molgen/generated-grid.png",
+   "rebuilt": "2026-11-26"
+  },
+  {
+   "file": "assets/fig/explorer/slice-heatmap.png",
+   "slug": "growth-medqa-explorer",
+   "note": "every model against every growth topic, as the gap between accuracy on that topic and the same model's accuracy on all 960 items. the z-score and percentile row is negative for all 22 models, from \u22123 to \u221230. the short-stature row, which is four times larger, is positive for almost all of them. that is the whole argument for slicing: the one task that needs a growth statistic computed is the one every model drops on, and 232 items of prose outweigh 52 items of arithmetic in the aggregate.",
+   "source": "assets/fig/explorer/slice-heatmap.png",
+   "rebuilt": "2026-12-01"
   },
   {
    "file": "assets/fig/explorer/leaderboard.png",
    "slug": "growth-medqa-explorer",
-   "note": "leaderboard: accuracy on whatever slice you have filtered to, next to the same model's accuracy on all items, with the delta and a Wilson interval. narrow the filter to a growth-specific slice and watch the order change.",
+   "note": "the leaderboard filtered to the quantitative slice (z-scores, anthropometric measurement, birth size and catch-up). accuracy on the slice sits next to the same model's accuracy on everything, with the gap and a Wilson interval. Claude Opus 4.8 is second overall and loses 8.9 points here; GPT-OSS 120B loses 7.9. a filtered score only means something next to the unfiltered one.",
    "source": "assets/fig/explorer/leaderboard.png",
-   "rebuilt": "2026-10-10"
+   "rebuilt": "2026-12-01"
   },
   {
    "file": "assets/fig/explorer/item-browser.png",
    "slug": "growth-medqa-explorer",
-   "note": "item browser: every question in the benchmark, with the full stem, all options, the correct answer marked, and the reason the item was included. paginated, with selectable columns and a detail inspector that shows identifier provenance.",
+   "note": "every question with the full stem, all options, the key marked, and the quoted evidence that put the item in the benchmark. a reader who does not trust the labels can check them one at a time, and download the filtered set as CSV.",
    "source": "assets/fig/explorer/item-browser.png",
+   "rebuilt": "2026-12-01"
+  },
+  {
+   "file": "assets/fig/sibmi/one-number-is-an-average.png",
+   "slug": "growth-medqa",
+   "note": "the way a benchmark result is normally reported: one bar per model. Kimi K2 at 92 down to Claude Sonnet 4.5 at 78, and nothing else.",
+   "source": "assets/fig/sibmi/one-number-is-an-average.png",
    "rebuilt": "2026-10-10"
   },
   {
-   "file": "assets/fig/explorer/contribute.png",
-   "slug": "growth-medqa-explorer",
-   "note": "contribute tab: three submission routes for clinicians, from a one-line scenario suggestion up to a full MCQ or a longitudinal vignette. everything lands in a review queue; nothing writes to the canonical dataset live.",
-   "source": "assets/fig/explorer/contribute.png",
+   "file": "assets/fig/sibmi/same-score-by-topic.png",
+   "slug": "growth-medqa",
+   "note": "the same eight models, same 871 items, split by growth topic. Each grey dot is one topic and the navy dot is the overall score from the bar chart above. Sonnet averages 78 and has a topic at 54. The average is the one number that describes none of them.",
+   "source": "assets/fig/sibmi/same-score-by-topic.png",
    "rebuilt": "2026-10-10"
   },
   {
@@ -491,6 +512,13 @@
    "note": "the sample patient's height and weight from the record, with flagged points marked. below, height velocity between visits: the early jumps of 48 and 23 cm a year are flagged as likely measurement artifacts, so a bad entry is caught before it reads as a growth problem.",
    "source": "assets/fig/growthradar-lite-1.png",
    "rebuilt": "2026-09-28"
+  },
+  {
+   "file": "assets/fig/healthchat/what-people-ask-about.png",
+   "slug": "healthchat-treatments",
+   "note": "**What people actually ask an AI about is mostly not a prescription.** The 2,375 of 10,965 HealthChat conversations that ask about a treatment, by kind. Red marks things a person can start without a prescription. 'everything else' is the 496 conversations whose category did not fit a bucket, kept visible rather than folded into its neighbours.",
+   "source": "assets/fig/healthchat/what-people-ask-about.png",
+   "rebuilt": "2026-11-30"
   },
   {
    "file": "assets/fig/icd-index-1.png",

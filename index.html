@@ -131,11 +131,11 @@
     <ul class="tags"><li>PubChem PUG REST</li><li>Python</li><li>STRING v12</li><li>matplotlib</li></ul>
   </div>
 </a><div class="tile">
-  <div class="panel panel-live"><a href="https://huggingface.co/spaces/dmartinelli/growth-medqa-explorer"><img src="assets/thumb/assets/fig/explorer/leaderboard.webp" alt="leaderboard: accuracy on whatever slice you have filtered to, next to the same model&#x27;s accuracy on all items, with the delta and a Wilson interval. narrow the filter to a growth-specific slice and watch the order change." loading="lazy" decoding="async"><span class="live-badge">&#9654; open the interactive version</span></a></div>
+  <div class="panel panel-live"><a href="https://huggingface.co/spaces/dmartinelli/growth-medqa-explorer"><img src="assets/thumb/assets/fig/explorer/slice-heatmap.webp" alt="every model against every growth topic, as the gap between accuracy on that topic and the same model&#x27;s accuracy on all 960 items. the z-score and percentile row is negative for all 22 models, from −3 to −30. the short-stature row, which is four times larger, is positive for almost all of them. that is the whole argument for slicing: the one task that needs a growth statistic computed is the one every model drops on, and 232 items of prose outweigh 52 items of arithmetic in the aggregate." loading="lazy" decoding="async"><span class="live-badge">&#9654; open the interactive version</span></a></div>
   <a class="tile-body" href="projects/growth-medqa-explorer.html">
     <div class="tile-top"><h3>Browse the growth-chart benchmark and compare LLMs on it</h3><span class="status status-live">live</span></div>
-    <p class="skills">interactive dashboards · making an evaluation auditable · designing a contribution path for clinicians</p>
-    <ul class="tags"><li>Streamlit</li><li>pandas</li><li>Plotly</li><li>pyarrow</li></ul>
+    <p class="skills">interactive dashboards · making an evaluation auditable · designing a contribution path for clinicians · keeping a demo alive without paying for a server</p>
+    <ul class="tags"><li>vanilla JS, no framework and no CDN</li><li>pandas</li><li>pyarrow</li><li>Hugging Face Spaces (static)</li></ul>
   </a>
 </div><div class="tile">
   <div class="panel panel-live"><a href="tools/benchmark-monitor.html"><img src="assets/thumb/assets/fig/benchmark-audit/audit-overview.webp" alt="left: the 960 items the models were graded on, with the 92 that carry a defect picked out. 74 have letters deleted inside words, 19 are padded out to five choices with a literal &#x27;n/a&#x27;, and one offers three copies of an empty image tag as its options. right: the 144 MedMCQA questions that appear twice with different answer keys, split by why they differ. Reporting 144 as the number of contradictions would have overstated it threefold." loading="lazy" decoding="async"><span class="live-badge">&#9654; open the interactive version</span></a></div>
@@ -145,7 +145,7 @@
     <ul class="tags"><li>Python (standard library only)</li><li>pytest</li><li>Playwright</li><li>GitHub Actions</li></ul>
   </a>
 </div><a class="tile" href="projects/growth-medqa.html">
-  <div class="panel"><img src="assets/fig/sibmi/one-number-is-an-average.png" alt="the way a benchmark result is normally reported: one bar per model. Kimi K2 at 92 down to Claude Sonnet 4.5 at 78, and nothing else." loading="lazy" decoding="async"></div>
+  <div class="panel"><img src="assets/thumb/assets/fig/sibmi/one-number-is-an-average.webp" alt="the way a benchmark result is normally reported: one bar per model. Kimi K2 at 92 down to Claude Sonnet 4.5 at 78, and nothing else." loading="lazy" decoding="async"></div>
   <div class="tile-body">
     <div class="tile-top"><h3>Can an LLM read a child&#x27;s growth chart? A benchmark</h3><span class="status status-in-progress">in progress</span></div>
     <p class="skills">benchmark design · LLM evaluation · annotation schema design · provenance auditing</p>
@@ -208,7 +208,7 @@
     <ul class="tags"><li>Python</li><li>PyDESeq2</li><li>scipy hierarchical clustering</li><li>scanpy</li></ul>
   </div>
 </a><a class="tile" href="projects/generative-design.html">
-  <div class="panel"><img src="assets/fig/molgen/chemical-space.png" alt="**The model learned the distribution, not one corner of it.** The 12,000 training molecules as a density, with all 1,573 novel generated ones on top, in lipophilicity and polar surface area. Covering the distribution is what a collapsed model fails to do." loading="lazy" decoding="async"></div>
+  <div class="panel"><img src="assets/thumb/assets/fig/molgen/chemical-space.webp" alt="**The model learned the distribution, not one corner of it.** The 12,000 training molecules as a density, with all 1,573 novel generated ones on top, in lipophilicity and polar surface area. Covering the distribution is what a collapsed model fails to do." loading="lazy" decoding="async"></div>
   <div class="tile-body">
     <div class="tile-top"><h3>What a generative model for drug design actually hands you</h3><span class="status status-finished">finished</span></div>
     <p class="skills">variational autoencoders · SMILES representation and its failure modes · posterior collapse and free bits · cheminformatics validity, novelty and QED</p>
@@ -236,7 +236,7 @@
     <ul class="tags"><li>Python</li><li>hand coding</li><li>HealthBench rubric corpus</li></ul>
   </div>
 </a><a class="tile" href="projects/healthchat-treatments.html">
-  <div class="panel"><img src="assets/fig/healthchat/what-people-ask-about.png" alt="**What people actually ask an AI about is mostly not a prescription.** The 2,375 of 10,965 HealthChat conversations that ask about a treatment, by kind. Red marks things a person can start without a prescription. &#x27;everything else&#x27; is the 496 conversations whose category did not fit a bucket, kept visible rather than folded into its neighbours." loading="lazy" decoding="async"></div>
+  <div class="panel"><img src="assets/thumb/assets/fig/healthchat/what-people-ask-about.webp" alt="**What people actually ask an AI about is mostly not a prescription.** The 2,375 of 10,965 HealthChat conversations that ask about a treatment, by kind. Red marks things a person can start without a prescription. &#x27;everything else&#x27; is the 496 conversations whose category did not fit a bucket, kept visible rather than folded into its neighbours." loading="lazy" decoding="async"></div>
   <div class="tile-body">
     <div class="tile-top"><h3>What people actually ask an AI about when they ask about treatment</h3><span class="status status-in-progress">in progress</span></div>
     <p class="skills">LLM-as-judge at corpus scale · prompt versioning with predictions written before the run · batched inference with cost control · parse assertions that catch silent loss</p>

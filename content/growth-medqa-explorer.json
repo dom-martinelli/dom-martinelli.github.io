@@ -3,7 +3,7 @@
   "tab": "medical-ai",
   "title": "Browse the growth-chart benchmark and compare LLMs on it",
   "status": "live",
-  "line": "a browser for the benchmark: filter to a slice, compare models on it, read the actual items, and submit your own",
+  "line": "a browser for the benchmark: filter to a slice, compare models on it, read the actual items, and send anyone a link to the slice you are arguing about",
   "question": "If a benchmark's headline finding is that one number hides the weak slices, can a reader check that for themselves instead of taking my word for it?",
   "interactive": "https://huggingface.co/spaces/dmartinelli/growth-medqa-explorer",
   "links": [
@@ -25,16 +25,16 @@
     }
   ],
   "tools": [
-    "Streamlit",
+    "vanilla JS, no framework and no CDN",
     "pandas",
-    "Plotly",
     "pyarrow",
-    "Hugging Face Spaces"
+    "Hugging Face Spaces (static)"
   ],
   "skills": [
     "interactive dashboards",
     "making an evaluation auditable",
-    "designing a contribution path for clinicians"
+    "designing a contribution path for clinicians",
+    "keeping a demo alive without paying for a server"
   ],
   "data": [
     "the frozen Growth-MedQA item set",
@@ -43,29 +43,34 @@
   ],
   "figures": [
     {
+      "file": "assets/fig/explorer/slice-heatmap.png",
+      "note": "every model against every growth topic, as the gap between accuracy on that topic and the same model's accuracy on all 960 items. the z-score and percentile row is negative for all 22 models, from −3 to −30. the short-stature row, which is four times larger, is positive for almost all of them. that is the whole argument for slicing: the one task that needs a growth statistic computed is the one every model drops on, and 232 items of prose outweigh 52 items of arithmetic in the aggregate."
+    },
+    {
       "file": "assets/fig/explorer/leaderboard.png",
-      "note": "leaderboard: accuracy on whatever slice you have filtered to, next to the same model's accuracy on all items, with the delta and a Wilson interval. narrow the filter to a growth-specific slice and watch the order change."
+      "note": "the leaderboard filtered to the quantitative slice (z-scores, anthropometric measurement, birth size and catch-up). accuracy on the slice sits next to the same model's accuracy on everything, with the gap and a Wilson interval. Claude Opus 4.8 is second overall and loses 8.9 points here; GPT-OSS 120B loses 7.9. a filtered score only means something next to the unfiltered one."
     },
     {
       "file": "assets/fig/explorer/item-browser.png",
-      "note": "item browser: every question in the benchmark, with the full stem, all options, the correct answer marked, and the reason the item was included. paginated, with selectable columns and a detail inspector that shows identifier provenance."
-    },
-    {
-      "file": "assets/fig/explorer/contribute.png",
-      "note": "contribute tab: three submission routes for clinicians, from a one-line scenario suggestion up to a full MCQ or a longitudinal vignette. everything lands in a review queue; nothing writes to the canonical dataset live."
+      "note": "every question with the full stem, all options, the key marked, and the quoted evidence that put the item in the benchmark. a reader who does not trust the labels can check them one at a time, and download the filtered set as CSV."
     }
   ],
   "calls": [
     "the delta column, not the raw accuracy, is the thing the app is built around. a filtered score only means something next to the same model's overall score.",
-    "every claim in the paper should be re-derivable from the app by a reader who does not trust me. that is why the item browser shows the inclusion reason and the identifier provenance, not just the question.",
-    "the contribute tab deliberately does not write to the dataset. submissions enter a review queue and a maintainer reviews them by hand, which is the limit of having one reviewer.",
-    "identifier columns are hidden by default and only source-grounded exact mappings get loaded. pending ontology candidates never reach the app."
+    "it is a static page now, not a server. a free Hugging Face Space that runs Streamlit is garbage-collected after 48 hours of no traffic, so anyone arriving after a quiet weekend waited through a cold start before seeing anything. a static Space has no such timer. every computation moved into the browser: the filters, the Wilson intervals, the heatmap, the error modes.",
+    "no framework and no CDN. the page has no outbound dependency, so nobody else's outage can take it down, and the whole thing is three JSON files and 23 KB of JavaScript.",
+    "the rewrite is checked against the thing it replaced rather than eyeballed. a build script recomputes every model's accuracy and Wilson interval from the parquet with pandas and from the exported JSON the way the browser does it, overall and on all 24 non-empty slices, and fails on any disagreement. flipping one correctness bit on one item out of 960 makes it exit 1, so it is a real check.",
+    "every claim in the paper should be re-derivable by a reader who does not trust me. that is why the item browser shows the quoted inclusion evidence and the identifier provenance, not just the question.",
+    "the view lives in the URL, so a slice is a link. send someone #tab=heat&heatmetric=delta instead of a screenshot and a list of clicks."
   ],
   "broke": [
-    "the slice heatmap currently renders 'no items for that slice' on both axes even with no filter applied and all items selected. caught by stepping through the live Space rather than the local test harness."
+    "the slice heatmap rendered 'no items for that slice' on both axes even with nothing filtered. caught by stepping through the live Space rather than the local harness, and fixed by the static rewrite, which recomputes the slice membership in the browser.",
+    "the Streamlit build coloured the heatmap RdYlGn, which a red-green colourblind reader cannot read at all. the static one uses the project's own diverging ramp.",
+    "a heatmap cell resting on two items looked exactly as authoritative as one resting on seventy-two. cells under ten items are now faded and dashed, and the count is in the tooltip."
   ],
   "not_shown": [
-    "the manuscript's external-comparison table against MedQA, MedMCQA and PubMedQA is not mirrored in the app"
+    "the manuscript's external-comparison table against MedQA, MedMCQA and PubMedQA is not mirrored in the app",
+    "the contribute tab used to write submissions to a private dataset repo through a token. a static page cannot hold a secret, so it opens a prefilled GitHub issue instead: public, tracked, and it gets a reply. the old Streamlit app is kept in the Space under legacy_streamlit/ as the reference implementation."
   ],
   "host_file": "",
   "public": true,

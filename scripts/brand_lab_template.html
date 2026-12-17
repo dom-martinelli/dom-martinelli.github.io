@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figure brand lab</title>
+<meta name="claude:search" content="A workbench that shows every matplotlib figure from a research portfolio side by side and recolors them live. Pick a five-color brand palette, paper and ink colors, card styling and fonts, and every figure that uses a related color follows. Includes colorblind checks, a matplotlib style preview and copyable style exports. Like a theme editor or palette lab for charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Serif+4:wght@400;600&family=Inter:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Sans+3:wght@400;600&family=DM+Sans:wght@400;600&family=Space+Grotesk:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&family=Public+Sans:wght@400;600&family=Lexend:wght@400;600&family=Schibsted+Grotesk:wght@400;700&family=Manrope:wght@400;700&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EE,#0E1113);--sf:light-dark(#FFFFFF,#161A1D);--ink:light-dark(#1B1F22,#ECEAE5);--soft:light-dark(#555C58,#B3B8B5);--line:light-dark(#D9D5CC,#2A3035);--acc:light-dark(#00756C,#7FD1C8);
+  --ground:var(--bg);--paper:#FFFFFF;--figink:#1F2328;--hf:"Newsreader";--cf:"Inter";--rad:6px;--pad:12px;--cols:3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Iowan Old Style",Newsreader,Palatino,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{padding:28px max(4vw,16px) 18px;border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+.lede{color:var(--soft);max-width:62ch;margin:10px 0 0;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-family:"Iowan Old Style",Newsreader,Georgia,serif;font-size:30px;line-height:1.1}
+.stats span{color:var(--soft);font-size:14px}
+#status{color:var(--acc);font-size:14px;margin-top:10px;min-height:1.4em}
+.lab{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.lab{grid-template-columns:360px minmax(0,1fr)}#panel{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line)}}
+#panel{background:var(--sf);padding:4px 16px 40px}
+#panel section{padding:16px 0;border-bottom:1px solid var(--line)}
+#panel h2{font-size:21px;margin-bottom:4px}
+.hint{color:var(--soft);font-size:14px;margin:2px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.row label{display:flex;align-items:center;gap:8px;font-size:15px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+.grid2 label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
+select,input[type=search],textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:44px;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+input[type=color]{width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:3px}input[type=color]::-webkit-color-swatch{border:0;border-radius:5px}
+.btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.btn.on,.btn:hover{border-color:var(--acc)}
+.btn.main{background:var(--acc);color:light-dark(#fff,#0E1113);border-color:var(--acc);font-weight:600}
+.presets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.presets button{min-height:56px;border-radius:8px;border:1px solid var(--line);background:var(--bg);text-align:left;padding:6px 10px;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.presets button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.dots{display:flex;gap:3px}.dots i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(128,128,128,.35)}
+.anc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
+.anc .nm{font-size:15px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.anc .nm button{border:0;background:none;color:var(--soft);font-size:13px;min-height:44px;padding:0 4px}
+.fams{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+.fam{display:flex;flex-direction:column;align-items:center;gap:0}
+.fam input{width:36px;height:36px}
+.fam button{border:0;background:none;color:var(--soft);font-size:13px;min-height:28px;min-width:36px;padding:0}
+.fam.ed input{border-color:var(--acc);border-width:2px}
+.fam button.on{color:var(--acc);font-weight:600}
+#specimen{width:100%;height:230px;display:block;border-radius:6px;border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+#board{background:var(--ground);padding:14px max(2vw,16px) 60px;min-height:100vh}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;flex:1 1 100%}
+.chips button{flex:none;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--sf);font-size:14px;white-space:nowrap}
+.chips button.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+#q{flex:1 1 220px}
+#shown{color:var(--soft);font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:700px){#grid{grid-template-columns:repeat(min(var(--cols),2),minmax(0,1fr))}}
+@media(max-width:440px){#grid{grid-template-columns:minmax(0,1fr)}}
+.card{margin:0;background:var(--paper);color:var(--figink);border-radius:var(--rad);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
+#grid.hair .card{border:1px solid color-mix(in srgb,var(--figink) 16%,transparent)}
+#grid.shadow .card{box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.14)}
+.card .open{all:unset;cursor:zoom-in;display:block;border-radius:calc(var(--rad)*.6);overflow:hidden}
+.card .open:focus-visible{outline:2px solid var(--acc)}
+.card canvas{display:block;width:100%;height:auto;background:var(--paper)}
+.card figcaption{display:flex;flex-direction:column;gap:4px;font-family:var(--cf),system-ui,sans-serif;font-size:14px;line-height:1.4}
+.card .hd{font-family:var(--hf),Georgia,serif;font-size:18px;line-height:1.2;font-weight:600}
+.card .hd:empty{display:none}
+.card .cp{opacity:.78;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{font-size:13px;opacity:.65;display:flex;flex-wrap:wrap;gap:4px 10px}
+.card .warn{color:#B3261E;opacity:1;font-weight:600}
+:root[data-theme=dark] .card .warn,.night .card .warn{color:#FF8A80}
+#grid.nocap figcaption{display:none}
+#grid.f-deu canvas{filter:url(#deu)}#grid.f-pro canvas{filter:url(#pro)}#grid.f-tri canvas{filter:url(#tri)}#grid.f-gray canvas{filter:grayscale(1)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);padding:0;width:min(1100px,96vw);max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dl{padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){#fd .dl{grid-template-columns:minmax(0,1fr) 280px}}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:22px}
+#fcv{width:100%;height:auto;border-radius:6px;display:block}
+.keys{display:flex;flex-direction:column;gap:8px}
+.key{display:grid;grid-template-columns:28px 18px 44px minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.key i{width:28px;height:28px;border-radius:6px;border:1px solid var(--line)}
+.key small{color:var(--soft)}
+textarea{width:100%;min-height:150px;font:13px/1.45 ui-monospace,Menlo,monospace;resize:vertical}
+.ex{display:grid;gap:6px}.ex .row{justify-content:space-between;margin:0}
+details{margin-top:14px;color:var(--soft);font-size:14px}
+details li{margin:2px 0}
+.ack{font-size:13px;color:var(--soft);max-width:80ch;margin-top:24px}
+@media(prefers-reduced-motion:no-preference){.card{transition:background .2s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="title">Every matplotlib figure on your portfolio, in one place</h1>
+  <p class="lede">Change one of the five brand colors and every figure using a related color follows. Click a figure to tune its colors one by one. Your settings stay in this browser until you reset them.</p>
+  <div class="stats" id="stats"></div>
+  <div id="status" role="status">Loading the figures…</div>
+</header>
+<main class="lab">
+<aside id="panel">
+  <section>
+    <h2>Start from a direction</h2>
+    <p class="hint">Each one rewrites the brand colors, paper, ink and fonts. Undo brings back what you had.</p>
+    <div class="presets" id="presets"></div>
+  </section>
+  <section>
+    <h2>Brand palette</h2>
+    <p class="hint">Your figures' colors are grouped under the hue they sit closest to. Change the big swatch to move the whole group; change a small one to set that color exactly. The number under a small swatch shows which figures use it.</p>
+    <div class="grid2">
+      <label>Paper (figure background)<span class="row" style="margin:0"><input type="color" id="bg" value="#FFFFFF"><button class="btn" id="bg-x">Original</button></span></label>
+      <label>Ink (text, axes, grey)<span class="row" style="margin:0"><input type="color" id="ink" value="#1F2328"><button class="btn" id="ink-x">Original</button></span></label>
+    </div>
+    <label class="grid2" style="margin-top:12px;display:block"><span style="font-size:14px;color:var(--soft)">Pull toward the brand color: <b id="pullv">60%</b> <small>(0 shifts every shade by the same amount and keeps them distinct; 100 makes them all the same color)</small></span><input type="range" id="pull" min="0" max="100" value="60"></label>
+    <div id="ancs"></div>
+  </section>
+  <section>
+    <h2>Figure cards</h2>
+    <p class="hint">How a figure sits on the page. The headline and caption come from the card text, never from the image, so their fonts are part of your brand too.</p>
+    <div class="grid2">
+      <label>Page ground<span class="row" style="margin:0"><input type="color" id="ground" value="#0E1113"><button class="btn" id="ground-x">Site</button></span></label>
+      <label>Frame<select id="frame"><option value="none">None</option><option value="hair">Hairline</option><option value="shadow">Shadow</option></select></label>
+      <label>Headline font<select id="hf"></select></label>
+      <label>Caption font<select id="cf"></select></label>
+      <label>Corner radius <b id="radv"></b><input type="range" id="rad" min="0" max="24" value="6"></label>
+      <label>Padding <b id="padv"></b><input type="range" id="pad" min="0" max="32" value="12"></label>
+      <label>Columns <b id="colsv"></b><input type="range" id="cols" min="1" max="5" value="3"></label>
+      <label>Check for<select id="check"><option value="none">Normal vision</option><option value="deu">Deuteranopia (green-blind)</option><option value="pro">Protanopia (red-blind)</option><option value="tri">Tritanopia (blue-blind)</option><option value="gray">Greyscale print</option></select></label>
+    </div>
+    <div class="row"><label><input type="checkbox" id="caps" checked style="width:22px;height:22px"> Show headlines and captions</label></div>
+  </section>
+  <section>
+    <h2>Matplotlib defaults</h2>
+    <p class="hint">Fonts, spines and grids are drawn into the PNGs, so they change on a figure's next render. This sketch shows what the exported style file will produce.</p>
+    <svg id="specimen" role="img" aria-label="Sketch of a chart in the chosen matplotlib style"></svg>
+    <div class="grid2" style="margin-top:10px">
+      <label>Font<select id="mf"></select></label>
+      <label>Base size <b id="msv"></b><input type="range" id="ms" min="9" max="16" value="11"></label>
+      <label>Spines<select id="spines"><option value="lb">Left and bottom</option><option value="b">Bottom only</option><option value="none">None</option><option value="all">Full box</option></select></label>
+      <label>Grid<select id="gridl"><option value="y">Horizontal</option><option value="both">Both</option><option value="none">None</option></select></label>
+      <label>Line width <b id="lwv"></b><input type="range" id="lw" min="1" max="4" step="0.25" value="2"></label>
+      <label>Markers<select id="mk"><option value="o">Dots</option><option value="none">None</option><option value="s">Squares</option></select></label>
+    </div>
+  </section>
+  <section>
+    <div class="actions">
+      <button class="btn" id="undo">Undo</button><button class="btn" id="redo">Redo</button>
+      <button class="btn main" id="exp">Export the brand</button><button class="btn" id="reset">Reset all</button>
+    </div>
+  </section>
+</aside>
+<section id="board" aria-label="Figures">
+  <div class="bar">
+    <div class="chips" id="chips"></div>
+    <input type="search" id="q" placeholder="Search headlines and captions" aria-label="Search figures">
+    <span id="shown"></span>
+  </div>
+  <div id="grid" class="none"></div>
+  <details id="skipped"><summary>Figures on the site that are not matplotlib, so not in this lab</summary><ul id="skl"></ul></details>
+  <p class="ack" id="ack"></p>
+</section>
+</main>
+
+<dialog id="fd" aria-labelledby="fdt">
+  <div class="dh"><h3 id="fdt"></h3><span class="row" style="margin:0"><button class="btn" id="fprev" aria-label="Previous figure">←</button><button class="btn" id="fnext" aria-label="Next figure">→</button><button class="btn" id="fclose">Close</button></span></div>
+  <div class="dl">
+    <div><canvas id="fcv"></canvas><p class="hint" id="fcap"></p></div>
+    <div>
+      <h3 style="font-size:18px;margin-bottom:8px">This figure's colors</h3>
+      <p class="hint">Original, then now. Setting one here overrides the brand for this figure only.</p>
+      <div class="keys" id="fkeys"></div>
+      <div class="row"><button class="btn" id="freset">Use the brand again</button></div>
+      <p class="hint" id="fcov"></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="xd" aria-labelledby="xdt">
+  <div class="dh"><h3 id="xdt">Export the brand</h3><button class="btn" id="xclose">Close</button></div>
+  <div class="dl" id="xbody"></div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="deu" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367 0.861 -0.228 0 0 0.280 0.673 0.047 0 0 -0.012 0.043 0.969 0 0 0 0 0 1 0"/></filter>
+  <filter id="pro" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152 1.053 -0.205 0 0 0.115 0.786 0.099 0 0 -0.004 -0.048 1.052 0 0 0 0 0 1 0"/></filter>
+  <filter id="tri" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.256 -0.077 -0.179 0 0 -0.078 0.931 0.148 0 0 0.005 0.691 0.304 0 0 0 0 0 1 0"/></filter>
+</svg>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const h2r = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const r2h = c => '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const wrap = d => ((d + 540) % 360) - 180;
+const dist = (a, b) => { const r = (a[0] + b[0]) / 2, dr = a[0] - b[0], dg = a[1] - b[1], db = a[2] - b[2]; return Math.sqrt((2 + r / 256) * dr * dr + 4 * dg * dg + (2 + (255 - r) / 256) * db * db) / 3; };
+function rgb2hsl([r, g, b]) { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2; let h = 0, s = 0;
+  if (M !== m) { const d = M - m; s = l > .5 ? d / (2 - M - m) : d / (M + m); h = M === r ? (g - b) / d + (g < b ? 6 : 0) : M === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; }
+function hsl2rgb([h, s, l]) { h = ((h % 360) + 360) % 360; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return [f(0) * 255, f(8) * 255, f(4) * 255]; }
+
+const ANCH = [['blue', '#3D7BB8'], ['red', '#C4545C'], ['teal', '#00918A'], ['gold', '#B87C14'], ['purple', '#7B62A8']].map(([n, c]) => ({ n, c, hsl: rgb2hsl(h2r(c)) }));
+const FONTS = ['Newsreader', 'Fraunces', 'Source Serif 4', 'Inter', 'IBM Plex Sans', 'Source Sans 3', 'DM Sans', 'Space Grotesk', 'Atkinson Hyperlegible', 'Public Sans', 'Lexend', 'Schibsted Grotesk', 'Manrope', 'Libre Franklin'];
+const PRESETS = {
+  published: { label: 'As published', note: 'every figure exactly as on the site' },
+  house: { label: 'Your five, enforced', note: 'figstyle.py hues, applied to all 72', anc: ['#3D7BB8', '#C4545C', '#00918A', '#B87C14', '#7B62A8'], pull: 85, bg: '#FFFFFF', ink: '#1F2328', hf: 'Newsreader', cf: 'Inter', mf: 'Inter' },
+  night: { label: 'Site at night', note: 'figures on your dark site colors', anc: ['#8FB8F0', '#F08A8A', '#7FD1C8', '#E8C170', '#B9A2F0'], pull: 70, bg: '#161A1D', ink: '#ECEAE5', ground: '#0E1113', hf: 'Newsreader', cf: 'Inter', mf: 'Inter', frame: 'hair' },
+  okabe: { label: 'Colorblind-safe', note: 'Okabe and Ito palette', anc: ['#0072B2', '#D55E00', '#009E73', '#E69F00', '#CC79A7'], pull: 85, bg: '#FFFFFF', ink: '#111111', hf: 'Source Serif 4', cf: 'Source Sans 3', mf: 'Source Sans 3' },
+  accent: { label: 'Grey and one red', note: 'one signal color, the rest neutral', anc: ['#3A4248', '#E4572E', '#7D868C', '#B4BBC0', '#5B6469'], pull: 95, bg: '#FFFFFF', ink: '#1C1F22', hf: 'Schibsted Grotesk', cf: 'Schibsted Grotesk', mf: 'Schibsted Grotesk' },
+  paper: { label: 'Paper', note: 'your site paper, deeper hues', anc: ['#2E5E8C', '#B5473A', '#2F8F83', '#C08A2E', '#6D5A9C'], pull: 80, bg: '#F5F3EE', ink: '#22282B', hf: 'Fraunces', cf: 'IBM Plex Sans', mf: 'IBM Plex Sans', frame: 'none' }
+};
+const DEF = () => ({ preset: 'published', bg: null, ink: null, anc: [null, null, null, null, null], pull: 60, fam: {}, ov: {},
+  d: { ground: null, frame: 'none', hf: 'Newsreader', cf: 'Inter', rad: 6, pad: 12, cols: 3, caps: true, check: 'none' },
+  m: { mf: 'Inter', ms: 11, spines: 'lb', grid: 'y', lw: 2, mk: 'o' }, filter: 'all', q: '' });
+const KEY = 'figure-brand-lab.v1';
+let S = DEF(), D = null, F = [], FAM = [], hist = [];
+const TW = 640;
+
+/* ---------- colour model ---------- */
+function famNew(f) {
+  if (S.fam[f]) return h2r(S.fam[f]);
+  const fm = FAM[f], A = fm.a; if (A < 0 || !S.anc[A]) return null;
+  const [h0, s0, l0] = ANCH[A].hsl, [h1, s1, l1] = rgb2hsl(h2r(S.anc[A])), [h, s, l] = fm.hsl, p = S.pull / 100;
+  const rh = h + wrap(h1 - h0), nh = rh + wrap(h1 - rh) * p;
+  const ns = clamp(s + (s1 - s0), 0, 1) * (1 - p) + s1 * p;
+  const nl = clamp(clamp(l + (l1 - l0), .04, .96) * (1 - p * .4) + l1 * p * .4, .03, .97);
+  return hsl2rgb([nh, ns, nl]);
+}
+function nodes(fig) {
+  const bg = S.bg ? h2r(S.bg) : h2r(fig.bg), ink = S.ink ? h2r(S.ink) : h2r(fig.ink), bgCh = !!S.bg, out = [];
+  const key = k => { if (out[k]) return out[k];
+    const kk = fig.keys[k], ov = S.ov[fig.i]?.[k]; let r;
+    if (ov) r = [h2r(ov), true];
+    else if (kk.p != null) { const [pc, ch] = key(kk.p); r = (ch || bgCh) ? [mix(bg, pc, kk.a), true] : [h2r(kk.c), false]; }
+    else if (kk.f != null) { const fn = famNew(kk.f); r = fn ? [fn, true] : [h2r(kk.c), false]; }
+    else r = [h2r(kk.c), false];
+    return out[k] = r; };
+  return [bg, ink, ...fig.keys.map((_, k) => key(k)[0])];
+}
+
+/* ---------- per-figure pixel model ---------- */
+function prep(fig, data) {
+  const d = data.data, n = d.length / 4, idx = new Uint16Array(n), map = new Map(), U = [];
+  for (let p = 0, o = 0; p < n; p++, o += 4) { const c = (d[o] << 16) | (d[o + 1] << 8) | d[o + 2]; let u = map.get(c);
+    if (u === undefined) { u = U.length < 65535 ? U.length : 65534; if (u === U.length) { map.set(c, u); U.push(c); } } idx[p] = u; }
+  const N = [fig.bg, fig.ink, ...fig.keys.map(k => k.c)].map(h2r), L = [];
+  for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) { const dd = N[j].map((v, q) => v - N[i][q]); L.push([i, j, dd, dd[0] ** 2 + dd[1] ** 2 + dd[2] ** 2 || 1]); }
+  const m = U.length, fi = new Uint8Array(m), fj = new Uint8Array(m), fa = new Float32Array(m), cnt = new Uint32Array(m);
+  for (let p = 0; p < n; p++) cnt[idx[p]]++;
+  let fit = 0, ink = 0; const bg = h2r(fig.bg);
+  for (let u = 0; u < m; u++) { const c = U[u], r = c >> 16, g = (c >> 8) & 255, b = c & 255; let best = 1e9, bi = 255, bj = 0, ba = 0;
+    for (const [i, j, dd, q] of L) { const A = N[i]; let a = ((r - A[0]) * dd[0] + (g - A[1]) * dd[1] + (b - A[2]) * dd[2]) / q; a = a < 0 ? 0 : a > 1 ? 1 : a;
+      const e0 = A[0] + a * dd[0] - r, e1 = A[1] + a * dd[1] - g, e2 = A[2] + a * dd[2] - b, e = e0 * e0 + e1 * e1 + e2 * e2;
+      if (e < best) { best = e; bi = i; bj = j; ba = a; } }
+    const notBg = Math.abs(r - bg[0]) + Math.abs(g - bg[1]) + Math.abs(b - bg[2]) > 12;
+    if (best < 34 * 34) { fi[u] = bi; fj[u] = bj; fa[u] = ba; if (notBg) fit += cnt[u]; } else fi[u] = 255;
+    if (notBg) ink += cnt[u]; }
+  return { idx, U, fi, fj, fa, N, cov: ink ? fit / ink : 1 };
+}
+function paint(M, cv, fig) {
+  const nn = nodes(fig), O = M.N, m = M.U.length, col = new Uint32Array(m);
+  for (let u = 0; u < m; u++) { const c = M.U[u]; let r = c >> 16, g = (c >> 8) & 255, b = c & 255;
+    if (M.fi[u] !== 255) { const i = M.fi[u], j = M.fj[u], a = M.fa[u], A = nn[i], B = nn[j], oA = O[i], oB = O[j];
+      r += (A[0] + a * (B[0] - A[0])) - (oA[0] + a * (oB[0] - oA[0]));
+      g += (A[1] + a * (B[1] - A[1])) - (oA[1] + a * (oB[1] - oA[1]));
+      b += (A[2] + a * (B[2] - A[2])) - (oA[2] + a * (oB[2] - oA[2])); }
+    col[u] = (255 << 24 | clamp(Math.round(b), 0, 255) << 16 | clamp(Math.round(g), 0, 255) << 8 | clamp(Math.round(r), 0, 255)) >>> 0; }
+  const im = new ImageData(cv.width, cv.height), v = new Uint32Array(im.data.buffer), idx = M.idx;
+  for (let p = 0; p < idx.length; p++) v[p] = col[idx[p]];
+  cv.getContext('2d').putImageData(im, 0, 0);
+  return nn;
+}
+function clashes(fig, nn) {
+  let c = 0; const K = fig.keys;
+  for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) {
+    if (K[i].p === j || K[j].p === i || K[i].p != null && K[i].p === K[j].p) continue;
+    if (dist(h2r(K[i].c), h2r(K[j].c)) >= 30 && dist(nn[i + 2], nn[j + 2]) < 22) c++; }
+  return c;
+}
+
+/* ---------- loading ---------- */
+async function load() {
+  const res = await fetch('data.json'); D = await res.json();
+  FAM = D.families.map((f, i) => { const rgb = h2r(f.c), hsl = rgb2hsl(rgb); let a = -1;
+    if (hsl[1] > .16 && hsl[2] > .08 && hsl[2] < .94) { let bd = 1e9; ANCH.forEach((A, k) => { const d = Math.abs(wrap(hsl[0] - A.hsl[0])); if (d < bd) { bd = d; a = k; } }); }
+    return { ...f, i, rgb, hsl, a, figs: [] }; });
+  D.figures.forEach(f => f.keys.forEach(k => { if (k.f != null && !FAM[k.f].figs.includes(f.i)) FAM[k.f].figs.push(f.i); }));
+  const projects = [...new Set(D.figures.map(f => f.slug))];
+  $('#title').textContent = `Your ${D.figures.length} figures use ${D.families.length} different colors. A brand needs about five.`;
+  $('#stats').innerHTML = [[D.figures.length, 'matplotlib figures'], [projects.length, 'projects'], [D.families.length, 'color families'], [5, 'hues in figstyle.py']]
+    .map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#chips').innerHTML = `<button data-p="all">All projects</button>` + projects.map(p => `<button data-p="${esc(p)}">${esc(D.figures.find(f => f.slug === p).project)}</button>`).join('');
+  $('#skl').innerHTML = D.skipped.map(s => `<li>${esc(s.slug)}: ${esc(s.src)}</li>`).join('');
+  const acks = [...new Set(D.figures.map(f => f.ack).filter(Boolean))];
+  $('#ack').textContent = acks.join(' ');
+  $('#grid').innerHTML = D.figures.map(f => `<figure class="card" data-i="${f.i}"><button class="open" aria-label="Open ${esc(f.head || f.project)}"><canvas width="${TW}" height="${Math.round(f.h * TW / f.w)}"></canvas></button>
+    <figcaption><span class="hd">${esc(f.head)}</span><span class="cp">${esc(f.cap)}</span><span class="meta"><span>${esc(f.project)}</span><span class="cl"></span></span></figcaption></figure>`).join('');
+  F = D.figures.map(f => ({ fig: f, card: document.querySelector(`.card[data-i="${f.i}"]`), M: null, dirty: true }));
+  F.forEach(x => x.cv = x.card.querySelector('canvas'));
+  renderAnchors(); apply(false);
+  let done = 0; const q = [...F];
+  const work = async () => { while (q.length) { const x = q.shift();
+    try { const b = await (await fetch(`f/${x.fig.i}.png`)).blob(); x.bmp = await createImageBitmap(b);
+      const ctx = x.cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(x.bmp, 0, 0, x.cv.width, x.cv.height);
+      x.M = prep(x.fig, ctx.getImageData(0, 0, x.cv.width, x.cv.height)); x.dirty = true; paintOne(x);
+    } catch (e) { x.err = String(e); }
+    $('#status').textContent = ++done < F.length ? `Loaded ${done} of ${F.length} figures` : ''; } };
+  await Promise.all([work(), work(), work(), work()]);
+}
+
+/* ---------- rendering ---------- */
+function visible(x) { const f = x.fig, t = S.q.toLowerCase();
+  if (S.filter.startsWith('fam:')) { if (!FAM[+S.filter.slice(4)].figs.includes(f.i)) return false; }
+  else if (S.filter !== 'all' && f.slug !== S.filter) return false;
+  return !t || (f.head + ' ' + f.cap + ' ' + f.project).toLowerCase().includes(t); }
+function paintOne(x) { if (!x.M) return; const nn = paint(x.M, x.cv, x.fig); x.dirty = false;
+  const c = clashes(x.fig, nn), cov = x.M.cov;
+  x.card.querySelector('.cl').innerHTML = (c ? `<span class="warn">${c} color pair${c > 1 ? 's' : ''} now look alike</span>` : '') + (cov < .8 ? `<span title="Smooth color scales recolor only partly">${Math.round(cov * 100)}% recolorable</span>` : ''); }
+let raf = 0;
+function schedule() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; let n = 0;
+  F.forEach(x => { const v = visible(x); x.card.hidden = !v; if (v) { n++; paintOne(x); } else x.dirty = true; });
+  $('#shown').textContent = `${n} shown`; if ($('#fd').open) paintFocus(); }); }
+
+function renderAnchors() {
+  $('#ancs').innerHTML = ANCH.map((A, k) => { const fs = FAM.filter(f => f.a === k);
+    return `<div class="anc"><input type="color" id="a${k}" value="${S.anc[k] || A.c}" aria-label="${A.n} brand color"><div class="nm"><span>${A.n[0].toUpperCase() + A.n.slice(1)} <small style="color:var(--soft)">${fs.length} shades</small></span><button data-ax="${k}">Original</button></div>
+      <div class="fams">${fs.map(famChip).join('')}</div></div>`; }).join('') +
+    `<div class="anc"><span></span><div class="nm"><span>Near-neutral <small style="color:var(--soft)">follow only their own swatch</small></span></div><div class="fams">${FAM.filter(f => f.a < 0).map(famChip).join('')}</div></div>`;
+}
+function famChip(f) { const cur = S.fam[f.i] || r2h(famNew(f.i) || f.rgb);
+  return `<span class="fam${S.fam[f.i] ? ' ed' : ''}"><input type="color" data-fam="${f.i}" value="${cur}" aria-label="Color family ${f.c}, in ${f.figs.length} figures"><button data-ff="${f.i}" class="${S.filter === 'fam:' + f.i ? 'on' : ''}" aria-label="Show the ${f.figs.length} figures using ${f.c}">${f.figs.length}</button></span>`; }
+
+function apply(push = true) {
+  const r = document.documentElement.style, d = S.d;
+  const paper = S.bg || '#FFFFFF', ink = S.ink || '#1F2328';
+  r.setProperty('--paper', paper); r.setProperty('--figink', ink);
+  if (d.ground) r.setProperty('--ground', d.ground); else r.removeProperty('--ground');
+  r.setProperty('--hf', `"${d.hf}"`); r.setProperty('--cf', `"${d.cf}"`);
+  r.setProperty('--rad', d.rad + 'px'); r.setProperty('--pad', d.pad + 'px'); r.setProperty('--cols', d.cols);
+  $('#grid').className = `${d.frame} ${d.caps ? '' : 'nocap'} f-${d.check}`;
+  $('#bg').value = paper; $('#ink').value = ink; $('#ground').value = d.ground || getComputedStyle(document.body).backgroundColor.replace(/rgb\((\d+), (\d+), (\d+)\)/, (_, a, b, c) => r2h([+a, +b, +c]));
+  ['frame', 'hf', 'cf', 'rad', 'pad', 'cols', 'check'].forEach(k => $('#' + k).value = d[k]); $('#caps').checked = d.caps;
+  $('#radv').textContent = d.rad + 'px'; $('#padv').textContent = d.pad + 'px'; $('#colsv').textContent = d.cols;
+  $('#pull').value = S.pull; $('#pullv').textContent = S.pull + '%';
+  const m = S.m; ['mf', 'ms', 'spines', 'lw', 'mk'].forEach(k => $('#' + k).value = m[k]); $('#gridl').value = m.grid;
+  $('#msv').textContent = m.ms + 'pt'; $('#lwv').textContent = m.lw;
+  ANCH.forEach((A, k) => { const el = $('#a' + k); if (el) el.value = S.anc[k] || A.c; });
+  document.querySelectorAll('[data-fam]').forEach(el => { const f = +el.dataset.fam; el.value = S.fam[f] || r2h(famNew(f) || FAM[f].rgb); el.parentNode.classList.toggle('ed', !!S.fam[f]); });
+  document.querySelectorAll('[data-ff]').forEach(el => el.classList.toggle('on', S.filter === 'fam:' + el.dataset.ff));
+  document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('on', b.dataset.p === S.filter));
+  document.querySelectorAll('#presets button').forEach(b => b.classList.toggle('on', b.dataset.k === S.preset));
+  $('#q').value = S.q;
+  drawSpecimen(); schedule();
+  if (push) commit();
+}
+let ct = 0, pos = 0;
+function flush() { clearTimeout(ct); ct = 0; const j = JSON.stringify(S); if (hist[pos] !== j) { hist = hist.slice(0, pos + 1); hist.push(j); if (hist.length > 80) hist.shift(); pos = hist.length - 1; } save(); }
+function commit() { clearTimeout(ct); ct = setTimeout(flush, 350); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ---------- matplotlib specimen ---------- */
+function cycle() { return ANCH.map((A, k) => S.anc[k] || A.c); }
+function drawSpecimen() {
+  const sv = $('#specimen'), W = sv.clientWidth || 320, H = 230, m = S.m, bg = S.bg || '#FFFFFF', ink = S.ink || '#1F2328';
+  const soft = r2h(mix(h2r(ink), h2r(bg), .45)), gridc = r2h(mix(h2r(ink), h2r(bg), .86)), fs = m.ms * 1.15;
+  const L = 44, R = W - 12, T = 14, B = H - 38, xs = i => L + (R - L) * i / 9, ys = v => B - (B - T) * v / 100;
+  const ser = [[20, 28, 35, 41, 50, 58, 63, 70, 74, 80], [48, 46, 52, 50, 55, 53, 57, 56, 60, 58], [70, 64, 60, 55, 50, 47, 42, 40, 36, 33], [10, 14, 22, 26, 30, 38, 41, 47, 52, 55], [35, 38, 33, 40, 37, 44, 41, 46, 43, 49]];
+  const C = cycle(); let s = `<rect width="${W}" height="${H}" fill="${bg}"/>`;
+  [0, 25, 50, 75, 100].forEach(v => { if (m.grid !== 'none') s += `<line x1="${L}" x2="${R}" y1="${ys(v)}" y2="${ys(v)}" stroke="${gridc}" stroke-width="1"/>`;
+    s += `<text x="${L - 6}" y="${ys(v) + fs * .35}" text-anchor="end" fill="${soft}" font-size="${fs}">${v}</text>`; });
+  for (let i = 0; i < 10; i += 3) { if (m.grid === 'both') s += `<line y1="${T}" y2="${B}" x1="${xs(i)}" x2="${xs(i)}" stroke="${gridc}"/>`;
+    s += `<text x="${xs(i)}" y="${B + fs + 4}" text-anchor="middle" fill="${soft}" font-size="${fs}">${i * 4}</text>`; }
+  s += `<path d="M${xs(0)},${B} ${ser[0].map((v, i) => `L${xs(i)},${ys(v)}`).join(' ')} L${xs(9)},${B}Z" fill="${C[0]}" opacity=".14"/>`;
+  ser.forEach((d, k) => { s += `<polyline fill="none" stroke="${C[k]}" stroke-width="${m.lw}" stroke-linejoin="round" points="${d.map((v, i) => `${xs(i)},${ys(v)}`).join(' ')}"/>`;
+    if (m.mk !== 'none') d.forEach((v, i) => { if (i % 3) return; const r = m.lw * 1.6 + 1.5; s += m.mk === 'o' ? `<circle cx="${xs(i)}" cy="${ys(v)}" r="${r}" fill="${C[k]}"/>` : `<rect x="${xs(i) - r}" y="${ys(v) - r}" width="${2 * r}" height="${2 * r}" fill="${C[k]}"/>`; }); });
+  const sp = { lb: ['l', 'b'], b: ['b'], none: [], all: ['l', 'b', 't', 'r'] }[m.spines], ln = (a, b2, c, d) => `<line x1="${a}" y1="${b2}" x2="${c}" y2="${d}" stroke="${soft}" stroke-width="1"/>`;
+  if (sp.includes('l')) s += ln(L, T, L, B); if (sp.includes('b')) s += ln(L, B, R, B); if (sp.includes('t')) s += ln(L, T, R, T); if (sp.includes('r')) s += ln(R, T, R, B);
+  s += `<text x="${(L + R) / 2}" y="${H - 6}" text-anchor="middle" fill="${ink}" font-size="${fs}">Weeks</text>`;
+  sv.setAttribute('viewBox', `0 0 ${W} ${H}`); sv.style.fontFamily = `"${m.mf}",sans-serif`; sv.innerHTML = s;
+}
+
+/* ---------- focus view ---------- */
+let cur = -1, FM = null;
+async function openFocus(i) {
+  cur = i; const x = F[i], fig = x.fig, cv = $('#fcv');
+  $('#fdt').textContent = fig.head || fig.project; $('#fcap').textContent = `${fig.project}. ${fig.cap}`;
+  cv.width = fig.w; cv.height = fig.h; FM = null;
+  if (!$('#fd').open) $('#fd').showModal();
+  if (!x.bmp) { $('#fcov').textContent = 'Still loading this figure…'; return; }
+  const ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(x.bmp, 0, 0);
+  FM = prep(fig, ctx.getImageData(0, 0, fig.w, fig.h)); paintFocus();
+}
+function paintFocus() {
+  if (!FM) return; const fig = F[cur].fig, nn = paint(FM, $('#fcv'), fig);
+  const row = (o, n, label, id, sub) => `<div class="key"><i style="background:${o}"></i><span aria-hidden="true">→</span><input type="color" ${id} value="${r2h(n)}" aria-label="${esc(label)}"><span>${esc(label)}<br><small>${esc(sub)}</small></span></div>`;
+  const share = k => (100 * k.n / (fig.w * fig.h)).toFixed(1) + '% of pixels';
+  $('#fkeys').innerHTML = row(fig.bg, nn[0], 'Paper', 'data-g="bg"', 'set in Brand palette') + row(fig.ink, nn[1], 'Ink', 'data-g="ink"', 'set in Brand palette') +
+    fig.keys.map((k, j) => row(k.c, nn[j + 2], k.c, `data-k="${j}"`, (S.ov[fig.i]?.[j] ? 'set here, ' : '') + (k.p != null ? `light shade of ${fig.keys[k.p].c}` : k.f != null ? `${FAM[k.f].a >= 0 ? ANCH[FAM[k.f].a].n : 'neutral'} group` : '') + ', ' + share(k))).join('') ||
+    '<p class="hint">No flat colors found; only paper and ink change.</p>';
+  const c = clashes(fig, nn);
+  $('#fcov').textContent = `${Math.round(FM.cov * 100)}% of the non-background pixels follow the palette.` + (FM.cov < .8 ? ' The rest is a smooth color scale, which keeps its original colors.' : '') + (c ? ` ${c} pair${c > 1 ? 's' : ''} of colors that used to differ now look alike.` : '');
+}
+
+/* ---------- export ---------- */
+function exportText() {
+  const C = cycle(), bg = S.bg || '#FFFFFF', ink = S.ink || '#1F2328', m = S.m, day = new Date(), date = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+  const nh = h => h.slice(1), soft = r2h(mix(h2r(ink), h2r(bg), .45)), gridc = r2h(mix(h2r(ink), h2r(bg), .86));
+  const sp = { lb: ['left', 'bottom'], b: ['bottom'], none: [], all: ['left', 'bottom', 'top', 'right'] }[m.spines];
+  const style = `# brand.mplstyle, from the Figure brand lab, ${date}
+# use: plt.style.use("brand.mplstyle")
+axes.prop_cycle: cycler('color', [${C.map(c => `'${nh(c)}'`).join(', ')}])
+figure.facecolor: ${nh(bg)}
+axes.facecolor: ${nh(bg)}
+savefig.facecolor: ${nh(bg)}
+text.color: ${nh(ink)}
+axes.labelcolor: ${nh(ink)}
+axes.edgecolor: ${nh(soft)}
+xtick.color: ${nh(soft)}
+ytick.color: ${nh(soft)}
+font.family: sans-serif
+font.sans-serif: ${m.mf}, DejaVu Sans
+font.size: ${m.ms}
+${['left', 'bottom', 'top', 'right'].map(s => `axes.spines.${s}: ${sp.includes(s)}`).join('\n')}
+axes.grid: ${m.grid !== 'none'}
+axes.grid.axis: ${m.grid === 'both' ? 'both' : 'y'}
+grid.color: ${nh(gridc)}
+grid.linewidth: 0.8
+lines.linewidth: ${m.lw}
+lines.marker: ${m.mk === 'none' ? 'None' : m.mk}
+lines.markersize: ${(m.lw * 2.4 + 2).toFixed(1)}
+axes.titlesize: ${m.ms + 2}
+axes.labelsize: ${m.ms}`;
+  const py = `# figstyle.py palette, from the Figure brand lab, ${date}
+BLUE, RED, TEAL, GOLD, PURPLE = ${C.map(c => `"${c}"`).join(', ')}
+PAPER, INK = "${bg}", "${ink}"
+SERIES = [BLUE, RED, TEAL, GOLD, PURPLE]
+FONT = "${m.mf}"   # install it locally before rendering, or matplotlib falls back to DejaVu Sans`;
+  const swaps = {};
+  F.forEach(x => { const f = x.fig, nn = nodes(f), s = {};
+    if (S.bg && S.bg !== f.bg) s[f.bg] = S.bg; if (S.ink && S.ink !== f.ink) s[f.ink] = S.ink;
+    f.keys.forEach((k, j) => { const n = r2h(nn[j + 2]); if (n !== k.c) s[k.c] = n; });
+    if (Object.keys(s).length) swaps[f.src] = s; });
+  return { style, py, swaps: JSON.stringify(swaps, null, 1), state: JSON.stringify(S) };
+}
+function openExport() {
+  const t = exportText(), blk = (id, title, sub, v) => `<div class="ex"><div class="row"><b>${title}</b><button class="btn" data-copy="${id}">Copy</button></div><span class="hint" style="margin:0">${sub}</span><textarea id="${id}" readonly>${esc(v)}</textarea></div>`;
+  $('#xbody').innerHTML = blk('x1', 'Matplotlib style file', 'Save as brand.mplstyle. Fonts, spines and grids reach a figure on its next render.', t.style) +
+    blk('x2', 'figstyle.py palette', 'The five hues, paper and ink, for the house style module in patient-innovation-index.', t.py) +
+    blk('x3', 'Color swaps per figure', 'Old hex to new hex for each PNG, keyed by its path on the site. render_palettes.py swaps hex literals in figure scripts, so this is its input.', t.swaps) +
+    blk('x4', 'This whole setup', 'Paste it into a chat to have Claude apply it, or paste it below to restore it here later.', t.state) +
+    `<div class="ex"><b>Restore a setup</b><textarea id="x5" placeholder="Paste a setup copied from this page"></textarea><div class="row"><button class="btn" id="x5b">Load it</button><span class="hint" id="x5m" style="margin:0"></span></div></div>`;
+  $('#xd').showModal();
+}
+
+/* ---------- events ---------- */
+$('#presets').innerHTML = Object.entries(PRESETS).map(([k, p]) => `<button data-k="${k}"><span>${p.label}</span><span class="dots">${(p.anc || ANCH.map(a => a.c)).map(c => `<i style="background:${c}"></i>`).join('')}<i style="background:${p.bg || '#FFFFFF'}"></i></span><small style="color:var(--soft)">${p.note}</small></button>`).join('');
+['hf', 'cf', 'mf'].forEach(id => $('#' + id).innerHTML = FONTS.map(f => `<option style="font-family:'${f}'">${f}</option>`).join(''));
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.k) { const p = PRESETS[t.dataset.k], n = DEF(); n.filter = S.filter; n.q = S.q; n.d.cols = S.d.cols; n.d.check = S.d.check; n.d.caps = S.d.caps; n.preset = t.dataset.k;
+    if (p.anc) { n.anc = [...p.anc]; n.pull = p.pull; n.bg = p.bg; n.ink = p.ink; n.d.ground = p.ground || null; n.d.hf = p.hf; n.d.cf = p.cf; n.m.mf = p.mf; if (p.frame) n.d.frame = p.frame; }
+    S = n; apply(); }
+  else if (t.dataset.p) { S.filter = t.dataset.p; apply(); }
+  else if (t.dataset.ff) { S.filter = S.filter === 'fam:' + t.dataset.ff ? 'all' : 'fam:' + t.dataset.ff; apply(); }
+  else if (t.dataset.ax) { S.anc[+t.dataset.ax] = null; S.preset = ''; apply(); }
+  else if (t.classList.contains('open')) openFocus(+t.closest('.card').dataset.i);
+  else if (t.dataset.copy) { const v = $('#' + t.dataset.copy).value; navigator.clipboard?.writeText(v).then(() => { t.textContent = 'Copied'; setTimeout(() => t.textContent = 'Copy', 1500); }, () => { $('#' + t.dataset.copy).select(); t.textContent = 'Press Cmd+C'; }); }
+  else if (t.id === 'x5b') { try { const o = JSON.parse($('#x5').value); if (!o || !o.d || !o.m) throw 0; S = { ...DEF(), ...o, d: { ...DEF().d, ...o.d }, m: { ...DEF().m, ...o.m } }; apply(); $('#x5m').textContent = 'Loaded.'; } catch (err) { $('#x5m').textContent = 'That is not a setup from this page.'; } }
+  const act = { 'bg-x': () => S.bg = null, 'ink-x': () => S.ink = null, 'ground-x': () => S.d.ground = null, reset: () => S = DEF(), undo: () => step(-1), redo: () => step(1),
+    exp: openExport, xclose: () => $('#xd').close(), fclose: () => $('#fd').close(), fprev: () => nav(-1), fnext: () => nav(1),
+    freset: () => { delete S.ov[F[cur].fig.i]; apply(); } }[t.id];
+  if (act) { const r = act(); if (['bg-x', 'ink-x', 'ground-x', 'reset'].includes(t.id)) apply(); }
+});
+function nav(d) { const vis = F.filter(visible).map(x => x.fig.i); if (!vis.length) return; const k = vis.indexOf(cur); openFocus(vis[(k + d + vis.length) % vis.length]); }
+function step(d) { flush(); const n = pos + d; if (n < 0 || n >= hist.length) return; pos = n; S = JSON.parse(hist[pos]); apply(false); save(); }
+document.addEventListener('input', e => {
+  const t = e.target, v = t.value;
+  if (t.dataset.fam != null) { S.fam[+t.dataset.fam] = v.toUpperCase(); S.preset = ''; t.parentNode.classList.add('ed'); schedule(); commit(); return; }
+  if (t.dataset.k != null) { const i = F[cur].fig.i; (S.ov[i] ||= {})[+t.dataset.k] = v.toUpperCase(); schedule(); commit(); return; }
+  if (t.dataset.g) { S[t.dataset.g] = v.toUpperCase(); S.preset = ''; apply(); return; }
+  const id = t.id;
+  if (/^a\d$/.test(id)) { S.anc[+id[1]] = v.toUpperCase(); S.preset = ''; }
+  else if (id === 'bg' || id === 'ink') { S[id] = v.toUpperCase(); S.preset = ''; }
+  else if (id === 'pull') S.pull = +v;
+  else if (id === 'ground') S.d.ground = v;
+  else if (['frame', 'hf', 'cf', 'check'].includes(id)) S.d[id] = v;
+  else if (['rad', 'pad', 'cols'].includes(id)) S.d[id] = +v;
+  else if (id === 'caps') S.d.caps = t.checked;
+  else if (['mf', 'spines', 'mk'].includes(id)) S.m[id] = v;
+  else if (id === 'gridl') S.m.grid = v;
+  else if (['ms', 'lw'].includes(id)) S.m[id] = +v;
+  else if (id === 'q') S.q = v;
+  else return;
+  apply();
+});
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !/TEXTAREA|INPUT/.test(document.activeElement.tagName)) { e.preventDefault(); step(e.shiftKey ? 1 : -1); }
+  if ($('#fd').open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); nav(e.key === 'ArrowRight' ? 1 : -1); }
+});
+addEventListener('claude:export', e => e.detail.setRows('#grid', F.map(x => ({ Project: x.fig.project, Headline: x.fig.head, File: x.fig.src, 'Colors now': nodes(x.fig).map(r2h).join(' ') }))));
+const specRO = new ResizeObserver(drawSpecimen); specRO.observe($('#specimen'));
+
+function start(saved) {
+  let s = saved && saved.d ? saved : null;
+  if (!s) { try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
+  if (s && s.d && s.m) S = { ...DEF(), ...s, d: { ...DEF().d, ...s.d }, m: { ...DEF().m, ...s.m } };
+  hist = [JSON.stringify(S)]; pos = 0;
+  load().catch(err => { $('#status').textContent = 'Could not load the figures: ' + err; });
+}
+window.claude?.hot?.snapshot?.(() => S);
+const hot = window.claude?.hot;
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>

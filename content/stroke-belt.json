@@ -69,7 +69,7 @@
   "tried": "first version was Chicago tracts with HOLC redlining grades. too few tracts survived cleaning, so the team moved to Stroke Belt states and dropped the redlining layer.",
   "not_shown": [
     "four-person INFO 2950 group project; the decisions above are the team's",
-    "numbers here are from `phase4 submission.ipynb`, the submitted version. An earlier draft carried a different obesity coefficient because it still included smoking, which is collinear with obesity; that model was dropped, not reported.",
+    "the two regression results are from `phase4 submission.ipynb`, the submitted version; the 2019-to-2021 insurance result was run earlier and stayed in `phase2 copy.ipynb`. An earlier draft carried a different obesity coefficient because it still included smoking, which is collinear with obesity; that model was dropped, not reported.",
     "no causal claim. These are area-level associations across tracts, and nothing here follows a person."
   ],
   "found": [

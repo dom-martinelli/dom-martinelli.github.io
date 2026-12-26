@@ -1,0 +1,12 @@
+#!/bin/bash
+# Refresh tools/patient-research.html: test the rules, fetch new PubMed records, merge them into papers.json.
+# Goes back 30 days before the last update, so a skipped week is caught up. Full rebuild: ./update.sh 2000-01-01
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 test_rules.py
+since=$(python3 -c "
+import datetime, json
+last = json.load(open('../../tools/data/patient-research/papers.json'))['about']['updated']
+print((datetime.date.today() - datetime.date.fromisoformat(last)).days + 30)")
+python3 fetch.py "${1:-$since}"
+python3 rules.py

@@ -9,3 +9,4 @@ tests/blob-report/
 __pycache__/
 .pytest_cache/
 _preview/
+scripts/patient_research/raw.json

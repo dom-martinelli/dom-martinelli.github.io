@@ -137,7 +137,7 @@ test.describe("internal links", () => {
     // a defect in the markup the browser is handed. Checked against the page
     // with script and style blocks removed, so the tools' own javascript does
     // not count against it.
-    const pages = ["/index.html", "/gallery.html", "/tools/fda-ai-devices.html", "/tools/stroke-belt-flows.html"];
+    const pages = ["/index.html", "/gallery.html", "/tools/fda-ai-devices.html", "/tools/stroke-belt-flows.html", "/tools/patient-research.html"];
     const offenders = [];
     for (const p of pages) {
       const res = await request.get(p);

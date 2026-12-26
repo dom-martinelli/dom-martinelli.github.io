@@ -1,0 +1,33 @@
+"""python3 test_rules.py . Every line is real wording from PubMed (names removed)."""
+from rules import judge, kind
+from selfsaid import check
+
+CASES = {
+ "patient": ["Patient author", "Patient, Partner, UK", "MG Patient Author, London, UK", "Patient/patient advocate author - Vancouver (Canada)", "Patient and caregiver partner",
+   "Outcome Measures in Rheumatology (OMERACT) Patient Research Partner, Bristol", "Person with Lived Experience, Canada", "Expert by Experience, Leeds, UK", "Parent Representative",
+   "Former ICU patient and PPI contributor, Galway", "Susan G. Komen Research Advocate, Birmingham, AL", "Patient Partner Platform, CanVECTOR, Canada", "Independent Patient Research Advocate, CA",
+   "RECOVER Patient, Caregiver, or Community Representative, USA", "Not applicable (patient representative)", "Expert patient, Chicago, IL", "Person with Long COVID, Public Health, UK", "Person With Lived Experience (PWLE), Centre for Outcomes Research", "Expert patient, Lyon, France"],
+ "group": ["Survivor Corps, Washington, DC", "Long COVID Scotland, Aberdeen, UK", "Association #ApresJ20 Covid Long France, Lucé", "Toronto and District Multiple Myeloma Support Group", "Unique - Rare Chromosome Disorder Support Group, Oxted, UK",
+   "Leukemia Patient Advocates Foundation (LePAF) Bern", "Nottingham Support Group for Carers of Children with Eczema", "Patient-Led Research Collaborative, Washington, DC", "Patient Advocate Foundation, Hampton, VA", "EURORDIS - Rare Diseases Europe, Paris", "Dutch FD/MAS Patients Association",
+   "Ottawa Scleroderma Support Group, Ottawa", "European Patient Advocacy Group (ePAG)", "Open Medicine Foundation, Agoura Hills", "Italian Patient's Organization for ARM (AIMAR)", "European Patients Forum, Brussels", "InterConnect Support Group, Chicago, Illinois"],
+ "public": ["Public Contributor, London, UK", "Patient and Public Involvement Representative, Sheffield", "Consumer Representative, Melbourne", "Citizen Scientist, Washington, UK", "PPIE Group, University of Southampton"],
+ None: ["Centre for Childhood Cancer Survivor Studies, University of Birmingham", "Eating Disorder Support Group, Hospital das Clinicas", "Integrative Bioinformatics Support Group, National Institute of Environmental Health Sciences", "Scientific Research WorkS Peer Support Group (SRWS-PSG), Osaka, Japan", "Detector Support Group, Experimental Nuclear Physics Division, Jefferson Lab",
+   "Human Performance Cell, Joint Support Group, New Zealand Army", "Australian Research Centre for Cancer Survivorship, UNSW", "PP&B Computer Support Group, Fritz-Haber Institute",
+   "Natural Products Support Group, Leidos Biomedical Research", "Patient and Public Involvement Lead, South Shields, UK", "Department of Medicine, McMaster University", "Department of Patient Safety, Oslo", "TPAC Consulting and The Patient Advocate's Chronicle Washington DC USA"],
+}
+bad = [(want, kind(c), c) for want, cs in CASES.items() for c in cs if kind(c) != want]
+block = "Department of Medicine (Hopkins, Xie), McMaster; Patient partner and person living with PCC (Beaulieu), Montreal"
+got = judge({"authors": [{"name": n, "group": False, "affs": [block]} for n in ("A Hopkins", "B Xie", "C Beaulieu")]})
+if [g["n"] for g in got] != [3]: bad.append(("only author 3", got, "shared address block"))
+# Statements in which an author says they are a patient, and lookalikes. Initials changed.
+SAID = [(1, "coi", "AB has lived experience of Long COVID."), (1, "coi", "Competing interests: CD lives with adrenal cancer."), (1, "coi", "XY was diagnosed with ME/CFS in 2006."),
+  (1, "coi", "All authors have lived experience of diabetes."), (1, "coi", "She is also a person with Long COVID."), (0, "coi", "AB received a grant from the National Association of People Living with HIV."),
+  (0, "coi", "The authors declare no competing interests."), (0, "coi", "EF received payment for a legal case about a person with dementia."),
+  (1, "abstract", "This article is co-authored by a patient living with asthma and a physician."), (1, "abstract", "Both the authors live with ME/CFS."), (1, "title", "When the Physician Becomes the Patient"),
+  (0, "abstract", "She was diagnosed with herpes zoster and treated."), (0, "abstract", "Communication from physician to patient was poor."), (0, "abstract", "Diaries were written by the patient, visitors and staff.")]
+for want, field, s in SAID:
+    if bool(check({"pmid": "0", "title": "", "abstract": "", "coi": ""} | {field: s})) != bool(want): bad.append((want, not want, s))
+TOTAL = sum(map(len, CASES.values())) + 1 + len(SAID)
+for b in bad: print("FAIL want %s got %s: %s" % b)
+print("%d of %d pass" % (TOTAL - len(bad), TOTAL))
+raise SystemExit(bool(bad))

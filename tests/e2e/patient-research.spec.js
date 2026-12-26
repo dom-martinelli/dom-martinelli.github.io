@@ -1,0 +1,39 @@
+// The patient research database: its data changes every week without a person
+// looking, so the page is checked for shape and never for exact counts.
+import { expect, test } from "@playwright/test";
+
+const count = async (page) => Number((await page.locator("#n").textContent()).replace(/\D/g, ""));
+
+test("papers load, filter, open and export", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/tools/patient-research.html");
+  await expect(page.locator("#status")).toContainText("Updated");
+  const all = await count(page);
+  expect(all).toBeGreaterThan(5000);
+
+  await page.locator("#clin").check();
+  const clinicians = await count(page);
+  expect(clinicians).toBeGreaterThan(5);
+  expect(clinicians).toBeLessThan(all);
+
+  await page.locator("#pb .t").first().click();
+  await expect(page.locator("tr.more a").first()).toHaveAttribute("href", /pubmed\.ncbi\.nlm\.nih\.gov\/\d+/);
+
+  const [file] = await Promise.all([page.waitForEvent("download"), page.locator("#csv").click()]);
+  expect(file.suggestedFilename()).toBe("patient-authored-papers.csv");
+  const { readFileSync } = await import("node:fs");
+  const lines = readFileSync(await file.path(), "utf8").trim().split("\r\n");
+  expect(lines.length).toBe(clinicians + 1);
+  expect(errors).toEqual([]);
+});
+
+test("each tab opens from its own link and nothing scrolls sideways", async ({ page }) => {
+  for (const tab of ["papers", "posts", "involved", "methods"]) {
+    await page.goto(`/tools/patient-research.html?${tab}#${tab}`);
+    await expect(page.locator(`#s-${tab}`)).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+  await page.goto("/tools/patient-research.html?p#posts");
+  await expect(page.locator("#cb tr.row").first()).toBeVisible();
+});

@@ -1,0 +1,41 @@
+name: patient research database
+
+# Every Monday: fetch new PubMed records, commit the changed data, republish the site.
+on:
+  schedule:
+    - cron: "17 11 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: patient-research
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: scripts/patient_research/update.sh
+      - name: commit and republish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add tools/data/patient-research/papers.json scripts/patient_research/held.json
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Weekly update of the patient research database"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # a push made with the workflow token does not start a Pages build by itself
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -1,4 +1,4 @@
-// The patient research database: its data changes every week without a person
+// Patient-Led Research Watch: its data changes every week without a person
 // looking, so the page is checked for shape and never for exact counts.
 import { expect, test } from "@playwright/test";
 
@@ -21,7 +21,7 @@ test("papers load, filter, open and export", async ({ page }) => {
   await expect(page.locator("tr.more a").first()).toHaveAttribute("href", /pubmed\.ncbi\.nlm\.nih\.gov\/\d+/);
 
   const [file] = await Promise.all([page.waitForEvent("download"), page.locator("#csv").click()]);
-  expect(file.suggestedFilename()).toBe("patient-authored-papers.csv");
+  expect(file.suggestedFilename()).toBe("patient-led-research-watch.csv");
   const { readFileSync } = await import("node:fs");
   const lines = readFileSync(await file.path(), "utf8").trim().split("\r\n");
   expect(lines.length).toBe(clinicians + 1);
@@ -36,4 +36,22 @@ test("each tab opens from its own link and nothing scrolls sideways", async ({ p
   }
   await page.goto("/tools/patient-research.html?p#posts");
   await expect(page.locator("#cb tr.row").first()).toBeVisible();
+});
+
+test("the Live sign goes away when updates stop arriving", async ({ page }) => {
+  const serve = (days) =>
+    page.route("**/patient-research/papers.json", async (route) => {
+      const res = await route.fetch();
+      const data = await res.json();
+      data.about.updated = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+      await route.fulfill({ response: res, json: data });
+    });
+  await serve(2);
+  await page.goto("/tools/patient-research.html");
+  await expect(page.locator("#live")).toBeVisible();
+  await page.unrouteAll();
+  await serve(20);
+  await page.reload();
+  await expect(page.locator("#status")).toContainText("days ago");
+  await expect(page.locator("#live")).toHaveCount(0);
 });

@@ -1,7 +1,7 @@
 {
   "slug": "patient-research",
   "tab": "trials",
-  "title": "Patient-authored research database",
+  "title": "Patient-Led Research Watch",
   "status": "live",
   "line": "more than 8,700 PubMed papers since 2000 with patients, carers or patient organisations among the authors, in one filterable table that updates every Monday",
   "question": "Which research papers have patients among their authors, and how can anyone follow new ones as they come out?",
@@ -22,6 +22,7 @@
     "searched author affiliations, conflict-of-interest statements and abstracts for patient roles, patient groups and authors describing their own illness.",
     "sorted authors into three groups: patient or carer, patient organisation, and public contributor.",
     "added papers from my Long COVID and patient innovation projects.",
+    "labelled a paper patient-led when its first author has a patient or patient organisation affiliation, and made that a filter.",
     "set up a weekly job that tests the rules, fetches new PubMed records and republishes the page."
   ],
   "found": [

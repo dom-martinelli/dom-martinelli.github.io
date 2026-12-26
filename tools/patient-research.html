@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Patient-authored research database</title>
+<title>Patient-Led Research Watch</title>
 <meta name="description" content="A searchable table of PubMed papers since 2000 with patients, carers or patient organisations among their authors, updated every week.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15161a);--ink:light-dark(#16171b,#ececee);--soft:light-dark(#5b5e67,#a4a7b0);--line:light-dark(#d9dade,#34363d);--head:light-dark(#f3f3f4,#202228);--link:light-dark(#1a3fb0,#9db5ff);--mark:light-dark(#fff07a,#5e5410);--on:light-dark(#16171b,#ececee);--onink:light-dark(#fff,#15161a)}
+:root{color-scheme:light dark;--live:light-dark(#d3202f,#ff5a66);--bg:light-dark(#fff,#15161a);--ink:light-dark(#16171b,#ececee);--soft:light-dark(#5b5e67,#a4a7b0);--line:light-dark(#d9dade,#34363d);--head:light-dark(#f3f3f4,#202228);--link:light-dark(#1a3fb0,#9db5ff);--mark:light-dark(#fff07a,#5e5410);--on:light-dark(#16171b,#ececee);--onink:light-dark(#fff,#15161a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Helvetica,Arial,system-ui,sans-serif;overflow-x:clip}
@@ -41,22 +41,27 @@ tr.more td{padding:4px 8px 16px;background:var(--head)}tr.more p{margin:6px 0;ma
 .doc table{font-size:14.5px}.doc table th{position:static;padding:8px}
 .limits{background:light-dark(#eaf2ff,#1d2a44);padding:14px 18px;margin-top:26px}.limits h2{margin-top:0}
 footer{border-top:1px solid var(--line);padding:16px 0 36px;color:var(--soft);font-size:14px}
+#live{display:inline-flex;align-items:center;gap:7px;margin-right:12px;font-weight:700;color:var(--ink)}
+#live i{position:relative;width:10px;height:10px;border-radius:50%;background:var(--live);animation:blink 1.6s ease-in-out infinite}
+#live i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--live);animation:ring 1.6s ease-out infinite}
+@keyframes blink{50%{opacity:.35}}@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){#live i,#live i::after{animation:none}}
 [hidden]{display:none!important}
 @media(max-width:820px){.wrap{padding:0 14px}#status{margin-left:0}nav{flex-wrap:nowrap;overflow-x:auto;width:100%}nav a{flex:none}.kinds{flex-wrap:nowrap;overflow-x:auto;width:100%;padding:3px}.kinds button{flex:none}.data tr.row .one{white-space:normal}.bar select{flex:1 1 44%}.count .r{margin-left:0}
 .data thead{display:none}.data,.data tbody{display:block}.data tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.data tr.row td{display:block;border:0;padding:2px 0}.data tr.row td.in{display:inline;padding-right:8px}.data tr.more td{display:block;border:0}.data tr.row:hover td,.data tr.open td{background:none}.cut{-webkit-line-clamp:3}button,select,input[type=search],.bar label{min-height:44px}select,input[type=search]{font-size:16px}}
 </style></head><body>
-<header><div class="wrap"><div><h1>Patient-authored research database</h1></div>
+<header><div class="wrap"><div><h1>Patient-Led Research Watch</h1></div>
 <nav aria-label="Sections"><a href="#papers">Papers</a><a href="#posts">Patient posts cited by research</a><a href="#involved">Get involved</a><a href="#methods">Methods</a></nav>
 <p id="status" role="status">Loading records</p></div></header>
 <main class="wrap">
 
 <section id="s-papers">
-<p class="lead">Papers in PubMed whose authors include patients, carers or patient organisations, from 2000 to now. The words that put each paper on the list are <mark>highlighted</mark>. Select a row for the full wording and links.</p>
+<p class="lead">PubMed papers with patients, carers or patient organisations among the authors, from 2000 to now. The words that put each paper on the list are <mark>highlighted</mark>. Select a row for the full wording and links.</p>
 <div class="bar"><input type="search" id="q" placeholder="Search title, journal, topic or wording" aria-label="Search papers">
 <select id="topic" aria-label="Topic"><option value="">All topics</option></select>
 <select id="year" aria-label="Year added"><option value="">All years</option></select>
 <select id="ev" aria-label="Where the evidence is"><option value="">Any evidence</option><option value="byline">Author affiliation</option><option value="said">Author's own statement</option></select>
-<label><input type="checkbox" id="first">First author</label><label><input type="checkbox" id="clin">Clinician who is also a patient</label><label><input type="checkbox" id="big">Major journal</label></div>
+<label><input type="checkbox" id="first">Patient-led (first author)</label><label><input type="checkbox" id="clin">Clinician who is also a patient</label><label><input type="checkbox" id="big">Major journal</label></div>
 <div class="count"><div class="kinds" id="kinds" role="group" aria-label="Author type"></div><b id="n" role="status"></b><button id="clear">Clear filters</button><span class="r"><button id="csv" hidden>Download CSV</button><button class="prev" aria-label="Previous page">Previous</button><span class="page num"></span><button class="next" aria-label="Next page">Next</button></span></div>
 <table class="data"><colgroup><col style="width:92px"><col style="width:38%"><col style="width:12%"><col><col style="width:134px"><col style="width:14%"></colgroup>
 <thead><tr id="ph"></tr></thead><tbody id="pb"></tbody></table>
@@ -79,19 +84,19 @@ footer{border-top:1px solid var(--line);padding:16px 0 36px;color:var(--soft);fo
 
 <section id="s-methods" class="doc" hidden>
 <h2>Search</h2>
-<p>A script searches PubMed for patient roles and patient organisations in author affiliations, and for authors describing their own illness in conflict-of-interest statements and abstracts. It runs every Monday and has read <span id="m-read"></span> records added since 2000.</p>
+<p>A script searches PubMed for patient roles and patient organisations in author affiliations, and for authors describing their own illness in conflict-of-interest statements and abstracts. It runs every Monday. The Live sign disappears if an update is more than nine days old. It has read <span id="m-read"></span> records added since 2000.</p>
 <h2>Who counts as a patient author</h2>
 <p><b>Patient or carer:</b> the affiliation gives a patient or carer role, such as "Patient partner", or an author says they have the condition.</p>
 <p><b>Patient organisation:</b> the affiliation names a patient group. The author may be a patient or a member of staff.</p>
 <p><b>Public contributor:</b> a public or consumer representative, who may or may not be a patient.</p>
-<p><b>First author:</b> the first name on the paper has a patient or patient organisation affiliation. This project uses that as its definition of patient-led.</p>
+<p><b>Patient-led:</b> the first author has a patient or patient organisation affiliation. The table also lists papers with a patient in any other author position, and the "Patient-led" filter narrows it to these.</p>
 <p><b>Clinician who is also a patient:</b> the text says so directly, for example "The physician becomes the patient".</p>
 <h2>Records added from earlier projects</h2>
 <p>A study of Long COVID research supplied papers by patient groups, papers whose full text says an author has Long COVID, and every entry in the patient posts tab. A study of patient innovation supplied papers by authors at organisations on its sourced list.</p>
 <h2>Accuracy check</h2>
 <p>In a random sample of 100 papers marked "patient or carer" by affiliation, 99 were right. All author statements found up to 26 December 2026 were read one by one. An AI model did this reading.</p>
 <h2>Corrections and removal</h2>
-<p>If an entry about you or your paper is wrong, or you want it taken down, <a href="https://github.com/dom-martinelli/dom-martinelli.github.io/issues/new?title=Patient%20research%20database%3A%20correction">open an issue on GitHub</a> or use the email address on <a href="../index.html">the home page</a>. The code is in <a href="https://github.com/dom-martinelli/dom-martinelli.github.io/tree/main/scripts/patient_research">the same repository</a>.</p>
+<p>If an entry about you or your paper is wrong, or you want it taken down, <a href="https://github.com/dom-martinelli/dom-martinelli.github.io/issues/new?title=Patient-Led%20Research%20Watch%3A%20correction">open an issue on GitHub</a> or use the email address on <a href="../index.html">the home page</a>. The code is in <a href="https://github.com/dom-martinelli/dom-martinelli.github.io/tree/main/scripts/patient_research">the same repository</a>.</p>
 <div class="limits"><h2>Limitations</h2><ul>
 <li>Papers added after 26 December 2026 are sorted by the rules alone. Nobody reads them first.</li>
 <li>Patients who list only a university, or who mention their illness only in the body of a paper, are missed. Full text was checked for Long COVID papers alone.</li>
@@ -152,7 +157,7 @@ addEventListener('hashchange',()=>{tab();scrollTo(0,0)});tab();
 // CSV of whatever the filters show
 const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
 const csv=()=>'\ufeff'+[['pmid','added','title','journal','author_type','patient_first_author','authors','evidence_found_in','wording','topics','doi'],...view.map(p=>[p.id,p.a,p.t,p.j,KIND[p.k],p.f?'yes':'no',p.n,p.e=='byline'?'affiliation':p.e,p.s.map(x=>x[0]).join(' | '),p.w.join('; '),p.d])].map(r=>r.map(cell).join(',')).join('\r\n');
-const NAME='patient-authored-papers.csv';
+const NAME='patient-led-research-watch.csv';
 if(window.claude?.use)claude.use('downloads').then(d=>{if(!d)return;$('csv').hidden=false;$('csv').onclick=()=>d.save({filename:NAME,data:csv()}).catch(()=>{})});
 else{$('csv').hidden=false;$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download=NAME;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}}
 
@@ -174,7 +179,8 @@ Promise.all(['data/patient-research/papers.json','data/patient-research/cited.js
   $('pk').insertAdjacentHTML('beforeend',[...new Set(C.map(c=>c.k))].sort().map(k=>`<option>${E(k)}</option>`).join(''));
   const u=d.about.updated.split('-').map(Number),up=new Date(u[0],u[1]-1,u[2]),wk=new Date(u[0],u[1]-1,u[2]-7),iso=`${wk.getFullYear()}-${String(wk.getMonth()+1).padStart(2,0)}-${String(wk.getDate()).padStart(2,0)}`;
   const late=Math.floor((Date.now()-up)/864e5);
-  $('status').innerHTML=`<b>Updated ${day(d.about.updated)}</b>${late>9?` (${late} days ago)`:''}. ${N(P.length)} papers, ${N(P.filter(p=>p.a>iso).length)} added that week.`;
+  // "Live" shows only while the weekly update is really arriving
+  $('status').innerHTML=`${late<=9?'<span id="live"><i aria-hidden="true"></i>Live</span>':''}<b>Updated ${day(d.about.updated)}</b>${late>9?` (${late} days ago)`:''}. ${N(P.length)} papers, ${N(P.filter(p=>p.a>iso).length)} added that week.`;
   $('m-read').textContent=N(d.about.read);
   const go=s=>{if(s?.S){S=s.S;open=new Set(s.open);for(const[i,v]of s.f){if($(i).type=='checkbox')$(i).checked=v;else $(i).value=v}}filter();draw();posts()};
   const F=['q','topic','year','ev','first','clin','big','pq','pk','pc'],hot=window.claude?.hot;

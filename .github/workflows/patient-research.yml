@@ -1,4 +1,4 @@
-name: patient research database
+name: patient-led research watch
 
 # Every Monday: fetch new PubMed records, commit the changed data, republish the site.
 on:
@@ -34,7 +34,7 @@ jobs:
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Weekly update of the patient research database"
+          git commit -m "Weekly update of Patient-Led Research Watch"
           git pull --rebase origin main
           git push origin HEAD:main
           # a push made with the workflow token does not start a Pages build by itself

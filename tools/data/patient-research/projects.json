@@ -1,0 +1,348 @@
+[
+ {
+  "name": "Most debilitating symptoms",
+  "group": "Patient-Led Research Collaborative",
+  "about": "Long COVID",
+  "goal": "Find out which Long COVID symptoms disable people most, using rankings from more than 4,000 patients, so trials can measure what matters.",
+  "stage": "In progress",
+  "needs": [],
+  "need": "",
+  "url": "https://patientresearchcovid19.com/2026-2027-projects-funding-priorities/",
+  "find": "Most Debilitating Symptoms",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "The early phase of ME",
+  "group": "Patient-Led Research Collaborative",
+  "about": "ME/CFS",
+  "goal": "Review what is known about the signs that come before ME is diagnosed, and what research is missing.",
+  "stage": "In progress",
+  "needs": [],
+  "need": "",
+  "url": "https://patientresearchcovid19.com/2026-2027-projects-funding-priorities/",
+  "find": "Prodromal ME",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "A patient-led research fund others can copy",
+  "group": "Patient-Led Research Collaborative",
+  "about": "Long COVID",
+  "goal": "Describe how patients directed nearly $5 million to 10 biomedical studies, so other funders can do the same.",
+  "stage": "In progress",
+  "needs": [],
+  "need": "",
+  "url": "https://patientresearchcovid19.com/2026-2027-projects-funding-priorities/",
+  "find": "Documentation Of A Replicable Patient-Led Research Fund Model",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Measuring post-exertional malaise at home",
+  "group": "Patient-Led Research Collaborative",
+  "about": "ME/CFS and Long COVID",
+  "goal": "Test which home devices can detect the crash that follows exertion, in about 50 to 60 patients.",
+  "stage": "Raising money",
+  "needs": [
+   "money"
+  ],
+  "need": "Funding to start the study",
+  "url": "https://patientresearchcovid19.com/2026-2027-projects-funding-priorities/",
+  "find": "At-Home Study Of PEM Biomarkers",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Patient analysis of RECOVER data",
+  "group": "Patient-Led Research Collaborative",
+  "about": "Long COVID",
+  "goal": "Use the large US RECOVER dataset to answer questions patients have asked.",
+  "stage": "Raising money",
+  "needs": [
+   "money"
+  ],
+  "need": "Funding for the analysis",
+  "url": "https://patientresearchcovid19.com/2026-2027-projects-funding-priorities/",
+  "find": "Analysis Of RECOVER Data",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Test and treatment results by length of illness",
+  "group": "Patient-Led Research Collaborative",
+  "about": "Long COVID",
+  "goal": "See whether markers and drug responses change as the illness goes on.",
+  "stage": "Raising money",
+  "needs": [
+   "money"
+  ],
+  "need": "Funding for the analysis",
+  "url": "https://patientresearchcovid19.com/2026-2027-projects-funding-priorities/",
+  "find": "Study On Marker And Treatment Results By Illness Duration",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Relapse and remission over time",
+  "group": "Patient-Led Research Collaborative",
+  "about": "Long COVID",
+  "goal": "Track how often people with Long COVID recover or relapse, using surveys from the PLRC Registry.",
+  "stage": "Raising money; the registry is open",
+  "needs": [
+   "join",
+   "money"
+  ],
+  "need": "Adults anywhere in the world can join the registry online. Funding for the analysis",
+  "url": "https://patientresearchcovid19.com/2026-2027-projects-funding-priorities/",
+  "find": "Long-Term Relapse-Remission Dynamics",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Changes in how medicines work",
+  "group": "Patient-Led Research Collaborative",
+  "about": "Long COVID",
+  "goal": "Analyze reports from about 900 patients whose reactions to medicines changed after infection.",
+  "stage": "Raising money",
+  "needs": [
+   "money"
+  ],
+  "need": "Funding for the analysis",
+  "url": "https://patientresearchcovid19.com/2026-2027-projects-funding-priorities/",
+  "find": "Pharmacokinetic Changes",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Barriers to care in severe Long COVID",
+  "group": "Patient-Led Research Collaborative",
+  "about": "Long COVID",
+  "goal": "Document the gaps in care for people who are severely ill and for their caregivers.",
+  "stage": "Raising money",
+  "needs": [
+   "money"
+  ],
+  "need": "Funding for a review and interviews",
+  "url": "https://patientresearchcovid19.com/2026-2027-projects-funding-priorities/",
+  "find": "Barriers To Care And Support For People Living With Severe Long Covid",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "SIGNAL device loans",
+  "group": "Renegade Research",
+  "about": "ME/CFS and Long COVID",
+  "goal": "Lend nerve and light stimulation devices to people who could not afford them, and track what happens. Patients run the program.",
+  "stage": "Under way, 40 loans expected by the end of 2026",
+  "needs": [
+   "join",
+   "money"
+  ],
+  "need": "Donations for more devices, and people with ME/CFS or Long COVID to borrow them. The first study is limited to the United States, and there is a waiting list",
+  "url": "https://renegaderesearch.kit.com/posts/renegade-research-newsletter-announcements-discounts-more",
+  "find": "photobiomodulation helmets",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Innovation Inn samples",
+  "group": "Renegade Research",
+  "about": "ME/CFS and Long COVID",
+  "goal": "Study 482 blood samples and other measurements taken before, during and after post-exertional malaise.",
+  "stage": "Analysis under way",
+  "needs": [],
+  "need": "",
+  "url": "https://renegaderesearch.kit.com/posts/renegade-research-newsletter-announcements-discounts-more",
+  "find": "482 blood samples",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "LUMINA",
+  "group": "Renegade Research",
+  "about": "ME/CFS and Long COVID",
+  "goal": "Pilot a program that follows each patient in detail over time and feeds the results back into their care.",
+  "stage": "Pilot",
+  "needs": [],
+  "need": "",
+  "url": "https://renegaderesearch.kit.com/posts/renegade-research-newsletter-announcements-discounts-more",
+  "find": "longitudinal data to inform and better guide care",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "ROS1 cell line project",
+  "group": "The ROS1ders",
+  "about": "ROS1-positive cancer",
+  "goal": "Turn donated tumor tissue into cell lines that academic researchers can study. Nine exist so far.",
+  "stage": "In progress",
+  "needs": [
+   "join"
+  ],
+  "need": "People with ROS1-positive cancer who have a biopsy or surgery coming up",
+  "url": "https://www.theros1ders.org/ros1-cancer-model-project",
+  "find": "The cell line project is continuing",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "ROS1 real-world data",
+  "group": "The ROS1ders",
+  "about": "ROS1-positive cancer",
+  "goal": "Collect patients' own treatment records and outcomes, because the cancer is too rare for large trials.",
+  "stage": "In progress",
+  "needs": [
+   "join",
+   "help"
+  ],
+  "need": "Patients and caregivers to share data, and interested researchers",
+  "url": "https://www.theros1ders.org/real-world-data",
+  "find": "upcoming opportunities to share your real-world data",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "LIFT-GBM community study",
+  "group": "OurBrainBank",
+  "about": "Glioblastoma",
+  "goal": "Follow daily life for 50 people with glioblastoma and 50 care partners through their phones for six months.",
+  "stage": "Raising money",
+  "needs": [
+   "money"
+  ],
+  "need": "Funding to launch the national study. A related hospital study is recruiting",
+  "url": "https://www.ourbrainbank.org/lift-gbm/",
+  "find": "Help Launch a National Glioblastoma Community Study",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "OurDataBank",
+  "group": "OurBrainBank",
+  "about": "Glioblastoma",
+  "goal": "Show where glioblastoma patients miss tests and treatment options, using a national survey with 525 responses.",
+  "stage": "Results being published",
+  "needs": [],
+  "need": "",
+  "url": "https://www.ourbrainbank.org/ourdatabank/",
+  "find": "Structural Disparities in Glioblastoma Care",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "iConquerMS",
+  "group": "Accelerated Cure Project, led with people who have MS",
+  "about": "Multiple sclerosis",
+  "goal": "Let people with MS suggest research questions, share health data and help run studies.",
+  "stage": "Open",
+  "needs": [
+   "join",
+   "help"
+  ],
+  "need": "People with MS, care partners, and researchers who want to work with them",
+  "url": "https://www.iconquerms.org/",
+  "find": "Most iConquerMS board and committee members are people living with MS",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Cluster headache patient registry",
+  "group": "Clusterbusters",
+  "about": "Cluster headache",
+  "goal": "Connect people with cluster headache to studies that suit them.",
+  "stage": "Open",
+  "needs": [
+   "join"
+  ],
+  "need": "Anyone with cluster headache, worldwide",
+  "url": "https://clusterbusters.org/clinical-trials-and-open-studies/",
+  "find": "Sign Up for the Patient Registry",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "ACCELERATE registry",
+  "group": "Castleman Disease Collaborative Network, co-founded by a patient",
+  "about": "Castleman disease",
+  "goal": "Combine medical records from patients around the world to find patterns in a rare disease.",
+  "stage": "Open",
+  "needs": [
+   "join"
+  ],
+  "need": "Patients with Castleman disease, who can enroll online in about 15 minutes",
+  "url": "https://cdcn.org/patients-loved-ones/join-the-registry/",
+  "find": "Enroll in the ACCELERATE registry",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Rare Barometer",
+  "group": "EURORDIS, an alliance of rare disease patient organisations",
+  "about": "Rare diseases",
+  "goal": "Survey people with rare diseases about daily life and care, and take the results to policy makers.",
+  "stage": "Open",
+  "needs": [
+   "join"
+  ],
+  "need": "People with a rare disease, relatives and carers, in any country",
+  "url": "https://www.eurordis.org/rare-barometer/english/",
+  "find": "Register to Rare Barometer to participate in our surveys",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Gut and urinary problems in Pitt-Hopkins syndrome",
+  "group": "Pitt Hopkins UK, with the Patient Led Research Hub",
+  "about": "Pitt-Hopkins syndrome",
+  "goal": "Survey families about gut and urinary problems and whether they come with breathing episodes.",
+  "stage": "Ethics approval in place, survey not yet launched",
+  "needs": [],
+  "need": "",
+  "url": "https://plrh.org/current-partnerships/",
+  "find": "Gastrointestinal urinary issues in Pitt Hopkins",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "A wearable breathing sensor",
+  "group": "Pitt Hopkins UK and Rett UK, with the Patient Led Research Hub",
+  "about": "Pitt-Hopkins and Rett syndromes",
+  "goal": "Build a wearable breathing sensor and test it with families.",
+  "stage": "Funded, prototype in development",
+  "needs": [],
+  "need": "",
+  "url": "https://plrh.org/current-partnerships/",
+  "find": "Breathing abnormalities in Pitt Hopkins syndrome",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Vitamin B5 for TANGO2 deficiency",
+  "group": "TANGO2 UK, with the Patient Led Research Hub",
+  "about": "TANGO2 deficiency",
+  "goal": "Test families' reports that vitamin B5 helps their children, including whether it is safe and at what dose.",
+  "stage": "In development, related grant won in November 2026",
+  "needs": [],
+  "need": "",
+  "url": "https://plrh.org/current-partnerships/",
+  "find": "Treating TANGO2 with vitamin B5",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "The range of CASK-related disorders",
+  "group": "CASK Research, with the Patient Led Research Hub",
+  "about": "CASK-related disorders",
+  "goal": "Describe the full range of symptoms, including milder cases that rarely reach the medical literature.",
+  "stage": "In progress, reviewing published papers",
+  "needs": [],
+  "need": "",
+  "url": "https://plrh.org/current-partnerships/",
+  "find": "Clinical presentations of CASK gene mutations",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "Brain effects of congenital hyperinsulinism",
+  "group": "Children's Hyperinsulinism Charity, with the Patient Led Research Hub",
+  "about": "Congenital hyperinsulinism",
+  "goal": "Map UK services for children at risk of brain injury from low blood sugar, and write care guidelines.",
+  "stage": "Applied for funding",
+  "needs": [],
+  "need": "",
+  "url": "https://plrh.org/current-partnerships/",
+  "find": "Neurological consequences in Congenital Hyperinsulinism",
+  "checked": "2026-12-26"
+ },
+ {
+  "name": "A repurposed drug for idiopathic hypersomnia",
+  "group": "Hypersomnolence UK, with the Patient Led Research Hub",
+  "about": "Idiopathic hypersomnia",
+  "goal": "Run a trial of an existing medicine for a sleep disorder that has no treatment of its own.",
+  "stage": "Applied for funding",
+  "needs": [
+   "help"
+  ],
+  "need": "Advice from people with expertise in sleep disorders",
+  "url": "https://plrh.org/current-partnerships/",
+  "find": "Drug repurposing in Idiopathic Hypersomnia",
+  "checked": "2026-12-26"
+ }
+]

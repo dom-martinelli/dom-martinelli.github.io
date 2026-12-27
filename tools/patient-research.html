@@ -52,6 +52,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 36px;color:var(--soft);fo
 .main{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:700}
 .doors{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.doors a{padding:10px 16px;border:1px solid var(--soft);border-radius:3px;text-decoration:none;color:var(--ink);font-weight:700}.doors a[aria-current]{background:var(--on);color:var(--onink);border-color:var(--on)}
 .ways{list-style:none;margin:0;padding:0}.ways li{border-top:1px solid var(--line);padding:12px 0;margin:0}.ways h3{font-size:16px;margin-bottom:2px}.ways dl{display:grid;grid-template-columns:92px 1fr;gap:2px 10px;margin:4px 0 0;font-size:14.5px}.ways dt{color:var(--soft)}.ways dd{margin:0}
+#jg{max-width:300px}.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:0 34px}
 dialog{border:1px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink);padding:20px;width:min(520px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto}dialog::backdrop{background:#0009}
 dialog h2{font-size:20px;margin-bottom:6px}dialog p{margin:8px 0}dialog label{display:block;margin:12px 0;font-weight:700;font-size:14px}dialog input,dialog select,dialog textarea{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:3px;padding:7px 9px;min-height:38px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btn{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border:1px solid var(--soft);border-radius:3px;text-decoration:none;color:var(--ink);font-size:14px}.btn.main{color:var(--onink)}.acts button{min-height:38px}
@@ -60,7 +61,7 @@ dialog h2{font-size:20px;margin-bottom:6px}dialog p{margin:8px 0}dialog label{di
 </style></head><body>
 <header><div class="wrap"><div class="name"><h1>Patient-Led Research Watch</h1><span id="live" hidden><i aria-hidden="true"></i>Live</span></div>
 <p id="status" role="status">Loading records</p><button id="suggest">Suggest a paper or project</button>
-<nav aria-label="Sections"><a href="#papers">Papers</a><a href="#posts">Patient posts cited by research</a><a href="#involved">Get involved</a><a href="#methods">Methods</a></nav>
+<nav aria-label="Sections"><a href="#papers">Papers</a><a href="#posts">Patient posts</a><a href="#projects">Ongoing projects</a><a href="#involved">Get involved</a><a href="#methods">Methods</a></nav>
 </div></header>
 <main class="wrap">
 
@@ -83,6 +84,13 @@ dialog h2{font-size:20px;margin-bottom:6px}dialog p{margin:8px 0}dialog label{di
 <div class="count"><b id="pn" role="status"></b></div>
 <table class="data"><colgroup><col style="width:110px"><col><col style="width:26%"><col style="width:150px"><col style="width:110px"></colgroup>
 <thead><tr id="ch"></tr></thead><tbody id="cb"></tbody></table>
+</section>
+
+<section id="s-projects" hidden>
+<p class="lead">Research under way or raising money, run or guided by patients, carers or patient organisations. Each entry comes from the group's own page.</p>
+<div class="bar"><input type="search" id="jq" placeholder="Search project, group or condition" aria-label="Search projects"><select id="jn" aria-label="What the project needs"><option value="">Any need</option><option value="join">Looking for participants</option><option value="money">Raising money</option><option value="help">Looking for expertise or partners</option></select><select id="jg" aria-label="Group"><option value="">All groups</option></select></div>
+<div class="count"><b id="jc" role="status"></b><span class="r"><button class="sugg" data-k="1">Suggest a project</button></span></div>
+<ul class="ways cols" id="jl"></ul>
 </section>
 
 <section id="s-involved" class="doc" hidden>
@@ -108,6 +116,8 @@ dialog h2{font-size:20px;margin-bottom:6px}dialog p{margin:8px 0}dialog label{di
 <p>A study of Long COVID research supplied papers by patient groups, papers whose full text says an author has Long COVID, and every entry in the patient posts tab. A study of patient innovation supplied papers by authors at organisations on its sourced list.</p>
 <h2>Accuracy check</h2>
 <p>In a random sample of 100 papers marked "patient or carer" by affiliation, 99 were right. All author statements found up to 26 December 2026 were read one by one. An AI model did this reading.</p>
+<h2>Ongoing projects</h2>
+<p>An AI model read each group's own page and wrote the entry. A project is listed if patients, carers or a patient organisation run it, started it or help steer it. Every week a script checks that the source page still describes the project, and marks the entry if it doesn't.</p>
 <h2>Alerts and feeds</h2>
 <p>The "Get alerts" button opens a PubMed search built from the same role and organisation phrases this site uses. It can't include papers found only through an author's own statement. The feeds come from this site's list and hold the 50 newest papers in each topic.</p>
 <h2>Suggestions</h2>
@@ -118,6 +128,7 @@ dialog h2{font-size:20px;margin-bottom:6px}dialog p{margin:8px 0}dialog label{di
 <li>Papers added after 26 December 2026 are sorted by the rules alone. Nobody reads them first.</li>
 <li>Patients who list only a university, or who mention their illness only in the body of a paper, are missed. Full text was checked for Long COVID papers alone.</li>
 <li>Most PubMed records from before 2014 list an affiliation for the first author only, so early years are undercounted.</li>
+<li>The ongoing projects list is a hand-picked sample of groups that publish their plans online in English. Long COVID and ME/CFS are over-represented.</li>
 <li>Growth over time partly reflects journals starting to accept "patient author" as an affiliation.</li>
 <li>Citation counts for patient posts come from papers with open reference lists, so each count is a minimum.</li></ul></div>
 </section>
@@ -182,7 +193,7 @@ $('kinds').onclick=e=>{const b=e.target.closest('button');if(b){S.kind=b.dataset
 $('clear').onclick=()=>{for(const i of['q','topic','year','ev'])$(i).value='';for(const i of['first','clin','big'])$(i).checked=false;S.kind='patient';again()};
 document.querySelectorAll('.prev,.next').forEach(b=>b.onclick=()=>{S.page+=b.className=='next'?1:-1;draw();$('kinds').scrollIntoView()});
 $('pq').oninput=$('pk').onchange=$('pc').onchange=posts;
-const TABS=['papers','posts','involved','methods'];
+const TABS=['papers','posts','projects','involved','methods'];
 const tab=()=>{const h=location.hash.slice(1),t=h=='run'?'involved':TABS.includes(h)?h:'papers';$('d-join').hidden=h=='run';$('d-run').hidden=h!='run';document.querySelectorAll('.doors a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));TABS.forEach(x=>$('s-'+x).hidden=x!=t);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 addEventListener('hashchange',()=>{tab();scrollTo(0,0)});tab();
 
@@ -210,6 +221,15 @@ ways('wr',[
 ['https://eupati.eu/eupaticonnect/','EUPATIConnect','Find trained patient experts for advice, focus groups or talks.','Send a request as a researcher.','Europe'],
 ['https://www.researchmatch.org/researchers/','ResearchMatch for researchers','Recruit study volunteers.','Register at no cost, if your institution takes part.','United States'],
 ['https://doi.org/10.1186/s40900-022-00346-w','Credit patients so others can find them','Make patient authorship visible in PubMed.','List "Patient Author" as one of the author\'s affiliations, beside any others. This 2022 paper explains why.','Any journal that PubMed indexes']]);
+
+// Ongoing projects: a hand-written list. projects.py marks an entry when its source page changes.
+let J=[];
+const projects=()=>{const q=$('jq').value.toLowerCase().split(/\s+/).filter(Boolean),n=$('jn').value,g=$('jg').value;
+  const L=J.filter(p=>(!n||p.needs.includes(n))&&(!g||p.group==g)&&q.every(w=>(p.name+' '+p.group+' '+p.about+' '+p.goal).toLowerCase().includes(w)));
+  $('jc').textContent=`${L.length} project${L.length==1?'':'s'}`;
+  $('jl').innerHTML=L.map(p=>`<li><h3><a href="${E(p.url)}">${E(p.name)}</a></h3><p>${E(p.group)}. <span class="soft">${E(p.about)}</span></p><dl><dt>Goal</dt><dd>${E(p.goal)}</dd><dt>Stage</dt><dd>${E(p.stage)}</dd><dt>Needs</dt><dd>${E(p.need||'Nothing listed')}</dd><dt>Checked</dt><dd class="soft">${day(p.checked)}${p.moved?`. <mark>The source page changed by ${day(p.moved)}, so this may be out of date.</mark>`:''}</dd></dl></li>`).join('')||'<li>No projects match.</li>'};
+$('jq').oninput=$('jn').onchange=$('jg').onchange=projects;
+fetch('data/patient-research/projects.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{J=d;$('jg').insertAdjacentHTML('beforeend',[...new Set(J.map(p=>p.group))].map(g=>`<option>${E(g)}</option>`).join(''));projects()}).catch(()=>{$('jc').textContent='The projects did not load. Reload the page to try again.'});
 
 // Suggestions: a ready-written message. The address comes from the home page, so it is kept in one place.
 const REPO='https://github.com/dom-martinelli/dom-martinelli.github.io/issues/new?';let mail='';

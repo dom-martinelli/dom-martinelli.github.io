@@ -29,7 +29,7 @@ test("papers load, filter, open and export", async ({ page }) => {
 });
 
 test("each tab opens from its own link and nothing scrolls sideways", async ({ page }) => {
-  for (const tab of ["papers", "posts", "involved", "methods"]) {
+  for (const tab of ["papers", "posts", "projects", "involved", "methods"]) {
     await page.goto(`/tools/patient-research.html?${tab}#${tab}`);
     await expect(page.locator(`#s-${tab}`)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
@@ -84,6 +84,7 @@ test("alerts carry the visitor's keywords and topic to PubMed", async ({ page, r
   await page.fill("#q", "fatigue");
   await page.selectOption("#topic", "Long COVID");
   await page.click("#alert");
+  await expect(page.locator("#ad")).toBeVisible(); // opens once the search phrases have loaded
   const url = new URL(await page.locator("#ap").getAttribute("href"));
   expect(url.hostname).toBe("pubmed.ncbi.nlm.nih.gov");
   const term = url.searchParams.get("term");
@@ -96,4 +97,24 @@ test("alerts carry the visitor's keywords and topic to PubMed", async ({ page, r
     expect(feed.ok(), t).toBe(true);
     expect(await feed.text()).toContain("<item>");
   }
+});
+
+test("ongoing projects filter by need and warn when a source page changed", async ({ page }) => {
+  await page.route("**/patient-research/projects.json", async (route) => {
+    const res = await route.fetch();
+    const data = await res.json();
+    data[0].moved = "2027-01-04";
+    await route.fulfill({ response: res, json: data });
+  });
+  await page.goto("/tools/patient-research.html#projects");
+  const items = page.locator("#jl > li");
+  await expect(items.first()).toBeVisible();
+  const all = await items.count();
+  expect(all).toBeGreaterThan(20);
+  await expect(page.locator("#jl mark")).toHaveCount(1);
+  await page.locator("#jn").selectOption("join");
+  const joinable = await items.count();
+  expect(joinable).toBeGreaterThan(3);
+  expect(joinable).toBeLessThan(all);
+  await expect(page.locator("#jc")).toHaveText(`${joinable} projects`);
 });

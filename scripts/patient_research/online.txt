@@ -1,0 +1,34 @@
+# Studies whose registry record says nobody has to visit a study site. Each was read by hand (an AI model, 26 December 2026).
+# NCT number | words copied from the record. studies.py drops the "online only" tag if the words leave the record.
+NCT06151002 | is an online study observational study for People with Parkinson's
+NCT05065060 | observational study collecting participant reported information from people with and without Parkinson's disease
+NCT06172166 | All study procedures can be completed remotely
+NCT07032350 | All participation activities can be done remotely or in person
+NCT07637097 | fully asynchronous, text-based online group intervention
+NCT05755867 | provides a convenient online platform for participants
+NCT01885767 | accessed by individual adult (over age 18) subjects via a web-based patient portal
+NCT07769346 | provide information through a series of online surveys
+NCT02817997 | Participants will enroll online
+NCT02398786 | is an online, patient-entered database
+NCT02486562 | This study will be conducted online
+NCT04064307 | This is an online registry
+NCT02069756 | is an online, patient-report registry
+NCT01403402 | There is no travel required
+NCT05489393 | Participation is completed online
+NCT05293184 | is an online patient organisation driven registry
+NCT04900493 | is a fully remote, global, caregiver-reported registry
+NCT06560736 | will all be administered remotely via secure videoconference
+NCT05382572 | Individuals may self-enroll online and contribute data
+NCT02803242 | an online platform to allow volunteers to enroll electronically, complete surveys
+NCT04602481 | participants register online after they read detailed information about the study
+NCT07903402 | a convenient online platform for participants
+NCT05497518 | The Study is all online
+NCT04039061 | a secure, online platform that patients can access using their home computers, tablets or phones
+NCT06526741 | The Registry is accessed through a secure, online application
+NCT06927219 | There are no physical site visits or travel requirements
+NCT02745158 | directly from FOP patients and their caregivers via a secure, web-based patient portal
+NCT06377878 | a web-based survey and mechanism for collecting and reviewing medical records
+NCT07505342 | requiring no travel to a study site
+NCT06993142 | fully remote smartphone-based
+NCT07840547 | uses secure videoconference visits
+NCT06861608 | This online randomized controlled trial

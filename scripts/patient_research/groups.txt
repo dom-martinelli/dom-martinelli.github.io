@@ -1,0 +1,386 @@
+# Patient organisations and condition charities, as named in ClinicalTrials.gov. studies.py reads this list.
+# In: set up by or for people with a particular condition, and gives them support, information or a voice.
+# Out: professional societies, general cancer or heart funders, family foundations, hospitals, government funders.
+# One name per line. A registry name matches if it contains the line, ignoring case, accents and punctuation.
+# "=" in front means the whole name must match.
+Patient-Led Research Collaborative
+Open Medicine Foundation
+Solve M.E.
+ME Association
+ME Research UK
+Cystic Fibrosis Foundation
+Cystic Fibrosis Trust
+Boomer Esiason Foundation
+Alzheimer's Association
+Alzheimer's Society
+Alzheimer Nederland
+Alzheimer Hellas
+Alzheimer's Foundation of America
+Alzheimer's Research UK
+Alzheimers Research UK
+France Alzheimer
+Federation of Alzheimer's Disease and Related Disorders
+Oslo Dementia Association
+Association for Frontotemporal Degeneration
+Lewy Body Dementia Association
+Malades à Corps de Lewy
+Michael J. Fox Foundation
+Parkinson's Foundation
+Parkinson's UK
+Parkinson Canada
+Parkinson Society Canada
+Parkinson Schweiz
+Parkinson's Queensland
+Asociación Parkinson
+Associação Parkinson
+Associazione Parkinson
+France Parkinson
+Danish Parkinson Association
+Stichting ParkinsonNL
+Davis Phinney Foundation
+Cure Parkinson's
+PingPongParkinson
+Shake it up Australia
+Juvenile Diabetes Research Foundation
+JDRF
+Breakthrough T1D
+Diabetes UK
+Danish Diabetes Association
+Finnish Diabetes Association
+Norwegian Diabetes Association
+Prostate Cancer UK
+Prostate Cancer Canada
+Prostaatkankerstichting
+Komen
+LUNGevity
+Go2 Foundation
+ALK Positive
+Afectados de Cáncer de Pulmón
+Canadian Breast Cancer Network
+BROSTCANCERFORENINGEN
+Bröstcancerförbundet
+Swedish Breast Cancer Association
+Norwegian Breast Cancer Association
+CureBRCA
+Leukemia and Lymphoma Society
+Blood Cancer United
+Blood Cancer UK
+Lymphoma Research Foundation
+Follicular Lymphoma Foundation
+CLL Society
+HealthTree Foundation
+Myeloma Canada
+Hairy Cell Leukemia Foundation
+MPN Research Foundation
+Aplastic Anemia and MDS
+Bladder Cancer Advocacy Network
+Bladder Cancer Canada
+Kidney Cancer UK
+International Kidney Cancer Coalition
+Ovarian Cancer Canada
+Stichting Olijf
+Pancreatic Cancer UK
+Pancreatic Cancer Action Network
+National Pancreas Foundation
+Cholangiocarcinoma Foundation
+Fibrolamellar Cancer Foundation
+Adenoid Cystic Carcinoma Research Foundation
+Chordoma Foundation
+Sarcoma Foundation of America
+Leiomyosarcoma Direct Research Foundation
+Neuroendocrine Tumor Research Foundation
+Italian Association Neuroendocrine Tumors
+Multiple Endocrine Neoplasia Support
+Thyroid Cancer Survivors
+Appendix Cancer Pseudomyxoma Peritonei
+American Brain Tumor Association
+National Brain Tumor Society
+The Brain Tumour Charity
+OurBrainBank
+Pediatric Brain Tumor Foundation
+Children's Tumor Foundation
+Young Adult Cancer Canada
+Cancer Patients Europe
+Association of Cancer Patients and Friends
+Missie Tumor Onbekend
+patients atteints de cancers de l'oeil
+Melanoma Research Foundation
+Castleman Disease Collaborative Network
+Multiple Sclerosis Society
+Accelerated Cure Project
+Italian Multiple Sclerosis Foundation
+MS Vereniging Nederland
+Scleroseforeningen
+The Sumaira Foundation
+ALS Association
+Motor Neurone Disease Association
+MND Association
+EverythingALS
+Muscular Dystrophy Association
+Muscular Dystrophy UK
+Parent Project Muscular Dystrophy
+Myotonic Dystrophy Foundation
+Association Française contre les Myopathies
+FSHD Society
+Cure CMD
+Myotubular Trust
+OPMD Association
+Children with Spinal Muscular Atrophy
+Charcot-Marie-Tooth Association
+Hereditary Neuropathy Foundation
+Myasthenia Gravis Foundation of America
+Life with LEMS
+Lambert Eaton (LEMS) Family Association
+Kennedy's Disease Association
+Friedreich's Ataxia Research Alliance
+National Ataxia Foundation
+CureDRPLA
+CurePSP
+Spastic Paraplegia Foundation
+Hereditary Spastic Paraplegia Support Group
+National Spasmodic Dysphonia Association
+Dystonia Medical Research Foundation
+Huntington's Disease Society
+CJD Foundation
+Prion Alliance
+Epilepsy Foundation
+Epilepsy Ireland
+Dravet Syndrome
+Glut1 Deficiency Foundation
+International Foundation for CDKL5 Research
+STXBP1 Foundation
+TESS Research Foundation
+The Cute Syndrome Foundation
+KCNMA1 Channelopathy
+CACNA1H Alliance
+SMC1A DEE Foundation
+Tuberous Sclerosis
+Hypersomnia Foundation
+Kleine-Levin Syndrome Foundation
+Hypnic Jerk-Sleep Myoclonus Support Group
+People with Narcolepsy
+Restless Legs Syndrome Foundation
+National Headache Foundation
+Clusterbusters
+European Migraine and Headache Alliance
+American Tinnitus Association
+Neticho
+The Stroke Association
+Stroke Alliance for Europe
+Uusimaa Stroke Association
+Cervical Artery Dissections and Ischemic Stroke Patients
+Moyamoya Foundation
+Child Brain Injury Trust
+Paralysees de France
+Alberta Paraplegic
+Locked-in syndrome association
+Cerebral Palsy Foundation
+Cerebral Palsy Alliance
+Cerebral Palsy Association
+Danish Association of the Physically Disabled
+Autism Speaks
+National Autistic Society
+GLOBAL Down Syndrome Foundation
+Foundation for Prader-Willi Research
+Angelman Syndrome
+Rett Syndrome
+Rett UK
+CASK Research
+Pitt Hopkins
+Cornelia de Lange Syndrome Foundation
+Coffin Lowry Syndrome Foundation
+Kabuki Syndrome Network
+KBG Syndrome Association
+White Sutton Syndrome Foundation
+Wiedemann-Steiner Syndrome Foundation
+Smith-Kingsmore Syndrome Foundation
+Nicolaides Baraitser Syndrome
+Bohring-Opitz Syndrome
+Malan Syndrome Foundation
+Myhre Syndrome Foundation
+Mowat Wilson
+1p36 Deletion Support
+4p- Support Group
+International WAGR Syndrome Association
+Aicardi Syndrome Foundation
+CTNNB1 Foundation
+STAG1 Gene Foundation
+WWOX Foundation
+TUBB3 Foundation
+SKDEAS Foundation
+SPATA Foundation
+DNM1 Families
+SHINE-Syndrome
+ACTA2 Alliance
+IMBS Alliance
+NBIA Alliance
+Hypertrophic Olivary Degeneration Association
+Foundation to Fight H-ABC
+Leukodystrophy Association
+MLD Foundation
+United MSD Foundation
+Batten Disease
+Noah's Hope
+Mucolipidosis
+ML4 Foundation
+Association Sanfilippo
+Mannosidosis
+Cockayne Syndrome Network
+ROHHAD Association
+United Mitochondrial Disease Foundation
+Cure Mito Foundation
+The POLG Foundation
+Hope for PDCD Foundation
+Tango2 Research Foundation
+National PKU Alliance
+Maple Syrup Urine Disease Family Support Group
+FOD Support
+Muscle Glycogen Storage Disease
+Wilson Disease Association
+Lowe Syndrome Association
+Cystinosis Research Foundation
+Oxalosis and Hyperoxaluria Foundation
+ARG1D Foundation
+Success Charity
+ADULT POLYGLUCOSAN BODY DISEASE
+Cystic Fibrosis Canada
+Pulmonary Fibrosis Foundation
+Alpha-1 Foundation
+COPD Foundation
+Foundation for Sarcoidosis Research
+The LAM Foundation
+PCD Foundation
+PCD Support UK
+Discinesia Ciliar
+Dyskinésie Ciliaire
+Kartagener
+Team PHenomenal Hope
+European Lung Foundation
+Heart and Lung Patients
+Swedish Heart and Lung Association
+Lung Foundation Australia
+Adult Congenital Heart Association
+HeartLife Foundation
+Pumping Marvellous Foundation
+John Ritter Foundation for Aortic Health
+Vereniging Hart-Beter
+Cure HHT
+National Hemophilia Foundation
+National Bleeding Disorders Foundation
+VWD Connect Foundation
+Platelet Disorder Support Association
+Thalassemia Foundation of Canada
+Dutch Sickle Cell Foundation
+Rare Trait Hope
+Atypical Hemolytic Uremic Syndrome Foundation
+Associazione Rete Italiana Mastocitosi
+Association Laurette Fugain
+Klippel Trenaunay
+CLOVES Syndrome
+PROS Foundation
+Lymphangiomatosis and Gorham
+Amniotic Fluid Embolism
+Kawasaki Disease Foundation
+Kidney Foundation of Canada
+National Kidney Foundation
+Dutch Kidney Foundation
+Association France REIN
+NephCure
+SINDROME NEFROSICA
+Alport Syndrome Foundation
+PKD Foundation
+Polycystic Kidney Disease Foundation
+Crohn's and Colitis
+Crohn's & Colitis
+International Foundation for Gastrointestinal Disorders
+European Liver Patients
+British Liver Trust
+Children's Liver Disease Foundation
+PSC Partners Seeking a Cure
+PSC Support
+Alagille Syndrome Alliance
+Action Hepatitis Canada
+APEHDia
+french patient association for oesophageal atresia
+ACHALASIA
+Celiac Disease Foundation
+Arthritis Foundation
+Arthritis Society
+Arthritis UK
+Reuma Nederland
+Danish Rheumatism Association
+Gigtforeningen
+Norwegian Rheumatism Association
+Swedish Rheumatism Association
+Global Healthy Living Foundation
+Angry@Arthritis
+Lupus Research Alliance
+Lupus Foundation of America
+LUPUS UK
+Myositis Association
+CureJM
+MIHRA Patient Advisory
+American Behcet's Disease Association
+Autoinflammatory Alliance
+Cure Blau Syndrome
+CRMO Foundation
+American Fibromyalgia Syndrome Association
+Brittle Bone Society
+Osteoporosis Association
+International FOP Association
+Klippel-Feil Syndrome
+Sacral Agenesis
+Scheuermann's Disease Fund
+Hidradenitis Suppurativa Foundation
+Psoriasis Association
+National Psoriasis Foundation
+Skin Cancer Foundation
+Foundation Fighting Blindness
+Curing Retinal Blindness Foundation
+Cure DHDDS
+Preeclampsia Foundation
+pProm Support
+Endometriose Stichting
+PEOPLE WITH ENDOMETRIOSIS
+Endosalpingiosis Foundation
+PCOS Challenge
+National Vulvodynia Association
+Breast Implant Victim Advocates
+Canadian Premature babies Foundation
+Recurrent Meningitis Association
+Meningitis Foundation
+Recurrent Respiratory Papillomatosis Foundation
+Hereditary Angioedema
+Immune Deficiency Foundation
+International Patient Organisation for Primary Immunodeficiencies
+San Francisco AIDS Foundation
+The AIDS Support Organization
+Philadelphia Fight
+National Eating Disorders Association
+Eating disorder Association
+International Obsessive-Compulsive Disorder Foundation
+Families Supporting Adults with Mental Illness
+McPin Foundation
+National Alliance on Mental Illness
+Coalition for People Living with Obesity
+The Thalidomide Trust
+The Challenging Behaviour Foundation
+EURORDIS
+National Organization for Rare Disorders
+Global Genes
+Genetic Alliance
+American Lung Association
+Asthma and Allergy Foundation of America
+Tourette Association
+Scleroderma Foundation
+National Scleroderma Foundation
+Sjogren's Foundation
+Ehlers-Danlos
+The Marfan Foundation
+Fragile X
+SCAD Alliance
+Interstitial Cystitis Association
+Turner Syndrome
+Hydrocephalus Association
+Spina Bifida Association
+Phelan-McDermid

@@ -118,3 +118,57 @@ test("ongoing projects filter by need and warn when a source page changed", asyn
   expect(joinable).toBeLessThan(all);
   await expect(page.locator("#jc")).toHaveText(`${joinable} projects`);
 });
+
+test("the study map and its list always show the same studies", async ({ page }) => {
+  await page.goto("/tools/patient-research.html#involved");
+  const count = async () => parseInt((await page.locator("#fk").textContent()).replace(",", ""), 10);
+  // Every study in the list has a link; "Show more" is pressed until the list is complete
+  const listed = async () => {
+    while (await page.locator("#fm").isVisible()) await page.locator("#fm").click();
+    return page.locator("#fl h3 a").count();
+  };
+  await expect(page.locator("#fl h3").first()).toBeVisible();
+  const all = await count();
+  expect(all).toBeGreaterThan(300);
+  await expect(page.locator("#fs")).toBeHidden();
+
+  await page.locator("#fc").selectOption("United States");
+  await page.locator("#fs").selectOption("Florida");
+  const florida = await count();
+  expect(florida).toBeGreaterThan(5);
+  expect(florida).toBeLessThan(all);
+  expect(await listed()).toBe(florida);
+  for (const w of await page.locator("#fl dl").evaluateAll((d) => d.map((x) => x.textContent))) expect(w).toContain("Florida");
+
+  // Zoom until a circle is one city; its number must match the list
+  for (let i = 0; i < 8 && !(await page.locator("#fp").isVisible()); i++) await page.locator("#mg .m").first().click();
+  await expect(page.locator("#fp")).toBeVisible();
+  const n = await page.locator("#mg .m.sel").getAttribute("data-n");
+  expect(await count()).toBe(Number(n));
+  await page.locator("#fp").click();
+  expect(await count()).toBe(florida);
+
+  await page.locator("#fx").click();
+  expect(await count()).toBe(all);
+  await page.locator("#fo").check();
+  const online = await listed();
+  expect(online).toBe(await count());
+  await expect(page.locator("#fl mark")).toHaveCount(online);
+  await page.locator("#fq").fill("zzzz");
+  await expect(page.locator("#fl")).toContainText("No open studies match");
+});
+
+test("near me sorts by distance and sends the location nowhere", async ({ page, context }) => {
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 28.602, longitude: -81.2 });
+  await page.goto("/tools/patient-research.html#involved");
+  await expect(page.locator("#fl h3").first()).toBeVisible();
+  const sent = [];
+  page.on("request", (r) => sent.push(r.url()));
+  await page.locator("#fn").click();
+  await expect(page.locator("#fk")).toContainText("within 100 miles");
+  const miles = (await page.locator("#fl dl").allTextContents()).map((t) => Number(t.match(/\((\d+) miles\)/)[1]));
+  expect(miles.length).toBeGreaterThan(1);
+  expect(miles).toEqual([...miles].sort((a, b) => a - b));
+  expect(sent).toEqual([]);
+});

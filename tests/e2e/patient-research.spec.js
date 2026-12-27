@@ -49,9 +49,16 @@ test("the Live sign goes away when updates stop arriving", async ({ page }) => {
   await serve(2);
   await page.goto("/tools/patient-research.html");
   await expect(page.locator("#live")).toBeVisible();
+  // The dot has to flash, including for visitors who ask for reduced motion.
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    await page.emulateMedia({ reducedMotion });
+    const opacity = () => page.locator("#live i").evaluate((e) => Number(getComputedStyle(e).opacity));
+    await expect.poll(opacity, { intervals: [60] }).toBeGreaterThan(0.9);
+    await expect.poll(opacity, { intervals: [60] }).toBeLessThan(0.2);
+  }
   await page.unrouteAll();
   await serve(20);
   await page.reload();
   await expect(page.locator("#status")).toContainText("days ago");
-  await expect(page.locator("#live")).toHaveCount(0);
+  await expect(page.locator("#live")).toBeHidden();
 });

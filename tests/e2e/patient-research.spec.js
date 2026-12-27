@@ -141,6 +141,7 @@ test("the study map and its list always show the same studies", async ({ page })
   for (const w of await page.locator("#fl dl").evaluateAll((d) => d.map((x) => x.textContent))) expect(w).toContain("Florida");
 
   // Zoom until a circle is one city; its number must match the list
+  await page.locator('#fw [data-k="s"]').click();
   for (let i = 0; i < 8 && !(await page.locator("#fp").isVisible()); i++) await page.locator("#mg .m").first().click();
   await expect(page.locator("#fp")).toBeVisible();
   const n = await page.locator("#mg .m.sel").getAttribute("data-n");
@@ -156,6 +157,28 @@ test("the study map and its list always show the same studies", async ({ page })
   await expect(page.locator("#fl mark")).toHaveCount(online);
   await page.locator("#fq").fill("zzzz");
   await expect(page.locator("#fl")).toContainText("No open studies match");
+});
+
+test("university study pages show on the map, by state and on their own", async ({ page }) => {
+  await page.goto("/tools/patient-research.html#involved");
+  await expect(page.locator("#ul h3").first()).toBeVisible();
+  const count = async () => parseInt(await page.locator("#uk").textContent(), 10);
+  expect(await count()).toBeGreaterThan(100);
+  await page.locator('#fw [data-k="u"]').click();
+  await expect(page.locator("#fa")).toBeHidden();
+  await page.locator("#fc").selectOption("United States");
+  await page.locator("#fs").selectOption("Florida");
+  await expect(page.locator("#ul")).toContainText("University of Central Florida");
+  const florida = await count();
+  while (await page.locator("#um").isVisible()) await page.locator("#um").click();
+  expect(await page.locator("#ul h3 a").count()).toBe(florida);
+  for (const w of await page.locator("#ul dl").allTextContents()) expect(w).toContain("Florida");
+  const shown = await page.locator("#mg .m").evaluateAll((m) => m.reduce((n, g) => n + Number(g.dataset.u), 0));
+  expect(shown).toBe(florida);
+  // These pages have no "online only" field, so the filter hides them and says why
+  await page.locator("#fo").check();
+  await expect(page.locator("#uk")).toContainText("hidden");
+  await expect(page.locator("#ul h3")).toHaveCount(0);
 });
 
 test("near me sorts by distance and sends the location nowhere", async ({ page, context }) => {

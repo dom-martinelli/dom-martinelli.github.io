@@ -13,3 +13,4 @@ python3 rules.py
 python3 feeds.py
 python3 projects.py || echo "project pages not checked this week"
 python3 studies.py || echo "study registry not read this week: last week's studies stay up"
+python3 places.py || echo "university pages not checked this week"

@@ -3,7 +3,7 @@
   "tab": "trials",
   "title": "Patient-Led Research Watch",
   "status": "live",
-  "line": "more than 8,700 PubMed papers since 2000 with patients, carers or patient organisations among the authors, in one filterable table that updates every Monday",
+  "line": "more than 8,700 PubMed papers since 2000 with patients, carers or patient organisations among the authors, plus a map of studies people can join. it updates every Monday",
   "question": "Which research papers have patients among their authors, and how can anyone follow new ones as they come out?",
   "interactive": "tools/patient-research.html",
   "host_file": "tools/patient-research.html",
@@ -12,18 +12,20 @@
     {"label": "Code on GitHub", "url": "https://github.com/dom-martinelli/dom-martinelli.github.io/tree/main/scripts/patient_research"},
     {"label": "Related project: do patients' ideas reach the research?", "url": "patient-led-science.html"}
   ],
-  "tools": ["Python", "PubMed E-utilities", "vanilla JavaScript", "GitHub Actions"],
+  "tools": ["Python", "PubMed E-utilities", "ClinicalTrials.gov API", "vanilla JavaScript", "GitHub Actions"],
   "skills": ["literature search design", "rule-based text classification", "scheduled data pipelines", "interactive tables"],
   "data": [
     "13,713 PubMed records whose affiliations, conflict-of-interest statements or abstracts mention a patient role or patient group",
-    "50 patient blogs, tweets, surveys and websites, with the 256 Long COVID papers that cite them"
+    "50 patient blogs, tweets, surveys and websites, with the 256 Long COVID papers that cite them",
+    "525 open studies on ClinicalTrials.gov that a patient organisation runs or helps fund, and 167 US university pages where people can find studies (26 December 2026)"
   ],
   "did": [
     "searched author affiliations, conflict-of-interest statements and abstracts for patient roles, patient groups and authors describing their own illness.",
     "sorted authors into three groups: patient or carer, patient organisation, and public contributor.",
     "added papers from my Long COVID and patient innovation projects.",
     "labelled a paper patient-led when its first author has a patient or patient organisation affiliation, and made that a filter.",
-    "set up a weekly job that tests the rules, fetches new PubMed records and republishes the page."
+    "set up a weekly job that tests the rules, fetches new PubMed records and republishes the page.",
+    "mapped open studies supported by patient organisations, and university pages for study volunteers, with filters for place, online only and healthy volunteers."
   ],
   "found": [
     "5,165 papers have a patient or carer author, 2,204 have an author from a patient organisation, and 1,389 have a public contributor (26 December 2026).",
@@ -32,17 +34,23 @@
   "calls": [
     "every row shows the exact wording that put the paper on the list, so a reader can check the label.",
     "patient organisation is its own group. someone at a charity may be a patient or a member of staff.",
-    "public contributors are kept apart from patients, since many are not patients."
+    "public contributors are kept apart from patients, since many are not patients.",
+    "the map says a study is supported by a patient organisation. funding a trial does not make it patient-led."
   ],
   "broke": [
     "an early rule read case reports as authors describing themselves (\"she was diagnosed with\"). abstracts now count only when the sentence names the authors.",
     "\"support group\" also matches a Japanese group of systematic reviewers. it is excluded by name."
   ],
   "not_shown": [
-    "patients who list only a university are missed, so the counts are minimums."
+    "patients who list only a university are missed, so the counts are minimums.",
+    "the university search found no page for participants at 86 of 187 R1 universities, so the map is incomplete."
   ],
   "figures": [
-    {"file": "assets/fig/patient-research-1.png", "note": "the papers table: filters across the top, one paper per line, with the wording that identifies the patient author highlighted.", "interactive": "tools/patient-research.html"}
+    {
+      "file": "assets/fig/patient-research-1.png",
+      "note": "the papers table: filters across the top, one paper per line, with the wording that identifies the patient author highlighted.",
+      "interactive": "tools/patient-research.html"
+    }
   ],
   "public": true
 }

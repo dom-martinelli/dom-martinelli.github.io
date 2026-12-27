@@ -1,0 +1,3 @@
+# Papers suggested by visitors that the PubMed search misses, one per line:
+# PubMed id | patient or group | the exact wording that says so | where the wording is
+# 12345678 | patient | The first author lives with lupus. | full text

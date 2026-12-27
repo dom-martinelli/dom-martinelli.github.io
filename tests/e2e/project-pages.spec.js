@@ -46,7 +46,7 @@ for (const file of pages) {
       const back = page.locator("a.back");
       await expect(back, "every project page needs the back link").toHaveCount(1);
       await back.click();
-      await expect(page.locator("h1")).toHaveText("Dom Martinelli");
+      await expect(page.locator("h1")).toHaveText("Dominic Martinelli");
     });
 
     test("renders no empty definition rows and no leaked placeholders", async ({ page }) => {

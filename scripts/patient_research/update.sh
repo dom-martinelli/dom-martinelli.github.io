@@ -10,3 +10,4 @@ last = json.load(open('../../tools/data/patient-research/papers.json'))['about']
 print((datetime.date.today() - datetime.date.fromisoformat(last)).days + 30)")
 python3 fetch.py "${1:-$since}"
 python3 rules.py
+python3 feeds.py

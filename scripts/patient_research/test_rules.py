@@ -1,5 +1,5 @@
 """python3 test_rules.py . Every line is real wording from PubMed (names removed)."""
-from rules import judge, kind
+from rules import judge, kind, topics
 from selfsaid import check
 
 CASES = {
@@ -27,7 +27,11 @@ SAID = [(1, "coi", "AB has lived experience of Long COVID."), (1, "coi", "Compet
   (0, "abstract", "She was diagnosed with herpes zoster and treated."), (0, "abstract", "Communication from physician to patient was poor."), (0, "abstract", "Diaries were written by the patient, visitors and staff.")]
 for want, field, s in SAID:
     if bool(check({"pmid": "0", "title": "", "abstract": "", "coi": ""} | {field: s})) != bool(want): bad.append((want, not want, s))
-TOTAL = sum(map(len, CASES.values())) + 1 + len(SAID)
+# Topic words must not match inside other words.
+TOPIC_CASES = [("Remote delivery of exercise", []), ("Adrenal crisis", ["Diabetes and hormones"]), ("Liver transplant", ["Gut and liver"]), ("End-stage renal disease", ["Kidney"])]
+for title, want in TOPIC_CASES:
+    if topics({"title": title, "keywords": [], "mesh": [], "pmid": "0"}, set()) != want: bad.append((want, "other topics", title))
+TOTAL = sum(map(len, CASES.values())) + 1 + len(SAID) + len(TOPIC_CASES)
 for b in bad: print("FAIL want %s got %s: %s" % b)
 print("%d of %d pass" % (TOTAL - len(bad), TOTAL))
 raise SystemExit(bool(bad))

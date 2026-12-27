@@ -10,6 +10,7 @@ Anything the search caught that fits none of these goes to held.json. Ids in hid
 """
 import json, pathlib, re
 
+from fetch import suggested
 from selfsaid import check
 
 D = pathlib.Path(__file__).resolve().parent
@@ -98,8 +99,8 @@ TOPICS = [(n, re.compile(rx, I)) for n, rx in [
     ("Brain and nerves", r"stroke|parkinson|dementia|alzheimer|multiple sclerosis|epilep|migraine|headache|neuropath|motor neuron|amyotrophic|huntington|ataxia|brain injur|cerebral palsy|aphasia|spinal cord"),
     ("Arthritis and autoimmune", r"arthrit|rheumat|lupus|scleroderma|systemic sclerosis|vasculit|sj[oö]gren|psoria|spondyl|myositis|gout"),
     ("Diabetes and hormones", r"diabet|thyroid|endocrin|obes|insulin|adrenal|polycystic ovar"), ("Heart and blood vessels", r"cardi|heart|hypertens|atrial|aort"),
-    ("Lungs", r"asthma|copd|pulmonary|respirator|cystic fibrosis|lung(?! cancer| neoplasm)|bronchiect"), ("Kidney", r"kidney|renal|dialysis|nephro|glomerul"),
-    ("Gut and liver", r"crohn|colitis|inflammatory bowel|celiac|coeliac|liver|hepat|gastro|irritable bowel"), ("HIV and infection", r"\bhiv\b|tubercul|hepatitis|sepsis|infectio|covid-19|antimicrobial"),
+    ("Lungs", r"asthma|copd|pulmonary|respirator|cystic fibrosis|lung(?! cancer| neoplasm)|bronchiect"), ("Kidney", r"kidney|\brenal|dialysis|nephro|glomerul"),
+    ("Gut and liver", r"crohn|colitis|inflammatory bowel|celiac|coeliac|\bliver|hepat|gastro|irritable bowel"), ("HIV and infection", r"\bhiv\b|tubercul|hepatitis|sepsis|infectio|covid-19|antimicrobial"),
     ("Blood conditions", r"h[a]?emophil|sickle|thalass|bleeding disorder|anemia|anaemia"), ("Rare disease", r"rare (disease|disorder|condition)|orphan drug|duchenne|gaucher|amyloidosis|lysosom|ehlers"),
     ("Pain", r"\bpain\b|fibromyalg"), ("Pregnancy and women's health", r"pregnan|birth|matern|perinatal|endometrio|menopaus|gyn[a]?ecolog|infertil"),
     ("Children", r"\bchild|p[a]?ediatr|neonat|adolescen|infant"), ("Doing research with patients", r"patient (and public )?(involvement|engagement|partner|participation)|public involvement|co-?production|co-?design|community-based participatory|research priorit|core outcome"),
@@ -158,6 +159,7 @@ def entry(r, own, lc):
 def main():
     raw = json.load(open(D / "raw.json"))
     own, lc = json.load(open(D / "own.json"))["papers"], set(json.load(open(D / "long_covid_ids.json")))
+    own = own | suggested()
     hide = {x.strip() for x in open(D / "hide.txt") if x.strip().isdigit()}
     path, held_path = OUT, D / "held.json"
     rows, held = {}, set()

@@ -108,6 +108,18 @@ def records(ids):
     return recs
 
 
+def suggested():
+    """add.txt as {id: wording}, in the shape rules.entry() reads."""
+    out = {}
+    for line in open(HERE / "add.txt", encoding="utf-8"):
+        if line.strip() and not line.startswith("#"):
+            pmid, kind, says, where = [x.strip() for x in line.split("|")]
+            if not pmid.isdigit() or kind not in ("patient", "group"):
+                raise SystemExit(f"add.txt: cannot read {line!r}")
+            out[pmid] = {"said": says, "where": where} if kind == "patient" else {"groups": [says]}
+    return out
+
+
 def main(arg):
     today = dt.date.today()
     full = "-" in arg
@@ -122,7 +134,7 @@ def main(arg):
     print(f"{len(ids)} records added {since} to {today}")
     # Papers from the two earlier projects (own.json) are fetched on a full rebuild only.
     own = json.load(open(HERE / "own.json"))["papers"] if full and (HERE / "own.json").exists() else {}
-    recs = records(ids + [p for p in own if p not in set(ids)])
+    recs = records(ids + [p for p in own | suggested() if p not in set(ids)])
     json.dump({"since": str(since), "until": str(today), "full": full, "hits": ids, "records": recs}, open(HERE / "raw.json", "w"))
 
 

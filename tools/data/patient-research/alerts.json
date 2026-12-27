@@ -1,0 +1,77 @@
+{
+"who": "(\"patient author\"[ad] OR \"patient authors\"[ad] OR \"patient co-author\"[ad] OR \"patient partner\"[ad] OR \"patient partners\"[ad] OR \"patient research partner\"[ad] OR \"patient advocate\"[ad] OR \"patient advocates\"[ad] OR \"patient representative\"[ad] OR \"patient representatives\"[ad] OR \"patient contributor\"[ad] OR \"patient collaborator\"[ad] OR \"patient expert\"[ad] OR \"expert patient\"[ad] OR \"patient advisor\"[ad] OR \"patient adviser\"[ad] OR \"patient researcher\"[ad] OR \"patient advisory\"[ad] OR \"patient and public involvement\"[ad] OR \"patient and public contributor\"[ad] OR \"public contributor\"[ad] OR \"PPI contributor\"[ad] OR \"PPI representative\"[ad] OR \"PPI member\"[ad] OR \"PPIE\"[ad] OR \"lived experience\"[ad] OR \"living experience\"[ad] OR \"lived expertise\"[ad] OR \"expert by experience\"[ad] OR \"experts by experience\"[ad] OR \"caregiver partner\"[ad] OR \"caregiver advocate\"[ad] OR \"carer representative\"[ad] OR \"family partner\"[ad] OR \"parent partner\"[ad] OR \"parent advocate\"[ad] OR \"parent representative\"[ad] OR \"consumer representative\"[ad] OR \"consumer advocate\"[ad] OR \"community representative\"[ad] OR \"citizen scientist\"[ad] OR \"survivor advocate\"[ad] OR \"cancer survivor\"[ad] OR \"research advocate\"[ad] OR \"person with\"[ad] OR \"patient reference group\"[ad] OR \"patient-led research collaborative\"[ad] OR \"patient organization\"[ad] OR \"patient organisation\"[ad] OR \"patient association\"[ad] OR \"patients association\"[ad] OR \"patient alliance\"[ad] OR \"patient advocacy\"[ad] OR \"patient society\"[ad] OR \"patient network\"[ad] OR \"patient council\"[ad] OR \"support group\"[ad] OR \"long covid support\"[ad] OR \"long covid sos\"[ad] OR \"long covid kids\"[ad] OR \"body politic\"[ad] OR \"open medicine foundation\"[ad] OR \"solve m.e.\"[ad] OR \"me association\"[ad] OR \"european patients forum\"[ad] OR \"EURORDIS\"[ad] OR \"national organization for rare disorders\"[ad] OR \"survivor corps\"[ad] OR \"long covid scotland\"[ad] OR \"long covid europe\"[ad] OR \"long covid ireland\"[ad] OR \"long covid families\"[ad] OR \"long haulers\"[ad] OR \"apresj20\"[ad] OR \"abscent\"[ad])",
+"topics": {
+"Long COVID": {
+"q": "(\"long covid\"[tw] OR \"long haul\"[tw] OR \"post covid\"[tw] OR \"post acute covid 19 syndrome\"[tw])",
+"feed": "long-covid"
+},
+"ME/CFS": {
+"q": "(\"chronic fatigue\"[tw] OR \"myalgic encephalomyelitis\"[tw])",
+"feed": "me-cfs"
+},
+"Cancer": {
+"q": "(cancer[tw] OR neoplasms[tw] OR tumor[tw] OR oncology[tw] OR leukemia[tw] OR lymphoma[tw] OR myeloma[tw] OR melanoma[tw] OR sarcoma[tw] OR glioma[tw])",
+"feed": "cancer"
+},
+"Mental health": {
+"q": "(\"mental health\"[tw] OR \"mental disorders\"[tw] OR psychiatry[tw] OR psychosis[tw] OR schizophrenia[tw] OR depression[tw] OR suicide[tw] OR anxiety[tw] OR bipolar[tw] OR \"eating disorders\"[tw])",
+"feed": "mental-health"
+},
+"Brain and nerves": {
+"q": "(stroke[tw] OR parkinson[tw] OR dementia[tw] OR alzheimer[tw] OR \"multiple sclerosis\"[tw] OR epilepsy[tw] OR migraine[tw] OR headache[tw] OR neuropathy[tw] OR \"motor neuron disease\"[tw] OR \"amyotrophic lateral sclerosis\"[tw] OR ataxia[tw] OR \"brain injury\"[tw] OR \"cerebral palsy\"[tw] OR aphasia[tw] OR \"spinal cord\"[tw])",
+"feed": "brain-and-nerves"
+},
+"Arthritis and autoimmune": {
+"q": "(arthrit*[tw] OR rheumat*[tw] OR lupus[tw] OR scleroderma[tw] OR \"systemic sclerosis\"[tw] OR vasculit*[tw] OR sjogren*[tw] OR psoria*[tw] OR spondyl*[tw] OR myositis[tw] OR gout[tw])",
+"feed": "arthritis-and-autoimmune"
+},
+"Diabetes and hormones": {
+"q": "(diabetes[tw] OR thyroid[tw] OR endocrine[tw] OR obesity[tw] OR insulin[tw] OR adrenal[tw] OR \"polycystic ovary syndrome\"[tw])",
+"feed": "diabetes-and-hormones"
+},
+"Heart and blood vessels": {
+"q": "(heart[tw] OR cardiac[tw] OR cardiovascular[tw] OR cardiology[tw] OR hypertension[tw] OR \"atrial fibrillation\"[tw] OR aortic[tw])",
+"feed": "heart-and-blood-vessels"
+},
+"Lungs": {
+"q": "(asthma[tw] OR copd[tw] OR pulmonary[tw] OR respirator*[tw] OR \"cystic fibrosis\"[tw] OR bronchiect*[tw] OR lung*[tw])",
+"feed": "lungs"
+},
+"Kidney": {
+"q": "(kidney*[tw] OR renal[tw] OR dialysis[tw] OR hemodialysis[tw] OR nephro*[tw] OR glomerul*[tw] OR nephri*[tw])",
+"feed": "kidney"
+},
+"Gut and liver": {
+"q": "(crohn*[tw] OR colitis[tw] OR \"inflammatory bowel\"[tw] OR celiac[tw] OR coeliac[tw] OR liver[tw] OR hepat*[tw] OR gastro*[tw] OR \"irritable bowel\"[tw])",
+"feed": "gut-and-liver"
+},
+"HIV and infection": {
+"q": "(hiv[tw] OR tuberculosis[tw] OR hepatitis[tw] OR sepsis[tw] OR infection[tw] OR infectious[tw] OR \"covid 19\"[tw] OR antimicrobial[tw])",
+"feed": "hiv-and-infection"
+},
+"Blood conditions": {
+"q": "(hemophil*[tw] OR haemophil*[tw] OR sickle[tw] OR thalass*[tw] OR \"bleeding disorder\"[tw] OR \"bleeding disorders\"[tw] OR anemia[tw] OR anaemia[tw])",
+"feed": "blood-conditions"
+},
+"Rare disease": {
+"q": "(\"rare disease\"[tw] OR \"rare diseases\"[tw] OR \"rare disorder\"[tw] OR \"rare condition\"[tw] OR \"orphan drug\"[tw] OR duchenne[tw] OR amyloidosis[tw] OR lysosomal[tw] OR \"ehlers danlos\"[tw])",
+"feed": "rare-disease"
+},
+"Pain": {
+"q": "(pain[tw] OR fibromyalgia[tw])",
+"feed": "pain"
+},
+"Pregnancy and women's health": {
+"q": "(pregnancy[tw] OR birth[tw] OR maternal[tw] OR perinatal[tw] OR endometriosis[tw] OR menopause[tw] OR gynecology[tw] OR infertility[tw])",
+"feed": "pregnancy-and-womens-health"
+},
+"Children": {
+"q": "(child[tw] OR children[tw] OR childhood[tw] OR pediatric[tw] OR paediatric[tw] OR neonatal[tw] OR adolescent[tw] OR infant[tw])",
+"feed": "children"
+},
+"Doing research with patients": {
+"q": "(\"patient involvement\"[tw] OR \"patient engagement\"[tw] OR \"patient participation\"[tw] OR \"patient partners\"[tw] OR \"public involvement\"[tw] OR coproduction[tw] OR \"co-design\"[tw] OR \"core outcome\"[tw] OR \"research priorities\"[tw])",
+"feed": "doing-research-with-patients"
+}
+}
+}

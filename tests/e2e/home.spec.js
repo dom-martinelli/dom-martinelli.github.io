@@ -13,8 +13,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("loads with the name and a document title", async ({ page }) => {
-  await expect(page.locator("h1")).toHaveText("Dom Martinelli");
-  await expect(page).toHaveTitle(/Dom Martinelli/);
+  await expect(page.locator("h1")).toHaveText("Dominic Martinelli");
+  await expect(page).toHaveTitle(/Dominic Martinelli/);
 });
 
 test("each shelf's count badge matches the number of cards under it", async ({ page }) => {

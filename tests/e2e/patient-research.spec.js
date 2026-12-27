@@ -62,3 +62,38 @@ test("the Live sign goes away when updates stop arriving", async ({ page }) => {
   await expect(page.locator("#status")).toContainText("days ago");
   await expect(page.locator("#live")).toBeHidden();
 });
+
+test("suggestions become a ready-written message", async ({ page }) => {
+  await page.goto("/tools/patient-research.html#run");
+  await expect(page.locator("#d-run")).toBeVisible();
+  await expect(page.locator("#d-join")).toBeHidden();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await page.locator("#d-run .sugg").click();
+  await expect(page.locator("#sk")).toHaveValue("Ongoing patient-led project");
+  await page.fill("#su", "https://example.org/a?b=1&c=2");
+  await page.fill("#sw", "Run by patients & carers");
+  const mail = await page.locator("#sm").getAttribute("href");
+  expect(mail).toMatch(/^mailto:[^?]+@[^?]+\?subject=/);
+  expect(decodeURIComponent(mail)).toContain("https://example.org/a?b=1&c=2\nWhy: Run by patients & carers");
+  expect(new URL(await page.locator("#sg").getAttribute("href")).searchParams.get("body")).toContain("patients & carers");
+});
+
+test("alerts carry the visitor's keywords and topic to PubMed", async ({ page, request }) => {
+  await page.goto("/tools/patient-research.html");
+  await expect(page.locator("#status")).toContainText("Updated");
+  await page.fill("#q", "fatigue");
+  await page.selectOption("#topic", "Long COVID");
+  await page.click("#alert");
+  const url = new URL(await page.locator("#ap").getAttribute("href"));
+  expect(url.hostname).toBe("pubmed.ncbi.nlm.nih.gov");
+  const term = url.searchParams.get("term");
+  expect(term).toContain("(fatigue) AND (");
+  expect(term).toContain('"long covid"[tw]');
+  expect(term).toContain('"patient author"[ad]');
+  for (const t of await page.locator("#at option").evaluateAll((o) => o.map((x) => x.value))) {
+    await page.selectOption("#at", t);
+    const feed = await request.get("/tools/" + (await page.locator("#af").getAttribute("href")));
+    expect(feed.ok(), t).toBe(true);
+    expect(await feed.text()).toContain("<item>");
+  }
+});

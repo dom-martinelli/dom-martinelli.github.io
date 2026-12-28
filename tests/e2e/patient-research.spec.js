@@ -96,6 +96,10 @@ test("alerts carry the visitor's keywords and topic to PubMed", async ({ page, r
     const feed = await request.get("/tools/" + (await page.locator("#af").getAttribute("href")));
     expect(feed.ok(), t).toBe(true);
     expect(await feed.text()).toContain("<item>");
+    const mail = new URL(await page.locator("#ae").getAttribute("href"));
+    expect(mail.hostname).toBe("feedrabbit.com");
+    expect(mail.searchParams.get("url")).toBe(await page.locator("#af").evaluate((a) => a.href)); // a full address, since Feedrabbit has to fetch it
+    await expect(page.locator("#ae")).toHaveText(`Get ${t || "all new"} papers by email`);
   }
 });
 

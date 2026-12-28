@@ -79,6 +79,7 @@ test("suggestions become a ready-written message", async ({ page }) => {
 });
 
 test("alerts carry the visitor's keywords and topic to PubMed", async ({ page, request }) => {
+  test.setTimeout(45_000); // opens all 19 feeds
   await page.goto("/tools/patient-research.html");
   await expect(page.locator("#status")).toContainText("Updated");
   await page.fill("#q", "fatigue");
@@ -198,4 +199,35 @@ test("near me sorts by distance and sends the location nowhere", async ({ page, 
   expect(miles.length).toBeGreaterThan(1);
   expect(miles).toEqual([...miles].sort((a, b) => a - b));
   expect(sent).toEqual([]);
+});
+
+test("the map zooms with a pinch and keeps the spot between the fingers still", async ({ page }) => {
+  await page.goto("/tools/patient-research.html#involved");
+  await expect(page.locator("#fk")).toContainText("open stud");
+  await page.locator("#map").scrollIntoViewIfNeeded();
+  const run = (steps) =>
+    page.evaluate((steps) => {
+      const svg = document.querySelector("#mv"), b = svg.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      const spot = () => { const v = svg.viewBox.baseVal; return [v.x + v.width / 2, v.y + v.height / 2, v.width]; };
+      const send = (type, id, dx) => svg.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: "touch", clientX: cx + dx, clientY: cy, bubbles: true }));
+      const before = spot();
+      send("pointerdown", 1, -steps[0]); send("pointerdown", 2, steps[0]);
+      for (const d of steps.slice(1)) { send("pointermove", 1, -d); send("pointermove", 2, d); }
+      send("pointerup", 1, 0); send("pointerup", 2, 0);
+      return { before, after: spot() };
+    }, steps);
+  const closer = await run([30, 45, 60, 90]);
+  expect(closer.after[2]).toBeCloseTo(closer.before[2] / 3, 0);
+  expect(Math.abs(closer.after[0] - closer.before[0])).toBeLessThan(2);
+  const back = await run([90, 60, 30]);
+  expect(back.after[2]).toBeCloseTo(closer.before[2], 0);
+  // trackpad pinch
+  const w = await page.evaluate(() => {
+    const svg = document.querySelector("#mv"), b = svg.getBoundingClientRect(), a = svg.viewBox.baseVal.width;
+    const go = (ctrlKey) => { const e = new WheelEvent("wheel", { deltaY: -50, ctrlKey, clientX: b.left + 90, clientY: b.top + 90, bubbles: true, cancelable: true }); svg.dispatchEvent(e); return [e.defaultPrevented, svg.viewBox.baseVal.width]; };
+    return { a, plain: go(false), pinch: go(true) };
+  });
+  expect(w.plain).toEqual([false, w.a]); // ordinary scrolling still moves the page
+  expect(w.pinch[0]).toBe(true);
+  expect(w.pinch[1]).toBeLessThan(w.a);
 });

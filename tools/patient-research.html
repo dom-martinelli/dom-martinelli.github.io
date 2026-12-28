@@ -108,7 +108,7 @@ dialog h2{font-size:20px;margin-bottom:6px}dialog h3{font-size:16px;margin:18px 
 <p>Open studies supported by a patient organisation, from ClinicalTrials.gov, and US university pages where people can find studies or join a volunteer list. Support can mean running a study or helping to fund it. Being listed here isn't advice to join, so talk to the study team before you decide.</p>
 <div class="bar"><input type="search" id="fq" placeholder="Search condition, study, organisation or school" aria-label="Search studies"><select id="fc" aria-label="Country"><option value="">All countries</option></select><select id="fs" aria-label="State or province" hidden></select><label><input type="checkbox" id="fo">Online only</label><label><input type="checkbox" id="fh">Healthy volunteers welcome</label><button id="fn" aria-pressed="false">Near me</button><button id="fx">Clear filters</button></div>
 <div class="find"><div id="mapbox"><div id="map"><svg id="mv" role="img" aria-label="Map of studies and university pages. The lists beside it hold the same entries."><path class="c" id="mc"/><path class="u" id="mu"/><g id="mg"></g></svg><div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zw">World</button></div><div id="tip" hidden></div></div>
-<p class="soft" id="mnote" style="font-size:13.5px;margin-top:6px"><i class="key"></i>Studies &nbsp; <i class="key q"></i>University pages. Select a marker to zoom in or to list what is in that city.</p></div>
+<p class="soft" id="mnote" style="font-size:13.5px;margin-top:6px"><i class="key"></i>Studies &nbsp; <i class="key q"></i>University pages. Pinch to zoom, or select a marker to zoom in or to list what is in that city.</p></div>
 <div><div class="count"><div class="kinds" id="fw" role="group" aria-label="What to show"></div><button id="fp" hidden></button></div>
 <div id="fa"><h3 class="sub" id="fk" role="status">Loading studies</h3><ul class="ways" id="fl"></ul><button id="fm" hidden>Show more</button></div>
 <div id="ua"><h3 class="sub" id="uk" role="status"></h3><ul class="ways" id="ul"></ul><button id="um" hidden>Show more</button></div></div></div>
@@ -153,6 +153,7 @@ dialog h2{font-size:20px;margin-bottom:6px}dialog h3{font-size:16px;margin:18px 
 <li>Papers added after 26 December 2026 are sorted by the rules alone. Nobody reads them first.</li>
 <li>Patients who list only a university, or who mention their illness only in the body of a paper, are missed. Full text was checked for Long COVID papers alone.</li>
 <li>Most PubMed records from before 2014 list an affiliation for the first author only, so early years are undercounted.</li>
+<li>Some journals print one address block for all authors. PubMed gives no position for a patient named in such a block, so those papers are left out of "Patient-led" (265 papers show no position). Until 28 December 2026 the filter wrongly counted some of them: the total was 866 and is now 688.</li>
 <li>The ongoing projects list is a hand-picked sample of groups that publish their plans online in English. Long COVID and ME/CFS are over-represented.</li>
 <li>A study is missed if its patient organisation isn't on the list or isn't named in the registry. New online studies are tagged only after someone reads the record.</li>
 <li>A university missing from the map may still have a page for participants. The search did not find one for 86 R1 and 113 R2 universities.</li>
@@ -309,9 +310,20 @@ $('mg').onclick=e=>{const g=e.target.closest('.m');if(!g||drag?.far)return;const
   if(ids.length>1&&Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))>.02&&V.w>3.1){const w=V.w;fit(ps);if(V.w>w*.6){V.w=w;const p=ps[0].m;V.x=p[0]-w/2;V.y=p[1]-w*H()/W()/2;zoom(.4)}marks()}
   else{pick=ps[0];shown=more=10;marks();list();if(innerWidth<900)$('fp').scrollIntoView({block:'center'})}};
 $('mg').onpointerover=e=>{const g=e.target.closest('.m');if(!g)return;const i=g.dataset.i.split(',');$('tip').hidden=false;$('tip').textContent=`${pname(Q[i[0]])}${i.length>1?` and ${i.length-1} more place${i.length>2?'s':''}`:''}: ${[[g.dataset.n,'study','studies'],[g.dataset.u,'university page','university pages']].filter(x=>x[0]>0).map(x=>`${x[0]} ${x[x[0]==1?1:2]}`).join(', ')}`};$('mg').onpointerout=()=>$('tip').hidden=true;
-G.onpointerdown=e=>drag={x:e.clientX,y:e.clientY,V:{...V},on:true};
-addEventListener('pointermove',e=>{if(!drag?.on)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.far&&Math.hypot(dx,dy)<5)return;drag.far=true;const k=V.w/W();V.x=drag.V.x-dx*k;V.y=drag.V.y-dy*k;G.setAttribute('viewBox',`${V.x} ${V.y} ${V.w} ${V.w*H()/W()}`)});
-for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{if(drag)drag.on=false});
+// One finger moves the map sideways, two fingers pinch, and a trackpad pinch arrives as a wheel event with ctrlKey
+const F=new Map();let gap=0,mid=null;
+const pan=(dx,dy)=>{const k=V.w/W();V.x-=dx*k;V.y-=dy*k;G.setAttribute('viewBox',`${V.x} ${V.y} ${V.w} ${V.w*H()/W()}`)};
+const at=(cx,cy)=>{const b=G.getBoundingClientRect(),k=V.w/W();return[V.x+(cx-b.left)*k,V.y+(cy-b.top)*k]};
+const two=()=>{const[a,b]=[...F.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+G.onpointerdown=e=>{F.set(e.pointerId,{x:e.clientX,y:e.clientY});if(F.size==1)drag={x:e.clientX,y:e.clientY,far:false};if(F.size==2){const t=two();gap=t.d;mid=t;drag.far=true}};
+addEventListener('pointermove',e=>{const f=F.get(e.pointerId);if(!f)return;const dx=e.clientX-f.x,dy=e.clientY-f.y;
+  if(F.size==1){if(!drag.far&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;drag.far=true;f.x=e.clientX;f.y=e.clientY;return pan(dx,dy)}
+  f.x=e.clientX;f.y=e.clientY;if(F.size!=2)return;const t=two();pan(t.x-mid.x,t.y-mid.y);zoom(gap/t.d,...at(t.x,t.y));gap=t.d;mid=t});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{F.delete(e.pointerId);if(F.size==2){const t=two();gap=t.d;mid=t}});
+// Without this the browser takes a two-finger touch as page zoom and cancels the pointers
+for(const n of['touchstart','touchmove'])G.addEventListener(n,e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+G.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.01),...at(e.clientX,e.clientY))},{passive:false});
+let g0=1;for(const n of['gesturestart','gesturechange'])G.addEventListener(n,e=>{e.preventDefault();if(F.size)return;if(n=='gesturestart')g0=e.scale;else{zoom(g0/e.scale,...at(e.clientX,e.clientY));g0=e.scale}});
 addEventListener('resize',()=>{if(R.length&&!$('s-involved').hidden)marks()});
 // Loaded the first time the tab opens, so the papers table stays quick
 const start=()=>{if($('s-involved').hidden||$('d-join').hidden)return;if(asked++)return R.length&&marks();

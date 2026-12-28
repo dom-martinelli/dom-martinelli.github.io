@@ -78,17 +78,31 @@ def belongs(piece, author, surnames):
     return not named or any(author["name"].endswith(s) for s in named)
 
 
+def shared(aff, i, rec):
+    """True when one address string covers several authors. Some journals print a single block for everyone and
+    PubMed files it under author 1, so it can't show which author holds the patient role."""
+    me = rec["authors"][i - 1]["name"].split() or [""]
+    if len(rec["authors"]) == 1 or re.search(r"\([^)]*\b" + re.escape(me[-1]) + r"\b[^)]*\)", aff):
+        return False
+    initials = [re.sub(r"[^A-Z]", "", x) for x in re.findall(r"\(((?:[A-Z]\.?[ -]?){2,4})\)", aff)]
+    if len(aff) > 250 or (initials and not any(x[0] == me[0][:1] and x[-1] == me[-1][:1] for x in initials if len(aff) > 60 and x not in ("USA", "UK", "US", "PPI"))
+                          and any(x not in ("USA", "UK", "US", "PPI", "NHS") and any(a["name"] and x[0] == a["name"][0] and x[-1] == a["name"].split()[-1][0] for a in rec["authors"]) for x in initials)):
+        return True
+    others = [a["name"] for n, a in enumerate(rec["authors"], 1) if n != i and a["name"] and not a["group"]]
+    return any(len(x.split()[-1]) > 3 and x.split()[-1] != me[-1] and re.search(r"\b" + re.escape(x.split()[-1]) + r"\b", aff) and re.search(r"\b" + re.escape(x.split()[0][0]), aff) for x in others)
+
+
 def judge(rec):
     surnames = {a["name"].split()[-1] for a in rec["authors"] if a["name"] and not a["group"]}
     found = []
     for i, a in enumerate(rec["authors"], 1):
         best = None
-        for p in (q for aff in a["affs"] for q in pieces(aff)):
+        for aff, p in ((aff, q) for aff in a["affs"] for q in pieces(aff)):
             k = kind(p)
             if k and belongs(p, a, surnames) and (best is None or "patient group public".split().index(k) < "patient group public".split().index(best[0])):
-                best = (k, p)
+                best = (k, p, aff)
         if best:
-            found.append({"n": i, "kind": best[0], "says": crop(best[1])})
+            found.append({"n": 0 if shared(best[2], i, rec) else i, "kind": best[0], "says": crop(best[1])})  # 0: position unknown
     return found
 
 
@@ -118,9 +132,9 @@ def org_piece(rec, orgs):
     out = {}
     for i, a in enumerate(rec["authors"], 1):
         for org in orgs:
-            hit = next((p for aff in a["affs"] for p in pieces(aff) if norm(org).strip() in norm(p)), None)
+            hit = next(((p, aff) for aff in a["affs"] for p in pieces(aff) if norm(org).strip() in norm(p)), None)
             if hit:
-                out.setdefault(hit[:200], []).append(i)
+                out.setdefault(hit[0][:200], []).extend([] if shared(hit[1], i, rec) else [i])
                 break
     return out
 
@@ -145,7 +159,7 @@ def entry(r, own, lc):
     if k:
         lines = {}
         for x in f:
-            if x["kind"] == k: lines.setdefault(x["says"], []).append(x["n"])
+            if x["kind"] == k: lines.setdefault(x["says"], []).extend([x["n"]] * bool(x["n"]))
         first = f[0]["n"] == 1 and f[0]["kind"] in ("patient", "group")
         return base | {"k": k, "e": "byline", "f": int(first), "s": [[s, n] for s, n in list(lines.items())[:3]]} | tail, None
     o = org_piece(r, mine["orgs"]) if "orgs" in mine else {}

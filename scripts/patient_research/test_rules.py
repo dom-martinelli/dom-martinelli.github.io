@@ -19,6 +19,13 @@ bad = [(want, kind(c), c) for want, cs in CASES.items() for c in cs if kind(c) !
 block = "Department of Medicine (Hopkins, Xie), McMaster; Patient partner and person living with PCC (Beaulieu), Montreal"
 got = judge({"authors": [{"name": n, "group": False, "affs": [block]} for n in ("A Hopkins", "B Xie", "C Beaulieu")]})
 if [g["n"] for g in got] != [3]: bad.append(("only author 3", got, "shared address block"))
+# A patient role in an address that covers several authors must not make author 1 the patient.
+SHARED = [(0, "Anna Balaban; Deborah Collyar", "Mayo Clinic; Deborah Collyar, Patient Advocate in Research, Danville, CA"), (0, "Anna Basch; Diane Paul", "Memorial Hospital, New York; Patient Advocate, New York, NY (DP)"),
+  (0, "Anna Li; Ben Ho", "Oxford University Hospitals, Oxford. " * 8 + "Patient representative, UK"), (1, "Mike Bleskie; Ann Lee", "Patient partner (Bleskie), Ottawa, Ont"),
+  (1, "Kai Sole", "Patient author. " + "Long biography. " * 30), (1, "Rose Hill; Ann Lee", "Patient Partner, Holiday, FL, USA")]
+for want, names, aff in SHARED:
+    g = judge({"authors": [{"name": n, "group": False, "affs": [aff] if k == 0 else []} for k, n in enumerate(names.split("; "))]})
+    if [x["n"] for x in g] != [want]: bad.append((want, g, aff[:80]))
 # Statements in which an author says they are a patient, and lookalikes. Initials changed.
 SAID = [(1, "coi", "AB has lived experience of Long COVID."), (1, "coi", "Competing interests: CD lives with adrenal cancer."), (1, "coi", "XY was diagnosed with ME/CFS in 2006."),
   (1, "coi", "All authors have lived experience of diabetes."), (1, "coi", "She is also a person with Long COVID."), (0, "coi", "AB received a grant from the National Association of People Living with HIV."),
@@ -31,7 +38,7 @@ for want, field, s in SAID:
 TOPIC_CASES = [("Remote delivery of exercise", []), ("Adrenal crisis", ["Diabetes and hormones"]), ("Liver transplant", ["Gut and liver"]), ("End-stage renal disease", ["Kidney"])]
 for title, want in TOPIC_CASES:
     if topics({"title": title, "keywords": [], "mesh": [], "pmid": "0"}, set()) != want: bad.append((want, "other topics", title))
-TOTAL = sum(map(len, CASES.values())) + 1 + len(SAID) + len(TOPIC_CASES)
+TOTAL = sum(map(len, CASES.values())) + 1 + len(SHARED) + len(SAID) + len(TOPIC_CASES)
 for b in bad: print("FAIL want %s got %s: %s" % b)
 print("%d of %d pass" % (TOTAL - len(bad), TOTAL))
 raise SystemExit(bool(bad))

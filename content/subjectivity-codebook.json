@@ -4,7 +4,7 @@
   "title": "A codebook for what medical graders actually disagree about",
   "status": "in progress",
   "public": true,
-  "featured": 24,
+  "featured": 25,
   "line": "not whether a checklist line is debatable, but what the disagreement is about: seven types, built from 79 hand-read lines",
   "question": "A benchmark's checklist lines get scored by physicians who often disagree. A regex can say a line looks debatable. What it cannot say is what two clinicians would be arguing about, which is the thing that decides whether the disagreement is a flaw or the point.",
   "tools": [

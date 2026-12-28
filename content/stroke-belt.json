@@ -79,7 +79,7 @@
     "lower insurance coverage tracks a larger rise in hypertension prevalence between 2019 and 2021, slope -0.257, permutation p = 0.001."
   ],
   "public": true,
-  "featured": 8,
+  "featured": 9,
   "did": [
     "joined CDC PLACES tract estimates to ACS demographics and Census TIGER geometries across the Stroke Belt states, 18,063 tracts after cleaning.",
     "fitted a standardised linear model for medication coverage among diagnosed adults on the share of Black residents and the share insured, then tested the coefficient of interest against 300 label permutations rather than against a normal theory p-value.",

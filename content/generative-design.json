@@ -53,7 +53,7 @@
   ],
   "host_file": "",
   "public": true,
-  "featured": 21,
+  "featured": 22,
   "did": [
     "built the architecture the 2022 review was about: a character-level VAE over SMILES strings, a bidirectional GRU encoder into a 64-dimensional latent space and a GRU decoder back out, the Gomez-Bombarelli design in miniature.",
     "trained it for 45 epochs on an Apple GPU through Metal, about seven and a half minutes.",

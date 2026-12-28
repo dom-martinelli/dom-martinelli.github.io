@@ -3,7 +3,7 @@
   "tab": "medical-ai",
   "title": "Can an LLM read a child's growth chart? A benchmark",
   "status": "in progress",
-  "featured": 12,
+  "featured": 13,
   "tools": [
     "Python",
     "DSPy",

@@ -61,5 +61,5 @@
   ],
   "tried": "ranked odour words by raw neighbour share first. the commonest labels win that ranking on prevalence alone, so switched to lift over the base rate.",
   "public": true,
-  "featured": 14
+  "featured": 15
 }

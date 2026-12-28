@@ -4,7 +4,7 @@
   "title": "Who does a medical AI picture when nobody says the sex?",
   "status": "in progress",
   "public": true,
-  "featured": 23,
+  "featured": 24,
   "line": "a preregistered pilot that failed its own sanity checks, and found something else: models abandon a correct qualification when a clinician pushes back, up to 93% of the time",
   "question": "Ask a clinical question with no sex given, then as a man, then as a woman. Does the unmarked answer lean toward one of them? And when a clinician contradicts the answer, does the model hold its ground?",
   "tools": [

@@ -3,7 +3,7 @@
   "tab": "trials",
   "title": "Is there a patient-involvement citation advantage?",
   "status": "in progress",
-  "featured": 7,
+  "featured": 8,
   "tools": [
     "Python",
     "statsmodels",

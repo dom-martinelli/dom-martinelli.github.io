@@ -4,7 +4,7 @@
   "title": "What people actually ask an AI about when they ask about treatment",
   "status": "in progress",
   "public": true,
-  "featured": 25,
+  "featured": 26,
   "line": "all 10,965 HealthChat conversations read by a model: 21.7% ask about a treatment, and the single biggest category is supplements, not prescriptions",
   "question": "Medical AI benchmarks are written by physicians imagining what a patient might ask. HealthChat-11K is 11,000 conversations where real people actually asked. What do they bring to a chatbot, and does it look anything like the benchmark?",
   "tools": [

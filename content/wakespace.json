@@ -82,5 +82,5 @@
     "STRING confidence is evidence that two proteins act together, drawn from experiments, databases, co-expression and text mining. It is not a measurement of binding, and a sparse node can mean an understudied protein rather than an unconnected one.",
     "no GLP-1 drug is in the chemical panel. the receptor is in the network, the drugs are not in the scatter."
   ],
-  "featured": 9
+  "featured": 10
 }

@@ -13,49 +13,49 @@ To move a card, change its `featured` number and run `python3 build.py`.
    <sub>featured 2 · in progress · 18 figures</sub>
 3. **growthradar-lite** — A growth chart you can run on your own EHR data  
    <sub>featured 3 · live · 1 figure</sub>
-4. **patient-led-science** — Do patients' ideas reach the research?  
-   <sub>featured 4 · in progress · 5 figures</sub>
-5. **fda-ai-devices** — FDA-authorized AI devices  
-   <sub>featured 5 · live · 1 figure</sub>
-6. **pgx-trials** — Countries behind PharmGKB gene–drug evidence, over time  
-   <sub>featured 6 · exploratory · 1 figure</sub>
-7. **patient-innovation-index** — Is there a patient-involvement citation advantage?  
-   <sub>featured 7 · in progress · 4 figures</sub>
-8. **stroke-belt** — Hypertension treatment and insurance coverage in the Stroke Belt  
-   <sub>featured 8 · finished · 5 figures</sub>
-9. **wakespace** — Reward-pathway drugs by shared chemistry and target network  
-   <sub>featured 9 · finished · 4 figures</sub>
-10. **growth-medqa-explorer** — Browse the growth-chart benchmark and compare LLMs on it  
-   <sub>featured 10 · live · 3 figures</sub>
-11. **benchmark-item-audit** — Are the questions sound enough to grade a model on?  
-   <sub>featured 11 · finished · 1 figure</sub>
-12. **growth-medqa** — Can an LLM read a child's growth chart? A benchmark  
-   <sub>featured 12 · in progress · 8 figures</sub>
-13. **wegovy-teardown** — Wegovy vs. Zepbound: a commercial teardown  
-   <sub>featured 13 · finished · 5 figures</sub>
-14. **sweetspace** — Odor and sweetness across 3,522 flavor molecules  
-   <sub>featured 14 · in progress · 3 figures</sub>
-15. **evidence-lag** — Lag from new evidence to guidelines, labels and papers, in four cases  
-   <sub>featured 15 · in progress · 4 figures</sub>
-16. **pkpd-simulator** — Interactive pharmacokinetic model: dose, clearance and half-life  
-   <sub>featured 16 · finished · 1 figure</sub>
-17. **patient-flows** — Where Southern patients go for a hospital stay  
-   <sub>featured 17 · done · 1 figure</sub>
-18. **bupropion-market** — Grouping antidepressants by monoamine transporter activity  
-   <sub>featured 18 · in progress · 3 figures</sub>
-19. **treated-disease** — Separating diabetes from metformin effects in blood proteins  
-   <sub>featured 19 · finished · 1 figure</sub>
-20. **emory-vascular** — What a blood signature of diabetes medication is actually made of  
-   <sub>featured 20 · finished · 10 figures</sub>
-21. **generative-design** — What a generative model for drug design actually hands you  
-   <sub>featured 21 · finished · 2 figures</sub>
-22. **clinician-pushback** — When clinicians push back on medical AI in print  
-   <sub>featured 22 · in progress · 0 figures</sub>
-23. **unmarked-patient** — Who does a medical AI picture when nobody says the sex?  
+4. **patient-research** — Patient-Led Research Watch  
+   <sub>featured 4 · live · 1 figure</sub>
+5. **patient-led-science** — Do patients' ideas reach the research?  
+   <sub>featured 5 · in progress · 5 figures</sub>
+6. **fda-ai-devices** — FDA-authorized AI devices  
+   <sub>featured 6 · live · 1 figure</sub>
+7. **pgx-trials** — Countries behind PharmGKB gene–drug evidence, over time  
+   <sub>featured 7 · exploratory · 1 figure</sub>
+8. **patient-innovation-index** — Is there a patient-involvement citation advantage?  
+   <sub>featured 8 · in progress · 4 figures</sub>
+9. **stroke-belt** — Hypertension treatment and insurance coverage in the Stroke Belt  
+   <sub>featured 9 · finished · 5 figures</sub>
+10. **wakespace** — Reward-pathway drugs by shared chemistry and target network  
+   <sub>featured 10 · finished · 4 figures</sub>
+11. **growth-medqa-explorer** — Browse the growth-chart benchmark and compare LLMs on it  
+   <sub>featured 11 · live · 3 figures</sub>
+12. **benchmark-item-audit** — Are the questions sound enough to grade a model on?  
+   <sub>featured 12 · finished · 1 figure</sub>
+13. **growth-medqa** — Can an LLM read a child's growth chart? A benchmark  
+   <sub>featured 13 · in progress · 8 figures</sub>
+14. **wegovy-teardown** — Wegovy vs. Zepbound: a commercial teardown  
+   <sub>featured 14 · finished · 5 figures</sub>
+15. **sweetspace** — Odor and sweetness across 3,522 flavor molecules  
+   <sub>featured 15 · in progress · 3 figures</sub>
+16. **evidence-lag** — Lag from new evidence to guidelines, labels and papers, in four cases  
+   <sub>featured 16 · in progress · 4 figures</sub>
+17. **pkpd-simulator** — Interactive pharmacokinetic model: dose, clearance and half-life  
+   <sub>featured 17 · finished · 1 figure</sub>
+18. **patient-flows** — Where Southern patients go for a hospital stay  
+   <sub>featured 18 · done · 1 figure</sub>
+19. **bupropion-market** — Grouping antidepressants by monoamine transporter activity  
+   <sub>featured 19 · in progress · 3 figures</sub>
+20. **treated-disease** — Separating diabetes from metformin effects in blood proteins  
+   <sub>featured 20 · finished · 1 figure</sub>
+21. **emory-vascular** — What a blood signature of diabetes medication is actually made of  
+   <sub>featured 21 · finished · 10 figures</sub>
+22. **generative-design** — What a generative model for drug design actually hands you  
+   <sub>featured 22 · finished · 2 figures</sub>
+23. **clinician-pushback** — When clinicians push back on medical AI in print  
    <sub>featured 23 · in progress · 0 figures</sub>
-24. **subjectivity-codebook** — A codebook for what medical graders actually disagree about  
+24. **unmarked-patient** — Who does a medical AI picture when nobody says the sex?  
    <sub>featured 24 · in progress · 0 figures</sub>
-25. **healthchat-treatments** — What people actually ask an AI about when they ask about treatment  
-   <sub>featured 25 · in progress · 1 figure</sub>
-26. **patient-research** — Patient-Led Research Watch  
-   <sub>unpinned · live · 1 figure</sub>
+25. **subjectivity-codebook** — A codebook for what medical graders actually disagree about  
+   <sub>featured 25 · in progress · 0 figures</sub>
+26. **healthchat-treatments** — What people actually ask an AI about when they ask about treatment  
+   <sub>featured 26 · in progress · 1 figure</sub>

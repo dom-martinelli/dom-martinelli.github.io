@@ -56,5 +56,5 @@
     "any real patient data. This is a model with typed-in parameters."
   ],
   "tried": "this card used to describe a pharmacogenomic simulator with phenotype sliders and PharmGKB pathways drawn beside the curve. That was a plan, not a thing, and the notebook behind it is a Streamlit teaching demo from April. Rewritten to describe what exists. The plan is still a good one and is listed as not shown.",
-  "featured": 16
+  "featured": 17
 }

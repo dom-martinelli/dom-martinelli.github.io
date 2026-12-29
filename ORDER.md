@@ -19,43 +19,45 @@ To move a card, change its `featured` number and run `python3 build.py`.
    <sub>featured 5 · in progress · 5 figures</sub>
 6. **fda-ai-devices** — FDA-authorized AI devices  
    <sub>featured 6 · live · 1 figure</sub>
-7. **pgx-trials** — Countries behind PharmGKB gene–drug evidence, over time  
+7. **fiber-calorie-audit** — How US food labels count calories from added fiber  
+   <sub>featured 6.5 · in progress · 1 figure</sub>
+8. **pgx-trials** — Countries behind PharmGKB gene–drug evidence, over time  
    <sub>featured 7 · exploratory · 1 figure</sub>
-8. **patient-innovation-index** — Is there a patient-involvement citation advantage?  
+9. **patient-innovation-index** — Is there a patient-involvement citation advantage?  
    <sub>featured 8 · in progress · 4 figures</sub>
-9. **stroke-belt** — Hypertension treatment and insurance coverage in the Stroke Belt  
+10. **stroke-belt** — Hypertension treatment and insurance coverage in the Stroke Belt  
    <sub>featured 9 · finished · 5 figures</sub>
-10. **wakespace** — Reward-pathway drugs by shared chemistry and target network  
+11. **wakespace** — Reward-pathway drugs by shared chemistry and target network  
    <sub>featured 10 · finished · 4 figures</sub>
-11. **growth-medqa-explorer** — Browse the growth-chart benchmark and compare LLMs on it  
+12. **growth-medqa-explorer** — Browse the growth-chart benchmark and compare LLMs on it  
    <sub>featured 11 · live · 3 figures</sub>
-12. **benchmark-item-audit** — Are the questions sound enough to grade a model on?  
+13. **benchmark-item-audit** — Are the questions sound enough to grade a model on?  
    <sub>featured 12 · finished · 1 figure</sub>
-13. **growth-medqa** — Can an LLM read a child's growth chart? A benchmark  
+14. **growth-medqa** — Can an LLM read a child's growth chart? A benchmark  
    <sub>featured 13 · in progress · 8 figures</sub>
-14. **wegovy-teardown** — Wegovy vs. Zepbound: a commercial teardown  
+15. **wegovy-teardown** — Wegovy vs. Zepbound: a commercial teardown  
    <sub>featured 14 · finished · 5 figures</sub>
-15. **sweetspace** — Odor and sweetness across 3,522 flavor molecules  
+16. **sweetspace** — Odor and sweetness across 3,522 flavor molecules  
    <sub>featured 15 · in progress · 3 figures</sub>
-16. **evidence-lag** — Lag from new evidence to guidelines, labels and papers, in four cases  
+17. **evidence-lag** — Lag from new evidence to guidelines, labels and papers, in four cases  
    <sub>featured 16 · in progress · 4 figures</sub>
-17. **pkpd-simulator** — Interactive pharmacokinetic model: dose, clearance and half-life  
+18. **pkpd-simulator** — Interactive pharmacokinetic model: dose, clearance and half-life  
    <sub>featured 17 · finished · 1 figure</sub>
-18. **patient-flows** — Where Southern patients go for a hospital stay  
+19. **patient-flows** — Where Southern patients go for a hospital stay  
    <sub>featured 18 · done · 1 figure</sub>
-19. **bupropion-market** — Grouping antidepressants by monoamine transporter activity  
+20. **bupropion-market** — Grouping antidepressants by monoamine transporter activity  
    <sub>featured 19 · in progress · 3 figures</sub>
-20. **treated-disease** — Separating diabetes from metformin effects in blood proteins  
+21. **treated-disease** — Separating diabetes from metformin effects in blood proteins  
    <sub>featured 20 · finished · 1 figure</sub>
-21. **emory-vascular** — What a blood signature of diabetes medication is actually made of  
+22. **emory-vascular** — What a blood signature of diabetes medication is actually made of  
    <sub>featured 21 · finished · 10 figures</sub>
-22. **generative-design** — What a generative model for drug design actually hands you  
+23. **generative-design** — What a generative model for drug design actually hands you  
    <sub>featured 22 · finished · 2 figures</sub>
-23. **clinician-pushback** — When clinicians push back on medical AI in print  
+24. **clinician-pushback** — When clinicians push back on medical AI in print  
    <sub>featured 23 · in progress · 0 figures</sub>
-24. **unmarked-patient** — Who does a medical AI picture when nobody says the sex?  
+25. **unmarked-patient** — Who does a medical AI picture when nobody says the sex?  
    <sub>featured 24 · in progress · 0 figures</sub>
-25. **subjectivity-codebook** — A codebook for what medical graders actually disagree about  
+26. **subjectivity-codebook** — A codebook for what medical graders actually disagree about  
    <sub>featured 25 · in progress · 0 figures</sub>
-26. **healthchat-treatments** — What people actually ask an AI about when they ask about treatment  
+27. **healthchat-treatments** — What people actually ask an AI about when they ask about treatment  
    <sub>featured 26 · in progress · 1 figure</sub>

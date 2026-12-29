@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How US food labels count calories from added fiber · Dominic Martinelli</title>
+<meta name="description" content="US rules allow two calorie counts for the same food. this checks which one 240 products use">
+<meta property="og:title" content="How US food labels count calories from added fiber · Dominic Martinelli">
+<meta property="og:description" content="US rules allow two calorie counts for the same food. this checks which one 240 products use">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/lightbox.js" defer></script>
+</head>
+<body>
+<header class="top wrap">
+  <a class="name" href="../index.html">Dominic Martinelli</a>
+  <nav class="elsewhere"><a href="../gallery.html">Figures</a><a href="https://www.linkedin.com/in/dominic-d-martinelli">LinkedIn</a><a href="https://github.com/dom-martinelli">GitHub</a><a href="https://huggingface.co/dmartinelli">Hugging Face</a><a href="mailto:ddm94@cornell.edu">Email</a></nav>
+</header>
+
+<main class="wrap article">
+  <a class="back" href="../index.html#analyses">&larr; Projects</a>
+  <h1>How US food labels count calories from added fiber</h1>
+  <p class="line">US rules allow two calorie counts for the same food. this checks which one 240 products use</p>
+  <dl class="spec"><div><dt>skills</dt><dd>public-data auditing · food regulation · evidence review · interactive data visualisation</dd></div><div><dt>tools</dt><dd><ul class="tags"><li>Python</li><li>pandas</li><li>HTML</li><li>vanilla JavaScript</li></ul></dd></div><div><dt>data</dt><dd>USDA Branded Foods (29 Oct 2026) · 21 CFR 101.9 · EU Regulation 1169/2011 · published energy values for six fibers</dd></div><div><dt>status</dt><dd><span class="status status-in-progress">in progress</span></dd></div></dl>
+  <div class="actions"><a class="btn btn-primary" href="../tools/fiber-calorie-audit.html">open it full screen</a></div>
+  <div class="row"><div class="margin-note">question</div><div class="row-body"><p>How many calories do US labels give a gram of added fiber, and how does that compare with what studies measured?</p></div></div>
+  <iframe class="embed" src="../tools/fiber-calorie-audit.html?embed" title="How US food labels count calories from added fiber"></iframe><script>(()=>{const f=document.querySelector('iframe.embed'),fit=()=>{f.style.height=f.contentDocument.querySelector('main').offsetHeight+'px'},on=()=>{new ResizeObserver(fit).observe(f.contentDocument.querySelector('main'));fit()};f.contentDocument?.querySelector('main')?on():f.addEventListener('load',on)})()</script>
+  
+  
+  
+  
+  <div class="row"><div class="margin-note">calls made</div><div class="row-body"><ul><li>every rule shown side by side. US rules allow more than one method, and studies of the same fiber disagree, so there is no single corrected number.</li><li>nothing here says a label breaks the law. fiber that does not dissolve may be left out of the count.</li><li>5 g of fiber as the cutoff. below that, rounding to the nearest 10 calories hides which method was used.</li><li>foods that also list oat fiber or cellulose checked apart, since gut bacteria barely use those. the result held at 71%.</li></ul></div></div>
+  <div class="row"><div class="margin-note">what broke</div><div class="row-body"><ul><li>black beans first came out at 74% counting fiber as zero. the filter had dropped bags with servings over 45 g. with them back it is 59%.</li><li>an early draft said nobody had measured the wheat starch. a 2011 lab study and a 2017 volunteer study had.</li></ul></div></div>
+  <div class="row"><div class="margin-note">what i tried</div><div class="row-body"><p>one slider for calories per gram of fiber, applied to whole groups. swapped for named rules on a single food, because the choice of rule is the finding.</p></div></div>
+  
+  <div class="row"><div class="margin-note">not shown</div><div class="row-body"><ul><li>no lab testing of any product. calories are recomputed from each label&#x27;s own grams.</li><li>how much fiber came from each ingredient. labels do not say.</li></ul></div></div>
+  
+</main>
+<footer class="wrap foot">figures made with matplotlib and deck.gl · site built from json by build.py</footer>
+</body>
+</html>

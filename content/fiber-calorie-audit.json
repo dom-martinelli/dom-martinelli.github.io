@@ -1,0 +1,57 @@
+{
+  "slug": "fiber-calorie-audit",
+  "tab": "molecules",
+  "title": "How US food labels count calories from added fiber",
+  "status": "in progress",
+  "tools": [
+    "Python",
+    "pandas",
+    "HTML",
+    "vanilla JavaScript"
+  ],
+  "links": [
+    {
+      "label": "open it full screen",
+      "url": "../tools/fiber-calorie-audit.html"
+    }
+  ],
+  "figures": [
+    {
+      "file": "assets/fig/fiber-calorie-audit-1.png",
+      "tile_only": true,
+      "note": "calories a gram of added fiber gets on labels, next to published studies"
+    }
+  ],
+  "embed": "tools/fiber-calorie-audit.html",
+  "line": "US rules allow two calorie counts for the same food. this checks which one 240 products use",
+  "question": "How many calories do US labels give a gram of added fiber, and how does that compare with what studies measured?",
+  "skills": [
+    "public-data auditing",
+    "food regulation",
+    "evidence review",
+    "interactive data visualisation"
+  ],
+  "data": [
+    "USDA Branded Foods (29 Oct 2026)",
+    "21 CFR 101.9",
+    "EU Regulation 1169/2011",
+    "published energy values for six fibers"
+  ],
+  "calls": [
+    "every rule shown side by side. US rules allow more than one method, and studies of the same fiber disagree, so there is no single corrected number.",
+    "nothing here says a label breaks the law. fiber that does not dissolve may be left out of the count.",
+    "5 g of fiber as the cutoff. below that, rounding to the nearest 10 calories hides which method was used.",
+    "foods that also list oat fiber or cellulose checked apart, since gut bacteria barely use those. the result held at 71%."
+  ],
+  "broke": [
+    "black beans first came out at 74% counting fiber as zero. the filter had dropped bags with servings over 45 g. with them back it is 59%.",
+    "an early draft said nobody had measured the wheat starch. a 2011 lab study and a 2017 volunteer study had."
+  ],
+  "tried": "one slider for calories per gram of fiber, applied to whole groups. swapped for named rules on a single food, because the choice of rule is the finding.",
+  "not_shown": [
+    "no lab testing of any product. calories are recomputed from each label's own grams.",
+    "how much fiber came from each ingredient. labels do not say."
+  ],
+  "public": true,
+  "featured": 6.5
+}

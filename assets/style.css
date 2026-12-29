@@ -245,3 +245,6 @@ a.zoom { display: block; cursor: zoom-in; }
    on the page rather than buried in a list. */
 .ack{margin-top:2.4rem;padding-top:1.1rem;border-top:1px solid var(--line)}
 .ack p{margin:.2rem 0 0;font-size:.86rem;color:var(--muted);max-width:68ch;line-height:1.6}
+
+/* a tools/ page shown whole inside a project page */
+.embed { display: block; width: 100%; min-height: 900px; border: 0; margin-top: 34px; background: var(--bg); }

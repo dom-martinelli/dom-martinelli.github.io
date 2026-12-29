@@ -17,6 +17,8 @@ Per-project fields the pages use:
   broke                           what failed or had to be redone
   tried                           one rejected approach, only if documented
   figures [{file, note, dark, interactive}]  note sits in the margin; interactive = path of a tools/ page the still opens
+  embed                           path of a tools/ page shown whole inside the project page;
+                                  figures marked "tile_only" then appear on the home tile only
   links [{label, url}]
   interactive                     url of a live tool; the tile's picture opens it and the
                                   project lands under "Tools you can use"
@@ -291,6 +293,18 @@ def ul(items):
     return "<ul>" + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>" if items else ""
 
 
+def embed_block(p) -> str:
+    """A tools/ page shown whole inside its project page. The frame grows with
+    its content, so the reader scrolls one page and never a box inside a page."""
+    if not p.get("embed"):
+        return ""
+    return (f'<iframe class="embed" src="../{esc(p["embed"])}?embed" title="{esc(p["title"])}"></iframe>'
+            "<script>(()=>{const f=document.querySelector('iframe.embed'),"
+            "fit=()=>{f.style.height=f.contentDocument.querySelector('main').offsetHeight+'px'},"
+            "on=()=>{new ResizeObserver(fit).observe(f.contentDocument.querySelector('main'));fit()};"
+            "f.contentDocument?.querySelector('main')?on():f.addEventListener('load',on)})()</script>")
+
+
 def build_project(site, p, tab_label):
     depth = 1
     links = list(p.get("links") or [])
@@ -311,7 +325,8 @@ def build_project(site, p, tab_label):
     figs = "".join(
         f'<figure class="fig">{figure_panel(f, depth)}'
         f'<figcaption class="margin-note">{cap(f.get("note", ""))}</figcaption></figure>'
-        for f in (p.get("figures") or []))
+        for f in (p.get("figures") or []) if not (p.get("embed") and f.get("tile_only")))
+    live = embed_block(p)
     body = f"""{site_header(site, depth)}
 <main class="wrap article">
   <a class="back" href="../index.html#{group(p)}">&larr; {esc(tab_label)}</a>
@@ -320,7 +335,7 @@ def build_project(site, p, tab_label):
   <dl class="spec">{spec}</dl>
   {f'<div class="actions">{link_html}</div>' if link_html else ''}
   {row('question', f"<p>{esc(p['question'])}</p>" if p.get('question') else '')}
-  {f'<div class="figs">{figs}</div>' if figs else ''}
+  {f'<div class="figs">{figs}</div>' if figs else ''}{live}
   {row('what i did', ul(p.get('did')))}
   {row('what is in here', ul(p.get('items')))}
   {row('planned', ul(p.get('planned')))}

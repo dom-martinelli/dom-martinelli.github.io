@@ -8,6 +8,7 @@ since=$(python3 -c "
 import datetime, json
 last = json.load(open('../../tools/data/patient-research/papers.json'))['about']['updated']
 print((datetime.date.today() - datetime.date.fromisoformat(last)).days + 30)")
+python3 fulltext.py "${1:-$((since + 90))}" || echo "articles not read this week"
 python3 fetch.py "${1:-$since}"
 python3 rules.py
 python3 feeds.py

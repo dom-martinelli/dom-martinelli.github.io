@@ -69,7 +69,19 @@ PLACE = [("Patient author, Toronto, ON", "Canada"), ("Patient partner, Leeds, UK
 for text, want in PLACE:
     if country(text) != want: bad.append((want, country(text), text))
 if tidy("UNIV OF NORTH CAROLINA") != "University of North Carolina": bad.append(("tidy", tidy("UNIV OF NORTH CAROLINA"), ""))
-TOTAL = len(WHY) + len(PLACE) + 1 + sum(map(len, CASES.values())) + len(STREETS) + len(RARE) + len(NEWS) + 1 + len(SHARED) + len(SAID) + len(TOPIC_CASES)
+# Statements inside the article: the role has to belong to one of the paper's own authors
+import fulltext as ft
+TEAM = [({"SG", "SLG"}, "Sarah", "Green"), ({"MB", "MJB"}, "Maria", "Bell"), ({"KO"}, "Kim", "Olsen")]
+INSIDE = [(1, "MB (Patient representative) reviewed the draft."), (1, "SG and KO are patient partners and read the final draft."), (1, "Kim Olsen, BSc (patient partner), contributed to study design."),
+  (1, "SG wrote a section of the paper and provided reflections as an expert by experience."), (1, "KO is a carer of a person with brain injury."), (1, "M.B.: patient research partner."), (1, "Authors with lived experience include KO."),
+  (0, "SG consulted with the three patient partners."), (0, "MB and KO recruited the patient representatives."), (0, "ZZ (patient partner) reviewed the draft."), (0, "SG received speaking fees from the Patient Expert Center."),
+  (0, "We thank the patient partners. KO drafted the paper."), (0, "MB is a patient safety researcher.")]
+for want, text in INSIDE:
+    if bool(ft.roles(text, TEAM)) != bool(want): bad.append((want, ft.roles(text, TEAM), text))
+WIDER = [(0, "Patient and Carer Experience, Clinical Governance, Sydney"), (1, "Family Advisor, Leeds, UK"), (1, "Patientenvertretung, Essen, Germany"), (0, "Former manager of Patient and Family Centred Care, Calgary"), (0, "Family Advisory Health Centres, Ravenna, Italy")]
+for want, text in WIDER:
+    if (kind(text) == "patient") != bool(want): bad.append((want, kind(text), text))
+TOTAL = len(INSIDE) + len(WIDER) + len(WHY) + len(PLACE) + 1 + sum(map(len, CASES.values())) + len(STREETS) + len(RARE) + len(NEWS) + 1 + len(SHARED) + len(SAID) + len(TOPIC_CASES)
 for b in bad: print("FAIL want %s got %s: %s" % b)
 print("%d of %d pass" % (TOTAL - len(bad), TOTAL))
 raise SystemExit(bool(bad))

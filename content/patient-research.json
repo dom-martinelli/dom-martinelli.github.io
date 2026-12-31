@@ -1,9 +1,9 @@
 {
   "slug": "patient-research",
   "tab": "trials",
-  "title": "Patient-Led Research Watch",
+  "title": "Patient Research Observatory",
   "status": "live",
-  "line": "more than 8,700 PubMed papers since 2000 with patients, carers or patient organisations among the authors, plus a map of studies people can join. it updates every Monday",
+  "line": "more than 10,800 PubMed papers since 2000 with patients, carers or patient organisations among the authors, plus a map of studies people can join. it updates every Monday",
   "question": "Which research papers have patients among their authors, and how can anyone follow new ones as they come out?",
   "interactive": "tools/patient-research.html",
   "host_file": "tools/patient-research.html",
@@ -12,11 +12,11 @@
     {"label": "Code on GitHub", "url": "https://github.com/dom-martinelli/dom-martinelli.github.io/tree/main/scripts/patient_research"},
     {"label": "Related project: do patients' ideas reach the research?", "url": "patient-led-science.html"}
   ],
-  "tools": ["Python", "PubMed E-utilities", "ClinicalTrials.gov API", "vanilla JavaScript", "GitHub Actions"],
+  "tools": ["Python", "PubMed E-utilities", "Europe PMC API", "ClinicalTrials.gov API", "vanilla JavaScript", "GitHub Actions"],
   "skills": ["literature search design", "rule-based text classification", "scheduled data pipelines", "interactive tables"],
   "data": [
-    "13,715 PubMed records whose affiliations, conflict-of-interest statements or abstracts mention a patient role or patient group",
-    "50 patient blogs, tweets, surveys and websites, with the 256 Long COVID papers that cite them",
+    "16,918 PubMed records whose affiliations, conflict-of-interest statements or abstracts mention a patient role or patient group",
+    "10,093 open articles whose author contribution or conflict of interest statements were read for patient authors",
     "525 open studies on ClinicalTrials.gov that a patient organisation runs or helps fund, and 167 US university pages where people can find studies (26 December 2026)"
   ],
   "did": [
@@ -28,8 +28,9 @@
     "mapped open studies supported by patient organisations, and university pages for study volunteers, with filters for place, online only and healthy volunteers."
   ],
   "found": [
-    "5,167 papers have a patient or carer author, 2,204 have an author from a patient organisation, and 1,389 have a public contributor (28 December 2026).",
-    "in a random 100 papers marked patient or carer by affiliation, 99 were right. an AI model did the reading."
+    "6,061 papers have a patient or carer author, 2,740 have an author from a patient organisation, and 2,012 have a public contributor (31 December 2026).",
+    "in a random 100 papers marked patient or carer by affiliation, 99 were right. an AI model did the reading.",
+    "a 2022 hand count found patient authors on 34 of 69 research articles in one journal. the first version of this list had 12 papers from that journal and year. a wider search raised it to 20."
   ],
   "calls": [
     "every row shows the exact wording that put the paper on the list, so a reader can check the label.",
@@ -38,12 +39,12 @@
     "the map says a study is supported by a patient organisation. funding a trial does not make it patient-led."
   ],
   "broke": [
-    "some journals print one address block for all authors, and PubMed files it under the first. 178 papers were wrongly counted as patient-led; the total is now 688 instead of 866.",
+    "some journals print one address block for all authors, and PubMed files it under the first. 178 papers were wrongly counted as patient-led; the total fell from 866 to 688 when this was fixed. a wider search has since raised it to 835.",
     "an early rule read case reports as authors describing themselves (\"she was diagnosed with\"). abstracts now count only when the sentence names the authors.",
     "\"support group\" also matches a Japanese group of systematic reviewers. it is excluded by name."
   ],
   "not_shown": [
-    "patients who list only a university are missed, so the counts are minimums.",
+    "patients who list only a university, and whose role is not stated in the paper, are missed. the counts are minimums.",
     "the university search found no page for participants at 86 of 187 R1 universities, so the map is incomplete."
   ],
   "figures": [

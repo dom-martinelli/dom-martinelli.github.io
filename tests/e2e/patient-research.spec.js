@@ -1,4 +1,4 @@
-// Patient-Led Research Watch: its data changes every week without a person
+// Patient Research Observatory: its data changes every week without a person
 // looking, so the page is checked for shape and never for exact counts.
 import { expect, test } from "@playwright/test";
 
@@ -21,7 +21,7 @@ test("papers load, filter, open and export", async ({ page }) => {
   await expect(page.locator("tr.more a").first()).toHaveAttribute("href", /pubmed\.ncbi\.nlm\.nih\.gov\/\d+/);
 
   const [file] = await Promise.all([page.waitForEvent("download"), page.locator("#csv").click()]);
-  expect(file.suggestedFilename()).toBe("patient-led-research-watch.csv");
+  expect(file.suggestedFilename()).toBe("patient-research-observatory.csv");
   const { readFileSync } = await import("node:fs");
   const lines = readFileSync(await file.path(), "utf8").trim().split("\r\n");
   expect(lines.length).toBe(clinicians + 1);
@@ -29,13 +29,30 @@ test("papers load, filter, open and export", async ({ page }) => {
 });
 
 test("each tab opens from its own link and nothing scrolls sideways", async ({ page }) => {
-  for (const tab of ["home", "papers", "updates", "lists", "posts", "projects", "involved", "methods"]) {
+  for (const tab of ["home", "papers", "updates", "lists", "projects", "involved", "about", "methods"]) {
     await page.goto(`/tools/patient-research.html?${tab}#${tab}`);
     await expect(page.locator(`#s-${tab}`)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
+  // Old links to the removed Patient posts tab land on the front page
   await page.goto("/tools/patient-research.html?p#posts");
-  await expect(page.locator("#cb tr.row").first()).toBeVisible();
+  await expect(page.locator("#s-home")).toBeVisible();
+  await expect(page.locator("h1")).toHaveText("Patient Research Observatory");
+});
+
+test("free to read keeps papers with an open copy, and an author statement shows its source", async ({ page }) => {
+  await page.goto("/tools/patient-research.html#papers");
+  await expect(page.locator("#status")).toContainText("Updated");
+  const all = await count(page);
+  await page.locator("#free").check();
+  const free = await count(page);
+  expect(free).toBeGreaterThan(all / 4);
+  expect(free).toBeLessThan(all);
+  await page.selectOption("#ev", "said");
+  expect(await count(page)).toBeGreaterThan(200);
+  await page.locator("#pb .t").first().click();
+  await expect(page.locator("tr.more")).toContainText("statement");
+  await expect(page.locator('tr.more a[href*="pmc.ncbi.nlm.nih.gov/articles/PMC"]')).toHaveText("Read it free");
 });
 
 test("the Live sign goes away when updates stop arriving", async ({ page }) => {
@@ -281,8 +298,9 @@ test("all six watch lists open, count what they show and narrow to patient-led",
   }
   await front(page, "#lists/rare");
   await page.fill("#lq", "hemoph");
-  await expect(page.locator("#lsub li")).toHaveCount(1);
-  await page.locator("#lsub a").click();
+  await expect(page.locator("#lsub li").filter({ hasText: /hemoph/i }).first()).toBeVisible();
+  expect(await page.locator("#lsub li").count()).toBeLessThan(6);
+  await page.locator("#lsub a", { hasText: /^Hemophilia$/ }).click();
   await expect(page.locator("#lv h2.t1")).toHaveText("Hemophilia");
   await front(page, "#lists/rare");
   await page.locator("#lled").check();

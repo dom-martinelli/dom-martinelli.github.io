@@ -22,6 +22,17 @@ ROLE_PHRASES = [
     "experts by experience", "caregiver partner", "caregiver advocate", "carer representative", "family partner", "parent partner",
     "parent advocate", "parent representative", "consumer representative", "consumer advocate", "community representative",
     "citizen scientist", "survivor advocate", "cancer survivor", "research advocate", "person with", "patient reference group",
+    # added 31 Dec 2026 after counting real bylines the first list missed
+    "patient investigator", "patient co-investigator", "patient co-applicant", "patient co-researcher", "patient member", "patient consultant",
+    "patient ambassador", "patient champion", "patient leader", "patient reviewer", "e-patient", "independent patient", "patient perspective",
+    "patient and family", "patient family", "family advisory", "family advisor", "family representative", "family caregiver", "family member", "carer",
+    "caregiver author", "parent author", "parent advisor", "parent co-investigator", "parent of", "mother of", "father of", "service user",
+    "service users", "user representative", "survivor researcher", "self-advocate", "expert through experience", "research partner",
+    "patient partenaire", "patients partenaires", "patientenvertreter", "patientenvertretung", "people living with",
+    "public representative", "public partner", "public member", "public author", "public co-author", "public advisor", "public adviser",
+    "public co-applicant", "lay member", "lay representative", "lay author", "lay contributor", "lay reviewer", "PPI partner", "PPI co-applicant", "PPI group",
+    "consumer partner", "consumer researcher", "consumer author", "consumer co-investigator", "community partner", "community researcher", "peer researcher",
+    "youth advisory", "youth advisor", "youth partner", "young persons advisory",
 ]
 GROUP_PHRASES = [
     "patient-led research collaborative", "patient organization", "patient organisation", "patient association", "patients association",
@@ -29,7 +40,12 @@ GROUP_PHRASES = [
     "long covid support", "long covid sos", "long covid kids", "body politic", "open medicine foundation", "solve m.e.",
     "me association", "european patients forum", "EURORDIS", "national organization for rare disorders", "survivor corps",
     "long covid scotland", "long covid europe", "long covid ireland", "long covid families", "long haulers", "apresj20", "abscent",
+    "selbsthilfe", "association de patients", "asociación de pacientes", "associazione pazienti", "patientforeningen", "patientenvereniging", "self-help group",
 ]
+# Patient groups that sign as one collective author, "Lupus Patient Advisory Group", have no affiliation to search.
+COLLECTIVE = ["patient advisory", "patient advisory group", "patient advisory board", "lived experience", "public advisory", "PPI", "patient involvement",
+              "patient partners group", "patient representatives", "patient panel", "patient council", "patient organisation", "patient organization",
+              "family advisory", "youth advisory", "consumer advisory", "community advisory", "patient advocates", "patient led", "patient reference"]
 
 
 def get(url, data=None, tries=5):
@@ -128,13 +144,18 @@ def main(arg):
     while a <= today:
         b = min(dt.date(a.year, 12, 31), today)
         ids += window(a, b, [f'"{p}"[Affiliation]' for p in ROLE_PHRASES + GROUP_PHRASES])
-        ids += window(a, b, TEXT_SEARCHES)
+        ids += window(a, b, TEXT_SEARCHES + [f'"{p}"[cn]' for p in COLLECTIVE])
         a = b + dt.timedelta(days=1)
     ids = list(dict.fromkeys(ids))
     print(f"{len(ids)} records added {since} to {today}")
     # Papers from the two earlier projects (own.json) are fetched on a full rebuild only.
     own = json.load(open(HERE / "own.json"))["papers"] if full and (HERE / "own.json").exists() else {}
-    recs = records(ids + [p for p in own | suggested() if p not in set(ids)])
+    extra = list(own | suggested())
+    if (HERE / "fulltext.json").exists():  # patient authors named only inside the article (fulltext.py)
+        page = HERE.parents[1] / "tools/data/patient-research/papers.json"
+        seen = set() if full or not page.exists() else {p["id"] for p in json.load(open(page))["papers"]}
+        extra += [p for p in json.load(open(HERE / "fulltext.json")) if p not in seen]
+    recs = records(list(dict.fromkeys(ids + extra)))
     json.dump({"since": str(since), "until": str(today), "full": full, "hits": ids, "records": recs}, open(HERE / "raw.json", "w"))
 
 

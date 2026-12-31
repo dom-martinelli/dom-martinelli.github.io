@@ -24,6 +24,29 @@ PATIENT = re.compile(
     r"|(lived|living)[- ]experiences?|lived expertise|experts?[- ]by[- ]experience"
     r"|(parent|family|care ?giver|carer)[- ]+(partners?|advocates?|representatives?|advisors?)"
     r"|^\W*(a )?(person|persons|people|patient) (living )?with\b|patient reference group|(cancer|stroke) survivor\b(?! ?ship)|survivor advocate|research advocate|patient \(?(co-?)?author", I)
+# Second list, 31 Dec 2026: wordings found by counting bylines that the first list missed.
+PATIENT2 = re.compile(
+    r"patients?[-/, ]+(and[- ](family|caregiver|carer|public)[- ])?(co-?)?(investigators?|applicants?|researchers?|members?|consultants?|ambassadors?|champions?|leaders?|reviewers?|scholars?)\b"
+    r"|\be-patient\b|independent patient\b|^\W*patient perspective\W*$|patient[-/ ]+(and[- ])?(family|carer|caregiver)[- ]+(advis[eo]rs?|advisory|partners?|council|members?|representatives?|advocates?)\b"
+    r"|(family|carer|caregiver|parent)[- ]+(advisory|advis[eo]rs?|council|authors?|co-?investigators?|co-?applicants?|co-?researchers?|members? representatives?)\b|^\W*(\w+ ){0,2}family member\b"
+    r"|^\W*((the|a|an|and|former|family|unpaid|independent|full-time|patient|spouse|spousal) ?[/,&]? ?)*(family )?(carer|care ?giver)\b(?! (support|research|cent|education|studies|resource|act|council of|alliance|action|organi))"
+    r"|^\W*(the |a |proud |and |patient |advocate )*(parent|mother|father|mum|mom|dad|spouse|wife|husband|daughter|son|sister|brother|sibling)s? of (?!god)"
+    r"|(service|health ?care|mental health)[- ]users?[- /]+(and carer )?(representatives?|researchers?|consultants?|advocates?|partners?|co-?researchers?|advis[eo]rs?|contributors?|members?|experts?)\b|^\W*(\w+ )?service[- ]users?\W*$|\buser representative"
+    r"|survivor[- ]researchers?|self-advocates?\b|experts? through experience|(patient|parent|eular|omeract|family|carer|lived experience)[\w ()/-]{0,20} research partner|patiente?s? partenaires?|patientenvertret", I)
+GROUP2 = re.compile(
+    r"selbsthilfe|association (fran[cç]aise )?(de|des) (patients|malades)|asociaci[oó]n (\w+ )?de (pacientes|enfermos)|associazione (\w+ )?(pazienti|malati)|patientforening|pati[eë]nten(vereniging|organisatie)"
+    r"|self-help group|(network|association|organi[sz]ation|society|alliance|union|federation|community|coalition|forum)s? (of|for) (the )?(people|persons|women|men|adults|youth|young people|patients) (living )?with|people living with [\w/ ]{2,30} (network|association|society|organi[sz]ation|alliance)"
+    r"|service[- ]users?[' ]*(research enterprise|association|council|network|group|panel|forum)", I)
+PUBLIC2 = re.compile(
+    r"\b(public|lay|ppie?|consumer)[- /]+(and [\w]+ )?(representatives?|partners?|members?|authors?|co-?authors?|advis[eo]rs?|co-?applicants?|contributors?|reviewers?|researchers?|co-?researchers?|co-?investigators?|group|panel)\b"
+    r"|community[- ](partners?|(co-?)?researchers?|co-?authors?|members?|advisors?)\b|peer[- ](co-?)?researchers?\b|\b(youth|young (person'?s?|persons'?|people'?s?))[- ](advisory|advisors?|partners?|co-?researchers?)\b", I)
+NOT2 = re.compile(
+    r"family (foundation|medicine|practice)|(patient|family)[- ]+(and|&)[- ]+(family|patient)[- ]+(cent(ere|re|er)d|engagement|experience|education|support|services|relations|resource)|perspective on medicin|family advisory health|bureau du patient|office of (the )?child|advocate services"
+    r"|service[- ]users? (and carer )?(engagement|involvement)|(institute|department|school|cent(er|re)|division|faculty|college|laborator\w+) (of|for) [\w ,&-]*(public|community|consumer|family)|center for diabetes|german cent|partner site|public (health|policy|affairs|administration)"
+    r"|community (health|medicine|college|hospital)|member of (the )?(public service|parliament|academy)", I)
+COLLECTIVE = re.compile(
+    r"(patients?'?|parents?'?|family|carers?|youth|consumers?|public|lived[- ]experience|young people'?s?)[\w &/,-]{0,25} (advisory|advisors?|panel|council|partners?|representatives?|advocates?|reference group|involvement|contributors?|co-?researchers?)"
+    r"|lived[- ]experience|experts? by experience|patient[- ]led|patients?'? (organi[sz]ations?|associations?|alliance|network)|\bppie\b|\bppi (\w+ )?(group|panel|members?|partners?|contributors?|team|representatives?|committee)", I)
 GROUP = re.compile(
     r"patient[- ]?led research|patients?['’]?s?,? (support )?(organi[sz]ations?|associations?|alliance|society|network|group|forum|coalition)\b"
     r"|patient advoca(cy|te)|\bePAG\b|(patient|family|disease|syndrome|parkinson'?s|scleroderma|aphasia|ichthyosis|planus|nutrition|atresia|long[- ]haulers|cancer|myeloma|disorder|alpha-1|\bcah|lymphoma|leuk[a]?emia|kidney|lupus|arthritis)[\w ]{0,25} support groups?"
@@ -36,7 +59,7 @@ PUBLIC = re.compile(
     r"|(consumer|community)[- ]+(advocates?|representatives?|member)|citizen scientist", I)
 # Wordings that look right and are not. Every entry came from reading real records.
 NOT = re.compile(
-    r"patient advocate'?s chronicle|survivor (studies|study|committee|clinic|program|cent(er|re))|academy of the expert patient|support group, hospital|scientific research works|peer support group \(srws|systematic review|support group,.{0,60}(physics|leidos|laboratory|biostatistics|institute of the max planck)"
+    r"patient advocate'?s chronicle|family advisory health|patient and carer experience|family cent(ere|re|er)d care|survivor (studies|study|committee|clinic|program|cent(er|re))|academy of the expert patient|support group, hospital|scientific research works|peer support group \(srws|systematic review|support group,.{0,60}(physics|leidos|laboratory|biostatistics|institute of the max planck)"
     r"|computer support|joint support group|community support group|survivorship (centre|center|research)|global medical affairs"
     r"|(involvement|engagement)( and engagement)?( \(ppie?\))? (lead|manager|officer|coordinator|team|partnership)\b", I)
 ORG_NAME = re.compile(r"patient advocates? foundation|cancer survivor (network|canada)|patient advoca\w+ (special interest )?group|patient[- ]led research|open medicine foundation|lived experience australia", I)  # an employer or group, not a role
@@ -65,6 +88,7 @@ POSTCODE = re.compile(r"[, ]+(?:[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}|[A-Z]\d[A-Z] ?\
 
 def street(text):
     """Some patients can only give PubMed a home address. Leave out house numbers, streets and full postcodes; keep the town."""
+    text = re.sub(r"\W*Electronic address:.*$", "", text)
     out = POSTCODE.sub("", STREET2.sub("", STREET.sub("", STREET.sub("", text))))
     return re.sub(r"\s+,", ",", re.sub(r" {2,}", " ", re.sub(r",\s*(?=[,.;)]|$)", "", out))).strip(" ,;") if out != text else text
 
@@ -73,7 +97,7 @@ def crop(piece, size=200):
     """Shared address blocks can run to thousands of characters. Keep the part that names the role."""
     if len(piece) <= size:
         return piece
-    m = PATIENT.search(piece) or GROUP.search(piece) or PUBLIC.search(piece)
+    m = next((m for m in (rx.search(piece) for rx in (PATIENT, GROUP, PUBLIC, PATIENT2, GROUP2, PUBLIC2)) if m), None)
     a = max(0, m.start() - 40) if m else 0
     return ("… " if a else "") + piece[a:a + size].strip() + " …"
 
@@ -88,6 +112,10 @@ def kind(piece):
         if m:
             # "Patient Advocacy Group" and "Patient and Public Involvement representative" are not patient roles
             return k
+    if not NOT2.search(piece):
+        for k, rx in (("patient", PATIENT2), ("group", GROUP2), ("public", PUBLIC2)):
+            if rx.search(piece):
+                return k
     return None
 
 
@@ -115,6 +143,9 @@ def judge(rec):
     surnames = {a["name"].split()[-1] for a in rec["authors"] if a["name"] and not a["group"]}
     found = []
     for i, a in enumerate(rec["authors"], 1):
+        if a["group"] and COLLECTIVE.search(a["name"]) and not NOT.search(a["name"]):
+            found.append({"n": i, "kind": "group", "says": crop(a["name"])})
+            continue
         best = None
         for aff, p in ((aff, q) for aff in a["affs"] for q in pieces(aff)):
             k = kind(p)
@@ -166,6 +197,7 @@ def entry(r, own, lc):
     base = {"id": r["pmid"], "t": r["title"].rstrip("."), "j": r["journal_short"] or r["journal"], "d": r["doi"], "a": r["added"], "n": len(r["authors"])}
     tail = {"w": topics(r, lc)}
     if FLAGSHIP.match(r["journal"]): tail["b"] = 1
+    if r.get("pmcid"): tail["o"] = int(re.sub(r"\D", "", r["pmcid"]))  # a free copy in PubMed Central
     if any("Retracted" in t for t in r["types"]): tail["x"] = 1
     f, said = judge(r), check(r)
     if mine.get("said") and not said:
@@ -193,6 +225,8 @@ def main():
     raw = json.load(open(D / "raw.json"))
     own, lc = json.load(open(D / "own.json"))["papers"], set(json.load(open(D / "long_covid_ids.json")))
     own = own | suggested()
+    for i, x in json.load(open(D / "fulltext.json")).items():  # named inside the article (fulltext.py)
+        own[i] = {**x, **own.get(i, {})}
     hide = {x.strip() for x in open(D / "hide.txt") if x.strip().isdigit()}
     path, held_path = OUT, D / "held.json"
     rows, held = {}, set()

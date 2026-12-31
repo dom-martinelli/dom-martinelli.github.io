@@ -13,7 +13,7 @@ To move a card, change its `featured` number and run `python3 build.py`.
    <sub>featured 2 · in progress · 18 figures</sub>
 3. **growthradar-lite** — A growth chart you can run on your own EHR data  
    <sub>featured 3 · live · 1 figure</sub>
-4. **patient-research** — Patient-Led Research Watch  
+4. **patient-research** — Patient Research Observatory  
    <sub>featured 4 · live · 1 figure</sub>
 5. **patient-led-science** — Do patients' ideas reach the research?  
    <sub>featured 5 · in progress · 5 figures</sub>

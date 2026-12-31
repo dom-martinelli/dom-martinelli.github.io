@@ -35,13 +35,16 @@ PUBMED = {
     "Doing research with patients": '"patient involvement" OR "patient engagement" OR "patient participation" OR "patient partners" OR "public involvement" OR coproduction OR "co-design" OR "core outcome" OR "research priorities"',
 }
 
+# Left out of the alert: fewer than 6 in 10 records with these words belong on the site, and PubMed can't apply rules.py.
+LOOSE = {"cancer survivor", "patient perspective", "patient and family", "patient family", "family caregiver", "carer", "mother of", "father of", "public author", "support group"}
+
 
 def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower().replace("'", "")).strip("-")
 
 
 def feed(name, papers, updated):
-    title = "Patient-Led Research Watch" + (f": {name}" if name else "")
+    title = "Patient Research Observatory" + (f": {name}" if name else "")
     when = lambda d: format_datetime(dt.datetime.fromisoformat(d + "T12:00:00+00:00"))
     items = "".join(
         f'<item><title>{escape(p["t"])}</title><link>https://pubmed.ncbi.nlm.nih.gov/{p["id"]}/</link>'
@@ -65,7 +68,7 @@ def main():
     for n in names:
         feed(n, [p for p in d["papers"] if n in p["w"]], d["about"]["updated"])
     tw = lambda q: "(" + " OR ".join(x + "[tw]" for x in q.split(" OR ")) + ")"
-    who = "(" + " OR ".join(f'"{p}"[ad]' for p in ROLE_PHRASES + GROUP_PHRASES) + ")"
+    who = "(" + " OR ".join(f'"{p}"[ad]' for p in ROLE_PHRASES + GROUP_PHRASES if p not in LOOSE) + ")"
     (OUT / "alerts.json").write_text(json.dumps({"who": who, "topics": {n: {"q": tw(PUBMED[n]), "feed": slug(n)} for n in names}}, ensure_ascii=False, indent=0) + "\n")
     print(f"{len(names) + 1} feeds and the alert wording written")
 

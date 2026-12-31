@@ -50,6 +50,25 @@ def pieces(aff):
     return [p.strip(" .") for p in re.split(r"[;|]", aff) if p.strip(" .")]
 
 
+STREET = re.compile(
+    r"(?:(?<=[,;(])|(?<=\. )|^)\s*(?:(?:#|no\.? ?|apt\.? ?|apartment |unit |flat |suite |ste\.? )?\d+[a-z]?(?:[-/]\d+[a-z]?)? +(?:[\w.'’-]+ +){0,4}"
+    r"(?:st|street|rd|road|ave|avenue|dr|drive|ln|lane|blvd|boulevard|ct|court|cir|circle|way|pl|place|ter|terrace|pkwy|parkway|hwy|highway|close|crescent|cres|grove|gardens|row|sq|square|trail|trl|mews|walk|hill|loop|point|gate|wharf|quay|house)\b\.?(?: (?:[nsew]{1,2}|north|south|east|west)\b\.?)?"
+    r"|(?:apt|apartment|unit|flat|suite|ste|p\.? ?o\.? box|box)\b\.? *#?[\w-]*\d[\w-]*|#\s?\w{1,5})\s*(?=[,;.)]|$)[,;]?", I)
+
+
+STREET2 = re.compile(  # no comma after the street, then street-first styles: Hegarstrasse 3, Rue des Lilas 14, Via Roma 8
+    r"(?<=[,;(] )\d+[a-z]? (?:[A-Z][\w'’-]+ ){1,3}(?:Road|Street|Avenue|Lane|Drive|Close|Rd|Ave)\b[ ,]*(?:#\w+)?"
+    r"|(?<=[,;(] )(?:[\w.'’ -]*(?:stra(?:ss|ß)e|str\.|straat|laan|weg|gatan|vej|gade|vägen|veien)|(?:rue|via|viale|calle|c/|avenida|avenue|rua|piazza|place|plaza|boulevard) [\w.'’ -]+?),? \d+[a-z]?(?:[-/]\d+)?(?=[,;)]|$)[,;]?"
+    r"|(?<=[,;(] )\d+[a-z]?(?: ?bis)?,? (?:rue|avenue|av\.?|boulevard|bd|place|chemin|impasse|allée) [^,;]+[,;]?", I)
+POSTCODE = re.compile(r"[, ]+(?:[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}|[A-Z]\d[A-Z] ?\d ?[A-Z] ?\d)\b")  # UK and Canadian codes point to a few homes
+
+
+def street(text):
+    """Some patients can only give PubMed a home address. Leave out house numbers, streets and full postcodes; keep the town."""
+    out = POSTCODE.sub("", STREET2.sub("", STREET.sub("", STREET.sub("", text))))
+    return re.sub(r"\s+,", ",", re.sub(r" {2,}", " ", re.sub(r",\s*(?=[,.;)]|$)", "", out))).strip(" ,;") if out != text else text
+
+
 def crop(piece, size=200):
     """Shared address blocks can run to thousands of characters. Keep the part that names the role."""
     if len(piece) <= size:
@@ -102,7 +121,7 @@ def judge(rec):
             if k and belongs(p, a, surnames) and (best is None or "patient group public".split().index(k) < "patient group public".split().index(best[0])):
                 best = (k, p, aff)
         if best:
-            found.append({"n": 0 if shared(best[2], i, rec) else i, "kind": best[0], "says": crop(best[1])})  # 0: position unknown
+            found.append({"n": 0 if shared(best[2], i, rec) else i, "kind": best[0], "says": crop(street(best[1]))})  # 0: position unknown
     return found
 
 

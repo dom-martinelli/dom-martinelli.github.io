@@ -50,7 +50,14 @@ NEWS = [(1, "org", "European Parliament overwhelmingly backs an EU Action Plan o
   (0, "org", "Rare Voices Australia Is Hiring: Grants Coordinator"), (0, "press", "Medicaid Changes Are Coming. Here's What To Know"), (1, "press", "Patients sue insurer and push Congress for a new policy")]
 for want, kind_, title in NEWS:
     if keep(title, "", kind_) != bool(want): bad.append((want, not want, title))
-TOTAL = sum(map(len, CASES.values())) + len(RARE) + len(NEWS) + 1 + len(SHARED) + len(SAID) + len(TOPIC_CASES)
+# Home addresses are not repeated
+from rules import street
+STREETS = [("Independent Patient Researcher, 12 Oak Rd, Boulder, CO 80303, United States", "Independent Patient Researcher, Boulder, CO 80303, United States"), ("Patient Partner, 6 Elm Circle, #B, St. Paul, MN, USA", "Patient Partner, St. Paul, MN, USA"),
+  ("Patient advocate, 11A Lynn Street, Brunswick, Victoria 3056 Australia", "Patient advocate, Brunswick, Victoria 3056 Australia"), ("Patient author, London, UK", "Patient author, London, UK"), ("Independent Patient Advocate, 9 Marsh Road Downham Market, Norfolk PE38 9ZZ, UK", "Independent Patient Advocate, Downham Market, Norfolk, UK"),
+  ("Patient Network, Bergstrasse 3, 8032 Zurich, Switzerland", "Patient Network, 8032 Zurich, Switzerland"), ("Patient partner, 7 rue des Lilas, Paris, France", "Patient partner, Paris, France"), ("Association #ApresJ20 Covid Long France", "Association #ApresJ20 Covid Long France")]
+for raw, want in STREETS:
+    if street(raw) != want: bad.append((want, street(raw), raw))
+TOTAL = sum(map(len, CASES.values())) + len(STREETS) + len(RARE) + len(NEWS) + 1 + len(SHARED) + len(SAID) + len(TOPIC_CASES)
 for b in bad: print("FAIL want %s got %s: %s" % b)
 print("%d of %d pass" % (TOTAL - len(bad), TOTAL))
 raise SystemExit(bool(bad))

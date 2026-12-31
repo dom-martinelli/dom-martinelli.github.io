@@ -7,7 +7,7 @@ const count = async (page) => Number((await page.locator("#n").textContent()).re
 test("papers load, filter, open and export", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/tools/patient-research.html");
+  await page.goto("/tools/patient-research.html#papers");
   await expect(page.locator("#status")).toContainText("Updated");
   const all = await count(page);
   expect(all).toBeGreaterThan(5000);
@@ -29,7 +29,7 @@ test("papers load, filter, open and export", async ({ page }) => {
 });
 
 test("each tab opens from its own link and nothing scrolls sideways", async ({ page }) => {
-  for (const tab of ["papers", "posts", "projects", "involved", "methods"]) {
+  for (const tab of ["home", "papers", "lists", "posts", "projects", "involved", "methods"]) {
     await page.goto(`/tools/patient-research.html?${tab}#${tab}`);
     await expect(page.locator(`#s-${tab}`)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
@@ -47,7 +47,7 @@ test("the Live sign goes away when updates stop arriving", async ({ page }) => {
       await route.fulfill({ response: res, json: data });
     });
   await serve(2);
-  await page.goto("/tools/patient-research.html");
+  await page.goto("/tools/patient-research.html#papers");
   await expect(page.locator("#live")).toBeVisible();
   // The dot has to flash, including for visitors who ask for reduced motion.
   for (const reducedMotion of ["no-preference", "reduce"]) {
@@ -80,7 +80,7 @@ test("suggestions become a ready-written message", async ({ page }) => {
 
 test("alerts carry the visitor's keywords and topic to PubMed", async ({ page, request }) => {
   test.setTimeout(45_000); // opens all 19 feeds
-  await page.goto("/tools/patient-research.html");
+  await page.goto("/tools/patient-research.html#papers");
   await expect(page.locator("#status")).toContainText("Updated");
   await page.fill("#q", "fatigue");
   await page.selectOption("#topic", "Long COVID");
@@ -230,4 +230,66 @@ test("the map zooms with a pinch and keeps the spot between the fingers still", 
   expect(w.plain).toEqual([false, w.a]); // ordinary scrolling still moves the page
   expect(w.pinch[0]).toBe(true);
   expect(w.pinch[1]).toBeLessThan(w.a);
+});
+
+const front = async (page, hash = "") => {
+  await page.goto("about:blank");
+  await page.goto(`/tools/patient-research.html${hash}`);
+  await expect(page.locator("#hwl > div")).toHaveCount(6);
+};
+
+test("the front page leads to papers, a condition and the watch lists", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await front(page);
+  await expect(page.locator("#s-home")).toBeVisible();
+  // a chart row opens exactly the papers it counted
+  await expect(page.locator("#hcl a")).toHaveCount(8);
+  await page.locator("#hcm").click();
+  expect(await page.locator("#hcl a").count()).toBeGreaterThan(12);
+  const row = page.locator('#hcl a[data-topic="Kidney"]');
+  const shown = (await row.locator(".bar2").first().textContent()).replace(/\D/g, "");
+  await row.click();
+  await expect(page.locator("#s-papers")).toBeVisible();
+  expect(await count(page)).toBe(Number(shown));
+  // patient-led button
+  await front(page);
+  await page.locator(".trio a[data-first]").click();
+  await expect(page.locator("#first")).toBeChecked();
+  expect(await count(page)).toBeLessThan(2000);
+  // a word search, then a condition that has its own page, then nothing found (and no markup from the visitor)
+  for (const [word, ok] of [["asthma", /#condition\/asthma$/], ["Cystic Fibrosis", /#lists\/rare\/cystic-fibrosis$/], ["<img src=x>", /#condition/]]) {
+    await front(page);
+    await page.fill("#ci", word);
+    await page.locator("#cf button").click();
+    await expect(page).toHaveURL(ok);
+    if (word[0] == "<") {
+      await expect(page.locator("#lv")).toContainText("Nothing on this site names it yet");
+      await expect(page.locator("#lv img")).toHaveCount(0);
+    } else expect(await page.locator("#lpl li h3").count()).toBeGreaterThan(3);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("all six watch lists open, count what they show and narrow to patient-led", async ({ page }) => {
+  for (const id of ["rare", "post-infection", "womens-health", "alone", "major-journals", "clinicians"]) {
+    await front(page, `#lists/${id}`);
+    const n = Number((await page.locator("#lpk").textContent()).replace(/\D/g, ""));
+    expect(n).toBeGreaterThan(10);
+    expect(await page.locator("#lpl li").count()).toBe(Math.min(20, n));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+  await front(page, "#lists/rare");
+  await page.fill("#lq", "hemoph");
+  await expect(page.locator("#lsub li")).toHaveCount(1);
+  await page.locator("#lsub a").click();
+  await expect(page.locator("#lv h2.t1")).toHaveText("Hemophilia");
+  await front(page, "#lists/rare");
+  await page.locator("#lled").check();
+  await expect(page.locator("#lpk")).toContainText("led by patients");
+  expect(await page.locator("#lpl li", { hasText: "Patient-led" }).count()).toBe(20);
+  await page.locator("#lpm").click();
+  await expect(page.locator("#lpl li")).toHaveCount(40);
+  await front(page, "#news");
+  for (const h of await page.locator("#lv li a").evaluateAll((a) => a.map((x) => x.href))) expect(h).toMatch(/^https:/);
 });

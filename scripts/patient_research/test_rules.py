@@ -38,7 +38,19 @@ for want, field, s in SAID:
 TOPIC_CASES = [("Remote delivery of exercise", []), ("Adrenal crisis", ["Diabetes and hormones"]), ("Liver transplant", ["Gut and liver"]), ("End-stage renal disease", ["Kidney"])]
 for title, want in TOPIC_CASES:
     if topics({"title": title, "keywords": [], "mesh": [], "pmid": "0"}, set()) != want: bad.append((want, "other topics", title))
-TOTAL = sum(map(len, CASES.values())) + 1 + len(SHARED) + len(SAID) + len(TOPIC_CASES)
+# Watch lists: the disease a title names, under its everyday name, and headlines worth keeping
+from lists import names, rare
+from news import keep
+KNOWN = names()
+RARE = [("Living with haemophilia A in Ireland", ["Hemophilia"]), ("Advanced non-small cell lung cancer", []), ("Bronchiectasis unrelated to cystic fibrosis", []), ("Late-onset Pompe disease", ["Pompe disease"]),
+  ("Scleroderma and myasthenia gravis", ["Systemic sclerosis", "Myasthenia gravis"]), ("Crohn's disease and colitis", []), ("Lyme disease in children", []), ("Interstitial lung diseases", ["Interstitial lung disease"])]
+for title, want in RARE:
+    if rare(title, KNOWN) != want: bad.append((want, rare(title, KNOWN), title))
+NEWS = [(1, "org", "European Parliament overwhelmingly backs an EU Action Plan on Rare Diseases"), (1, "org", "CURE SYNGAP1 announces $111,960 investment"), (0, "org", "Amsterdam Marathon: 31st October 2027"),
+  (0, "org", "Rare Voices Australia Is Hiring: Grants Coordinator"), (0, "press", "Medicaid Changes Are Coming. Here's What To Know"), (1, "press", "Patients sue insurer and push Congress for a new policy")]
+for want, kind_, title in NEWS:
+    if keep(title, "", kind_) != bool(want): bad.append((want, not want, title))
+TOTAL = sum(map(len, CASES.values())) + len(RARE) + len(NEWS) + 1 + len(SHARED) + len(SAID) + len(TOPIC_CASES)
 for b in bad: print("FAIL want %s got %s: %s" % b)
 print("%d of %d pass" % (TOTAL - len(bad), TOTAL))
 raise SystemExit(bool(bad))

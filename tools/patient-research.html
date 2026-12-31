@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Patient-Led Research Watch</title>
-<meta name="description" content="A searchable table of PubMed papers since 2000 with patients, carers or patient organisations among their authors, updated every week.">
+<meta name="description" content="Research by patients, carers and patient organisations for every condition: papers, open studies, watch lists and news, updated every week.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15161a);--ink:light-dark(#16171b,#ececee);--soft:light-dark(#5b5e67,#a4a7b0);--line:light-dark(#d9dade,#34363d);--head:light-dark(#f3f3f4,#202228);--link:light-dark(#1a3fb0,#9db5ff);--mark:light-dark(#fff07a,#5e5410);--on:light-dark(#16171b,#ececee);--onink:light-dark(#fff,#15161a);--onlink:light-dark(#fff,#15161a);--sq:light-dark(#9a4a00,#ffb36b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -67,12 +67,40 @@ dialog h2{font-size:20px;margin-bottom:6px}dialog h3{font-size:16px;margin:18px 
 @media(max-width:900px){.find{display:block}#mapbox{position:static;margin-bottom:12px}#map svg{height:300px}#zoom{top:auto;right:auto;left:8px;bottom:8px;flex-direction:row}}
 @media(max-width:820px){.wrap{padding:0 14px}#status{margin-left:0}nav{flex-wrap:nowrap;overflow-x:auto;width:100%}nav a{flex:none}.kinds{flex-wrap:nowrap;overflow-x:auto;width:100%;padding:3px}.kinds button{flex:none}.data tr.row .one{white-space:normal}.bar select{flex:1 1 44%}.count .r{margin-left:0}
 .data thead{display:none}.data,.data tbody{display:block}.data tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.data tr.row td{display:block;border:0;padding:2px 0}.data tr.row td.in{display:inline;padding-right:8px}.data tr.more td{display:block;border:0}.data tr.row:hover td,.data tr.open td{background:none}.cut{-webkit-line-clamp:3}button,select,input[type=search],.bar label{min-height:44px}select,input[type=search]{font-size:16px}}
+.big{font-size:clamp(27px,4.4vw,40px);line-height:1.12;margin:14px 0 8px;letter-spacing:-.01em}.big+p{font-size:17px;max-width:62ch}
+#s-home h2.h,#lv h2.h{font-size:22px;margin:36px 0 10px;scroll-margin-top:12px}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 30px}.trio>*{border-top:2px solid var(--ink);padding-top:11px}.trio.thin>*{border-top:1px solid var(--soft)}.trio h3{font-size:16.5px;line-height:1.35}.trio p{margin-top:4px}
+.trio .btn{font-weight:700;cursor:pointer}.trio form{display:flex;gap:6px;margin-top:14px;max-width:380px}.trio form input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:38px;padding:0 9px;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:3px}
+.kind{font-size:13.5px;font-weight:700;color:var(--soft)}.after{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:16px}
+.ch a,.ch .hd{display:grid;grid-template-columns:minmax(150px,260px) 1fr 1fr;gap:0 22px;align-items:center;padding:4px 0;color:var(--ink);text-decoration:none}.ch .hd{align-items:end;font-weight:700;font-size:14px;line-height:1.3;padding-bottom:6px}.ch a:hover .nm{text-decoration:underline}.ch .bar2{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}.ch i{height:18px;min-width:2px;background:var(--link);border-radius:0 3px 3px 0}.ch .st i{background:var(--sq)}.hd .pa{color:var(--link)}.hd .su{color:var(--sq)}
+.subs{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 28px}.subs li{border-top:1px solid var(--line);padding:7px 0;line-height:1.35}.subs a{font-weight:700}
+.crumb{font-size:14px;margin-bottom:4px}.pair{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 40px;align-items:start}.pair.one{grid-template-columns:minmax(0,90ch)}#lv .ways p{margin-top:3px}#lv h2.t1{font-size:26px;line-height:1.2}
+@media(max-width:900px){.trio,.pair,.pair.one{grid-template-columns:minmax(0,1fr)}.trio{gap:20px}}
+@media(max-width:620px){.ch a,.ch .hd{grid-template-columns:1fr 1fr;gap:2px 14px;padding:7px 0}.ch .nm{grid-column:1/-1;font-weight:700}.ch .hd .nm{display:none}}
 </style></head><body>
 <header><div class="wrap"><div class="name"><h1>Patient-Led Research Watch</h1><span id="live" hidden><i aria-hidden="true"></i>Live</span></div>
 <p id="status" role="status">Loading records</p><button id="suggest">Suggest a paper or project</button>
-<nav aria-label="Sections"><a href="#papers">Papers</a><a href="#posts">Patient posts</a><a href="#projects">Ongoing projects</a><a href="#involved">Get involved</a><a href="#methods">Methods</a></nav>
+<nav aria-label="Sections"><a href="#home">Home</a><a href="#papers">Papers</a><a href="#lists">Watch lists</a><a href="#posts">Patient posts</a><a href="#projects">Ongoing projects</a><a href="#involved">Get involved</a><a href="#methods">Methods</a></nav>
 </div></header>
 <main class="wrap">
+
+<section id="s-home" hidden>
+<h2 class="big">Research by patients, for every condition</h2>
+<p>Patients write papers, fund studies and change policy, but the record of it is scattered. This site gathers it every week and helps you join in.</p>
+<h2 class="h">What do you want to do?</h2>
+<div class="trio">
+<div><h3>I live with a condition</h3><p>See what patients have done about it, and find studies to join.</p><form id="cf"><input id="ci" list="cl" autocomplete="off" placeholder="For example: lupus" aria-label="Your condition"><datalist id="cl"></datalist><button class="btn main">Look it up</button></form></div>
+<div><h3>I want to do research</h3><p>See what other patients are running, get advice on a study, and get credited as an author.</p><div class="acts"><a class="btn main" href="#run">Start a project</a><a class="btn" href="#projects">See ongoing projects</a></div></div>
+<div><h3>I'm a researcher or clinician</h3><p>Find patient-led papers to cite and patient groups to work with.</p><div class="acts"><a class="btn main" href="#papers" data-first="1">Find patient-led papers</a><a class="btn" href="#run">Find partners</a></div></div>
+</div>
+<div id="hn" hidden><h2 class="h">New this month</h2><div class="trio thin" id="hnl"></div>
+<div class="after"><a href="#papers" data-first="1">All patient-led papers</a><a href="#news">All news from patient groups</a><button class="al">Get alerts</button></div></div>
+<div id="hc" hidden><h2 class="h">Where patient activity shows up</h2><div class="ch" id="hcl"></div>
+<div class="after"><button id="hcm" aria-expanded="false"></button></div><p class="soft" id="hcn" style="font-size:14px;margin-top:8px"></p></div>
+<div id="hw" hidden><h2 class="h">Watch lists</h2><div class="trio thin" id="hwl"></div></div>
+<p class="soft" id="he" role="status"></p>
+</section>
+
+<section id="s-lists" hidden><div id="lv" aria-live="off"></div></section>
 
 <section id="s-papers">
 <p class="lead">PubMed papers with patients, carers or patient organisations among the authors, from 2000 to now. The words that put each paper on the list are <mark>highlighted</mark>. Select a row for the full wording and links.</p>
@@ -129,6 +157,11 @@ dialog h2{font-size:20px;margin-bottom:6px}dialog h3{font-size:16px;margin:18px 
 <p><b>Public contributor:</b> a public or consumer representative, who may or may not be a patient.</p>
 <p><b>Patient-led:</b> the first author has a patient or patient organisation affiliation. The table also lists papers with a patient in any other author position, and the "Patient-led" filter narrows it to these.</p>
 <p><b>Clinician who is also a patient:</b> the text says so directly, for example "The physician becomes the patient".</p>
+<h2>Watch lists</h2>
+<p>A script rebuilds the six lists every week. It matches words in paper titles, and in the titles and conditions of open studies. Rare disease uses the names and synonyms on <a href="https://www.orphadata.com/">Orphanet's list</a> (Orphadata, December 2026, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), without the entries Orphanet marks as not rare in Europe. Thirteen more were removed because they are common or too broad, such as Lyme disease, tuberculosis and lymphoma, and some pages use a more familiar name than Orphanet's. In a random sample of 60 paper matches, all 60 named the right disease. An AI model did this reading.</p>
+<p>"Patients who wrote it alone" lists papers with one author, who has a patient or carer role. "Patients in major journals" lists patient-led papers in general medical and science journals such as the BMJ, The Lancet and Nature.</p>
+<h2>News from patient groups</h2>
+<p>Every week a script reads the public feeds of nine patient organisations and three news sites that are free to read. It keeps headlines about research, funding, policy and publications, and drops fundraising events, job adverts and webinars. Each headline links to its source.</p>
 <h2>Records added from earlier projects</h2>
 <p>A study of Long COVID research supplied papers by patient groups, papers whose full text says an author has Long COVID, and every entry in the patient posts tab. A study of patient innovation supplied papers by authors at organisations on its sourced list.</p>
 <h2>Accuracy check</h2>
@@ -154,6 +187,9 @@ dialog h2{font-size:20px;margin-bottom:6px}dialog h3{font-size:16px;margin:18px 
 <li>Patients who list only a university, or who mention their illness only in the body of a paper, are missed. Full text was checked for Long COVID papers alone.</li>
 <li>Most PubMed records from before 2014 list an affiliation for the first author only, so early years are undercounted.</li>
 <li>Some journals print one address block for all authors. PubMed gives no position for a patient named in such a block, so those papers are left out of "Patient-led" (265 papers show no position). Until 28 December 2026 the filter wrongly counted some of them: the total was 866 and is now 688.</li>
+<li>Watch lists read titles, so a paper that names its condition only in the abstract is missed. Papers about several conditions can appear on several pages.</li>
+<li>News comes from 12 sources that publish in English and allow scripts. Many patient organisations do neither, so most conditions have no news here.</li>
+<li>The chart counts papers and studies. Grants, company work and campaigns are not in it.</li>
 <li>The ongoing projects list is a hand-picked sample of groups that publish their plans online in English. Long COVID and ME/CFS are over-represented.</li>
 <li>A study is missed if its patient organisation isn't on the list or isn't named in the registry. New online studies are tagged only after someone reads the record.</li>
 <li>A university missing from the map may still have a page for participants. The search did not find one for 86 R1 and 113 R2 universities.</li>
@@ -230,8 +266,8 @@ $('kinds').onclick=e=>{const b=e.target.closest('button');if(b){S.kind=b.dataset
 $('clear').onclick=()=>{for(const i of['q','topic','year','ev'])$(i).value='';for(const i of['first','clin','big'])$(i).checked=false;S.kind='patient';again()};
 document.querySelectorAll('.prev,.next').forEach(b=>b.onclick=()=>{S.page+=b.className=='next'?1:-1;draw();$('kinds').scrollIntoView()});
 $('pq').oninput=$('pk').onchange=$('pc').onchange=posts;
-const TABS=['papers','posts','projects','involved','methods'];
-const tab=()=>{const h=location.hash.slice(1),t=h=='run'?'involved':TABS.includes(h)?h:'papers';$('d-join').hidden=h=='run';$('d-run').hidden=h!='run';document.querySelectorAll('.doors a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));TABS.forEach(x=>$('s-'+x).hidden=x!=t);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+const TABS=['home','papers','lists','posts','projects','involved','methods'];
+const tab=()=>{const h=location.hash.slice(1),top=h.split('/')[0],t=h=='run'?'involved':top=='condition'||top=='news'?'lists':TABS.includes(top)?top:'home';$('d-join').hidden=h=='run';$('d-run').hidden=h!='run';document.querySelectorAll('.doors a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));TABS.forEach(x=>$('s-'+x).hidden=x!=t);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 addEventListener('hashchange',()=>{tab();scrollTo(0,0)});tab();
 
 // CSV of whatever the filters show
@@ -354,7 +390,74 @@ let AL;
 const alerts=()=>{const k=$('ak').value.trim(),t=AL.topics[$('at').value];$('ap').href='https://pubmed.ncbi.nlm.nih.gov/?'+new URLSearchParams({term:[k&&`(${k})`,t?.q,AL.who].filter(Boolean).join(' AND '),sort:'date'});$('af').href=`data/patient-research/feeds/${t?t.feed:'all'}.xml`;$('ae').href='https://feedrabbit.com/subscriptions/new?'+new URLSearchParams({url:$('af').href});$('ae').textContent=`Get ${t?$('at').value:'all new'} papers by email`;$('an').hidden=!!t;$('ac').textContent='Copy the feed address'};
 $('ac').onclick=()=>navigator.clipboard.writeText($('af').href).then(()=>$('ac').textContent='Copied',()=>$('ac').textContent='Could not copy: use the link above');
 $('ak').oninput=$('at').onchange=()=>alerts();
+document.querySelectorAll('.al').forEach(b=>b.onclick=()=>$('alert').click());
 $('alert').onclick=async()=>{AL??=await fetch('data/patient-research/alerts.json').then(r=>r.json());if($('at').length<2)$('at').insertAdjacentHTML('beforeend',Object.keys(AL.topics).sort((a,b)=>a.localeCompare(b)).map(t=>`<option>${E(t)}</option>`).join(''));$('ak').value=$('q').value;$('at').value=$('topic').value;alerts();$('ad').showModal()};
+
+// Front page and watch lists. lists.json holds only ids; the papers and studies are the same records as the other tabs.
+const LISTS={
+rare:['Rare disease','Papers and open studies that name a condition on Orphanet\'s rare disease list, with a page for each disease.'],
+'post-infection':['Post-infection and energy-limiting illness','Long COVID, ME/CFS, POTS, Ehlers-Danlos, Lyme disease, fibromyalgia and mast cell conditions.'],
+'womens-health':['Women\'s health','Breast and gynecological cancer, pregnancy, endometriosis, menopause, PCOS and pelvic health.'],
+alone:['Patients who wrote it alone','Papers with one author, who is a patient or carer.'],
+'major-journals':['Patients in major journals','Papers led by patients or patient organisations in journals such as the BMJ, The Lancet and Nature.'],
+clinicians:['Clinicians who became patients','Papers in which a clinician says they are also a patient.']};
+let W,NEWS=[],ST,by,upd,lp=20,ls=10,led=false,allsub=false,allrows=false;
+const load=f=>fetch(`data/patient-research/${f}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const many=(n,a,b=a+'s')=>`${N(n)} ${n==1?a:b}`,study=n=>many(n,'open study','open studies');
+const pub=p=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${+p.id}/">${E(p.t)}</a>`;
+const news=x=>`<h3><a href="${E(x.u)}">${E(x.t)}</a></h3><p>${E(x.by)}, ${day(x.a)}</p>`;
+const card=k=>{const l=W.lists[k];return `<div><h3><a href="#lists/${k}">${LISTS[k][0]}</a></h3><p>${LISTS[k][1]}</p><p class="soft">${many(l.p.length,'paper')}${l.s?.length?` and ${study(l.s.length)}`:''}</p></div>`};
+const monthago=()=>{const d=new Date(upd+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-31);return d.toISOString().slice(0,10)};
+const home=()=>{
+  // Newest patient-led papers and headlines, taking a different topic or source each time
+  const mix=(L,key,n)=>{const out=[],seen=new Set;for(const x of L)if(out.length<n&&!seen.has(key(x))){seen.add(key(x));out.push(x)}for(const x of L)if(out.length<n&&!out.includes(x))out.push(x);return out};
+  const a=mix(P.filter(p=>p.f&&!p.x&&p.a>monthago()).sort((x,y)=>(y.k=='patient')-(x.k=='patient')),p=>p.w[0]||'',3),b=mix(NEWS.filter(x=>x.a>monthago()),x=>x.by,3),all=[];
+  for(let i=0;i<3;i++){if(a[i])all.push(`<div><span class="kind">Paper</span><h3>${pub(a[i])}</h3><p>${E(a[i].j)}, ${day(a[i].a)}</p><p><mark>${E(a[i].s[0][0])}</mark></p></div>`);if(b[i])all.push(`<div><span class="kind">News</span>${news(b[i])}</div>`)}
+  $('hnl').innerHTML=all.join('');$('hn').hidden=!all.length;
+  $('hwl').innerHTML=Object.keys(LISTS).map(card).join('');$('hw').hidden=false;chart()};
+const chart=()=>{const c=W.chart,mp=Math.max(...c.map(x=>x.p)),ms=Math.max(...c.map(x=>x.s));
+  $('hcl').innerHTML=`<div class="hd"><span class="nm">Condition</span><span class="pa">Papers with patients or patient groups among the authors</span><span class="su">Open studies patient groups run or help fund</span></div>`+c.slice(0,allrows?99:8).map(x=>`<a href="${x.list?'#lists/'+x.list:'#papers'}"${x.topic?` data-topic="${E(x.topic)}"`:''}><span class="nm">${E(x.n)}</span><span class="bar2"><i style="width:${x.p/mp*82}%"></i>${N(x.p)}</span><span class="bar2 st"><i style="width:${x.s/ms*82}%"></i>${N(x.s)}</span></a>`).join('');
+  $('hcm').textContent=allrows?'Show fewer':`Show all ${c.length} groups`;$('hcm').setAttribute('aria-expanded',allrows);$('hc').hidden=false;
+  $('hcn').textContent=`From ${N(P.length)} papers in PubMed since 2000 and open studies on ClinicalTrials.gov. A paper or study can count in more than one row. Select a row to see its papers.`};
+$('hcm').onclick=()=>{allrows=!allrows;chart()};
+// Links that open the papers table with a filter already set
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-topic],a[data-first]');if(!a||!P.length)return;$('clear').onclick();S.kind='';$('topic').value=a.dataset.topic||'';$('first').checked=!!a.dataset.first;again()});
+$('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value.trim();if(v)location.hash='condition/'+encodeURIComponent(v)};
+const paper=p=>`<li><h3>${pub(p)}</h3><p>${E(p.j)}, ${day(p.a)}${p.f?'. <b>Patient-led</b>':''}${p.x?'. <b>Retracted</b>':''}</p><p><mark>${E(p.s[0][0])}</mark></p></li>`;
+const trial=s=>`<li><h3><a href="https://clinicaltrials.gov/study/${E(s.id)}">${E(s.t)}</a></h3><p>Supported by ${E(s.by.slice(0,2).join(', '))}${s.by.length>2?` and ${s.by.length-2} more`:''}</p><p class="soft">${E(s.age[0].toUpperCase()+s.age.slice(1))}${s.h?', healthy volunteers welcome':''}${s.o?', online only':''}${s.open?'':'. Not recruiting yet'}</p></li>`;
+const lookup=v=>{const w=v.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(x=>new RegExp(`(^|[^a-z0-9])${x}${x.length<5?'s?($|[^a-z0-9])':''}`)),hit=t=>{t=t.toLowerCase();return w.length&&w.every(r=>r.test(t))};
+  return{p:P.filter(p=>hit(p.t+' '+p.w.join(' '))),s:ST.studies.filter(s=>hit(s.t+' '+s.c.join(' '))),n:NEWS.filter(x=>hit(x.t+' '+x.w))}};
+const lists=()=>{
+  if($('s-lists').hidden||!W)return;
+  let[top,k,sub]=location.hash.slice(1).split('/').map(x=>{try{return decodeURIComponent(x)}catch{return x}});const V=$('lv');
+  if(top=='news'){V.innerHTML=`<h2 class="t1">News from patient groups</h2><p>Headlines from patient organisations and free news sites, about research, funding and policy. Each one links to its source.</p><ul class="ways cols" style="margin-top:14px">${NEWS.map(x=>`<li>${news(x)}</li>`).join('')||'<li>No headlines have loaded.</li>'}</ul>`;return}
+  if(top=='lists'&&!Object.hasOwn(LISTS,k||'')){const g=(t,l)=>`<h2 class="h">${t}</h2><div class="trio thin">${l.map(card).join('')}</div>`,K=Object.keys(LISTS);V.innerHTML=`<h2 class="t1">Watch lists</h2><p>Six lists that update every Monday. Three follow a community, and three follow a pattern.</p>${g('By community',K.slice(0,3))}${g('By pattern',K.slice(3))}`;return}
+  let name,line,ps,ss,crumb,ns=[],subs='';
+  const pick=(a,b)=>[a.map(i=>by.get(+i)).filter(Boolean),(b||[]).map(i=>ST.map.get(i)).filter(Boolean)];
+  if(top=='condition'){
+    // A condition with its own page goes there; anything else is a word search
+    for(const l of['rare','post-infection','womens-health'])if(W.lists[l].sub.some(x=>slug(x.n)==slug(k||'')))return location.replace(`#lists/${l}/${slug(k)}`);
+    const f=lookup(k||'');name=k||'';line='Papers, open studies and news that name this condition.';ps=f.p;ss=f.s;ns=f.n;crumb='<a href="#home">Home</a>'}
+  else{const l=W.lists[k],x=sub&&l.sub?.find(x=>slug(x.n)==sub);[name,line]=LISTS[k];crumb='<a href="#lists">Watch lists</a>';
+    if(x){[ps,ss]=pick(x.p,x.s);crumb+=` / <a href="#lists/${k}">${name}</a>`;name=x.n;line='';ns=NEWS.filter(n=>slug(n.w)==sub)}
+    else{[ps,ss]=pick(l.p,l.s);if(k=='rare'||k=='post-infection')ns=NEWS.filter(n=>k=='rare'?n.w=='Rare disease'||l.sub.some(x=>x.n==n.w):l.sub.some(x=>x.n==n.w));
+      if(l.sub)subs=`<h2 class="h">${k=='rare'?`Find a disease`:'Conditions'}</h2>${l.sub.length>30?`<div class="bar"><input type="search" id="lq" placeholder="Search ${l.sub.length} diseases" aria-label="Search diseases"></div>`:''}<ul class="subs" id="lsub"></ul>${l.sub.length>30?'<div class="after"><button id="lall"></button></div>':''}`}}
+  const L=led?ps.filter(p=>p.f):ps,nl=ps.filter(p=>p.f).length,tick=nl&&nl<ps.length;
+  const P1=`<div><h2 class="h" id="lpk">${many(L.length,'paper')}${led&&tick?' led by patients or patient groups':''}</h2>${tick?`<div class="bar"><label><input type="checkbox" id="lled"${led?' checked':''}>Patient-led only (${N(nl)})</label></div>`:''}<ul class="ways" id="lpl">${L.slice(0,lp).map(paper).join('')||'<li>No papers with patient authors yet.</li>'}</ul>${L.length>lp?`<button id="lpm">Show ${Math.min(20,L.length-lp)} more</button>`:''}</div>`;
+  const S1=ss.length||W.lists[k]?.s||top=='condition'?`<div><h2 class="h" id="lsh" tabindex="-1">${study(ss.length)}</h2><p class="soft">Run or partly funded by a patient organisation. Being listed here isn't advice to join.</p><ul class="ways" id="lsl" style="margin-top:8px">${ss.slice(0,ls).map(trial).join('')||'<li>None are open now.</li>'}</ul>${ss.length>ls?`<button id="lsm">Show ${Math.min(20,ss.length-ls)} more</button>`:''}${ns.length?`<h2 class="h">News</h2><ul class="ways">${ns.slice(0,8).map(x=>`<li>${news(x)}</li>`).join('')}</ul>`:''}</div>`:'';
+  V.innerHTML=`<p class="crumb">${crumb}</p><h2 class="t1">${E(name)}</h2>${line?`<p>${line}</p>`:''}${ps.length&&ss.length?`<p style="margin-top:6px"><button id="ljump">Go to ${study(ss.length)}</button></p>`:''}${!ps.length&&!ss.length?`<p style="margin-top:10px">Nothing on this site names it yet. Try a broader or shorter word, or <button class="sugg" data-k="0">suggest a paper</button></p>`:`${subs}<div class="pair${S1?'':' one'}">${P1}${S1}</div>`}`;
+  const l=W.lists[k];if(subs){const say=()=>{const q=slug($('lq')?.value||''),big=l.sub.length>30,z=x=>x.p.length+x.s.length;let R=l.sub.filter(x=>slug(x.n).includes(q));if(big&&!q&&!allsub)R=[...R].sort((a,b)=>z(b)-z(a)).slice(0,24);
+      $('lsub').innerHTML=R.map(x=>`<li><a href="#lists/${k}/${slug(x.n)}">${E(x.n)}</a><br><span class="soft">${[x.p.length&&many(x.p.length,'paper'),x.s.length&&study(x.s.length)].filter(Boolean).join(', ')}</span></li>`).join('')||'<li>No disease on this list matches. Try the condition search on the home page.</li>';if($('lall')){$('lall').hidden=!!q;$('lall').textContent=allsub?'Show the 24 with most activity':`Show all ${l.sub.length} from A to Z`}};say();
+    if($('lq')){$('lq').oninput=say;$('lall').onclick=()=>{allsub=!allsub;say()}}}
+  if($('ljump'))$('ljump').onclick=()=>{$('lsh').scrollIntoView();$('lsh').focus({preventScroll:true})};
+  if($('lled'))$('lled').onchange=e=>{led=e.target.checked;lp=20;lists();$('lled').focus()};
+  if($('lpm'))$('lpm').onclick=()=>{const n=lp;lp+=20;lists();$('lpl').children[n]?.querySelector('a').focus()};
+  if($('lsm'))$('lsm').onclick=()=>{const n=ls;ls+=20;lists();$('lsl').children[n]?.querySelector('a').focus()}};
+const ready=u=>{upd=u;by=new Map(P.map(p=>[+p.id,p]));
+  Promise.all([load('lists'),load('studies'),load('news').catch(()=>({news:[]}))]).then(([w,s,n])=>{W=w;ST=s;ST.map=new Map(s.studies.map(x=>[x.id,x]));NEWS=n.news;
+    $('cl').innerHTML=[...new Set(['rare','post-infection','womens-health'].flatMap(k=>W.lists[k].sub.map(x=>x.n)))].sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${E(n)}">`).join('');home();lists()}).catch(()=>{$('he').textContent=$('lv').textContent='The watch lists did not load. Reload the page to try again.'})};
+addEventListener('hashchange',()=>{lp=20;ls=10;led=allsub=false;lists()});
 
 Promise.all(['data/patient-research/papers.json','data/patient-research/cited.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()}))).then(([d,c])=>{
   P=d.papers;C=c;
@@ -369,6 +472,7 @@ Promise.all(['data/patient-research/papers.json','data/patient-research/cited.js
   $('live').hidden=late>9;
   $('status').innerHTML=`<b>Updated ${day(d.about.updated)}</b>${late>9?` (${late} days ago)`:''}. ${N(P.length)} papers, ${N(P.filter(p=>p.a>iso).length)} added that week.`;
   $('m-read').textContent=N(d.about.read);
+  ready(d.about.updated);
   const go=s=>{if(s?.S){S=s.S;open=new Set(s.open);for(const[i,v]of s.f){if($(i).type=='checkbox')$(i).checked=v;else $(i).value=v}}filter();draw();posts()};
   const F=['q','topic','year','ev','first','clin','big','pq','pk','pc'],hot=window.claude?.hot;
   hot?.snapshot?.(()=>({S,open:[...open],f:F.map(i=>[i,$(i).type=='checkbox'?$(i).checked:$(i).value])}));

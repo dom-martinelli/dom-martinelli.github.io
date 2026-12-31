@@ -29,7 +29,7 @@ test("papers load, filter, open and export", async ({ page }) => {
 });
 
 test("each tab opens from its own link and nothing scrolls sideways", async ({ page }) => {
-  for (const tab of ["home", "papers", "lists", "posts", "projects", "involved", "methods"]) {
+  for (const tab of ["home", "papers", "updates", "lists", "posts", "projects", "involved", "methods"]) {
     await page.goto(`/tools/patient-research.html?${tab}#${tab}`);
     await expect(page.locator(`#s-${tab}`)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
@@ -290,6 +290,46 @@ test("all six watch lists open, count what they show and narrow to patient-led",
   expect(await page.locator("#lpl li", { hasText: "Patient-led" }).count()).toBe(20);
   await page.locator("#lpm").click();
   await expect(page.locator("#lpl li")).toHaveCount(40);
+});
+
+test("updates from every source read the same way and can be narrowed", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await front(page, "#updates");
+  expect(await page.evaluate(() => { const i = [...document.querySelectorAll("[id]")].map((e) => e.id); return i.filter((x, n) => i.indexOf(x) != n); })).toEqual([]);
+  const num = async (l) => Number((await l.textContent()).replace(/\D/g, ""));
+  const all = await num(page.locator('#fuk [data-k=""] .num'));
+  let sum = 0;
+  for (const k of ["news", "grant", "study", "company", "gov"]) {
+    await page.locator(`#fuk [data-k="${k}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`#updates/${k}$`));
+    const n = await num(page.locator(`#fuk [data-k="${k}"] .num`));
+    expect(n).toBeGreaterThan(0);
+    sum += n;
+    await expect(page.locator("#fun")).toContainText(`${n} update`);
+    expect(await page.locator("#fup li").count()).toBe(Math.min(20, n));
+    await expect(page.locator("#fux")).not.toBeEmpty();
+    for (const h of await page.locator("#fup li h3 a").evaluateAll((a) => a.map((x) => x.href))) expect(h).toMatch(/^https:/);
+    const words = (await page.locator("#fup").innerText());
+    expect(words).not.toMatch(/undefined|null|NaN|\.\./);
+    if (k == "grant") for (const li of await page.locator("#fup li").all()) await expect(li.locator("mark")).toHaveCount(1);
+    if (k == "company") for (const li of await page.locator("#fup li").all()) expect(await li.innerText()).toMatch(/Compan(y|ies) involved|a company\./);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+  expect(sum).toBe(all);
+  await page.locator('#fuk [data-k=""]').click();
+  await page.locator("#fum").click();
+  await expect(page.locator("#fup > li")).toHaveCount(40);
+  await page.fill("#fuq", "cystic fibrosis");
+  expect(await page.locator("#fup > li").count()).toBeGreaterThan(0);
+  await page.fill("#fuq", "<img src=x>");
+  await expect(page.locator("#fup")).toContainText("No updates match");
   await front(page, "#news");
-  for (const h of await page.locator("#lv li a").evaluateAll((a) => a.map((x) => x.href))) expect(h).toMatch(/^https:/);
+  await expect(page.locator("#s-updates")).toBeVisible();
+  // countries
+  await front(page);
+  await expect(page.locator("#hgl .rw")).toHaveCount(8);
+  await page.locator("#hgm").click();
+  expect(await page.locator("#hgl .rw").count()).toBeGreaterThan(30);
+  expect(errors).toEqual([]);
 });

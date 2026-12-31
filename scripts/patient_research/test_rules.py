@@ -57,7 +57,19 @@ STREETS = [("Independent Patient Researcher, 12 Oak Rd, Boulder, CO 80303, Unite
   ("Patient Network, Bergstrasse 3, 8032 Zurich, Switzerland", "Patient Network, 8032 Zurich, Switzerland"), ("Patient partner, 7 rue des Lilas, Paris, France", "Patient partner, Paris, France"), ("Association #ApresJ20 Covid Long France", "Association #ApresJ20 Covid Long France")]
 for raw, want in STREETS:
     if street(raw) != want: bad.append((want, street(raw), raw))
-TOTAL = sum(map(len, CASES.values())) + len(STREETS) + len(RARE) + len(NEWS) + 1 + len(SHARED) + len(SAID) + len(TOPIC_CASES)
+# Grants: a named patient group or a patient on the team counts; a general promise doesn't
+from updates import reason, tidy
+from lists import country
+WHY = [(1, "A patient representative is a co-applicant on the study."), (1, "We have a formal partnership with the TMJ Association, a patient advocacy organization."), (1, "A co-investigator with lived experience of bipolar disorder is part of our research team."),
+  (0, "We will engage patient advocacy groups and industry partners."), (0, "Working with Mayo Foundation investigators and patient advocates focused on myeloma."), (0, "Findings will be shared with the Stroke Association, a patient advocacy organization."),
+  (0, "A member of our team has expertise in working with young patients.")]
+for want, text in WHY:
+    if bool(reason(text, [])) != bool(want): bad.append((want, reason(text, []), text))
+PLACE = [("Patient author, Toronto, ON", "Canada"), ("Patient partner, Leeds, UK", "United Kingdom"), ("Patient advocate, Oakland, CA", "United States"), ("Patient, Ottawa, ON, Canada", "Canada"), ("Patient author", ""), ("Patient, Utrecht, the Netherlands.", "Netherlands")]
+for text, want in PLACE:
+    if country(text) != want: bad.append((want, country(text), text))
+if tidy("UNIV OF NORTH CAROLINA") != "University of North Carolina": bad.append(("tidy", tidy("UNIV OF NORTH CAROLINA"), ""))
+TOTAL = len(WHY) + len(PLACE) + 1 + sum(map(len, CASES.values())) + len(STREETS) + len(RARE) + len(NEWS) + 1 + len(SHARED) + len(SAID) + len(TOPIC_CASES)
 for b in bad: print("FAIL want %s got %s: %s" % b)
 print("%d of %d pass" % (TOTAL - len(bad), TOTAL))
 raise SystemExit(bool(bad))

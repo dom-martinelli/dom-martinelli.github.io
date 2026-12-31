@@ -1,0 +1,2 @@
+# The site's own posts, newest anywhere. One per line: date | title | link | condition | one line about it
+# Example: 2027-01-15 | Who gets credited in rare disease trials | https://example.org/post | Rare disease | A look at ten trials

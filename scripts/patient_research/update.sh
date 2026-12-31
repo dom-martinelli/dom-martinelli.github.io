@@ -15,4 +15,5 @@ python3 projects.py || echo "project pages not checked this week"
 python3 studies.py || echo "study registry not read this week: last week's studies stay up"
 python3 places.py || echo "university pages not checked this week"
 python3 lists.py
+python3 updates.py
 python3 news.py || echo "news feeds not read this week: last week's headlines stay up"

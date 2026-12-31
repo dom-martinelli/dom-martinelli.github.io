@@ -70,6 +70,28 @@ def groups(text, table):
     return [n for n, r in table if re.search(r, text, I)]
 
 
+COUNTRY = [(n, re.compile(rf"^(?:{r})$", re.I)) for n, r in (
+    ("United Kingdom", r"uk|u\.k|united kingdom|great britain|england|scotland|wales|northern ireland"), ("United States", r"usa?|u\.s\.a?|united states( of america)?"), ("Netherlands", r"(the )?netherlands"),
+    ("Hong Kong", r"hong kong( sar)?(,? china)?"), ("South Korea", r"(republic of|south) korea|korea"), ("Turkey", r"turkey|t[uü]rkiye"), ("Czechia", r"czech republic|czechia"))]
+COUNTRY += [(n, re.compile(rf"^{n}$", re.I)) for n in ("Canada|Australia|Belgium|Ireland|Germany|France|Denmark|Switzerland|Norway|Italy|Spain|Sweden|India|New Zealand|Cyprus|Israel|China|Austria|Portugal|Finland|Japan|"
+    "Brazil|South Africa|Greece|Poland|Iceland|Singapore|Malaysia|Uganda|Kenya|Nigeria|Malawi|Zimbabwe|Zambia|Tanzania|Ghana|Rwanda|Ethiopia|Mexico|Argentina|Chile|Colombia|Peru|Hungary|Romania|Croatia|Serbia|Slovenia|Slovakia|Bulgaria|Estonia|"
+    "Latvia|Lithuania|Malta|Luxembourg|Ukraine|Russia|Pakistan|Bangladesh|Nepal|Sri Lanka|Thailand|Vietnam|Indonesia|Philippines|Taiwan|Iran|Lebanon|Egypt|Saudi Arabia|Jordan|Kuwait|Qatar|Jamaica|Cameroon|Mozambique|Botswana|Senegal").split("|")]
+PROVINCE = re.compile(r"^(on|ont|ontario|bc|british columbia|ab|alberta|qc|qu[eé]bec|mb|manitoba|sk|saskatchewan|ns|nova scotia|nb|new brunswick|nl|newfoundland( and labrador)?|pei|pe)$", re.I)
+STATE = re.compile(r"^(A[KLRZ]|C[AOT]|DC|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY]|Alabama|Arizona|California|Colorado|Connecticut|Florida|Georgia|Illinois|Indiana|Iowa|Kentucky|Louisiana|Maine|Maryland"
+    r"|Massachusetts|Michigan|Minnesota|Missouri|Nebraska|New Hampshire|New Jersey|New York|North Carolina|Ohio|Oklahoma|Oregon|Pennsylvania|Tennessee|Texas|Utah|Vermont|Virginia|Washington|Washington DC|Wisconsin)$")
+
+
+def country(text):
+    """The country at the end of an affiliation, or the one its last state or province is in. Nothing if it isn't stated."""
+    parts = [re.sub(r"\b[A-Z]*\d[\w-]*", "", p).strip(" .;)…") for p in re.split(r"[,;]", text)][::-1]
+    for p in parts[:3]:
+        for n, r in COUNTRY:
+            if r.match(p): return n
+    for p in parts[:3]:
+        if PROVINCE.match(p): return "Canada"
+    return "United States" if any(STATE.match(p) for p in parts[:3]) else ""
+
+
 def main():
     papers = json.load(open(OUT / "papers.json"))
     P, S = papers["papers"], json.load(open(OUT / "studies.json"))["studies"]
@@ -102,10 +124,17 @@ def main():
     chart = [{"n": n, "p": tp[n], "s": ts[n], "topic": n} for n, _ in TOPICS if n not in skip]
     chart += [{"n": n, "p": len(L[k]["p"]), "s": len(L[k]["s"]), "list": k} for k, n in (("rare", "Rare disease"), ("post-infection", "Post-infection and energy-limiting"), ("womens-health", "Women's health"))]
     chart.sort(key=lambda x: -x["p"])
+    # Where patient authors live: each paper counts once for each country its patient authors give
+    tally, stated = Counter(), 0
+    for p in P:
+        if p["k"] == "patient" and p["e"] == "byline":
+            c = {country(l[0]) for l in p["s"]} - {""}
+            tally.update(c); stated += bool(c)
+    where = {"of": stated, "all": sum(p["k"] == "patient" for p in P), "n": [{"n": n, "p": k} for n, k in tally.most_common()]}
     old = json.loads((OUT / "lists.json").read_text())["lists"] if (OUT / "lists.json").exists() else {}
     for k, v in old.items():
         if len(L[k]["p"]) < 0.8 * len(v["p"]): raise SystemExit(f"STOP: {k} would shrink from {len(v['p'])} to {len(L[k]['p'])} papers")
-    (OUT / "lists.json").write_text(json.dumps({"updated": papers["about"]["updated"], "chart": chart, "lists": L}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    (OUT / "lists.json").write_text(json.dumps({"updated": papers["about"]["updated"], "chart": chart, "where": where, "lists": L}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print("; ".join(f'{k} {len(v["p"])} papers {len(v.get("s", []))} studies {len(v.get("sub", []))} pages' for k, v in L.items()))
 
 

@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "tools/data/patient-research/studies.json"
 API = "https://clinicaltrials.gov/api/v2/studies?"
-FIELDS = ("NCTId BriefTitle OverallStatus LeadSponsorName CollaboratorName Condition HealthyVolunteers MinimumAge MaximumAge "
+FIELDS = ("NCTId BriefTitle OverallStatus StudyFirstPostDate LeadSponsorName LeadSponsorClass CollaboratorName CollaboratorClass Condition HealthyVolunteers MinimumAge MaximumAge "
           "StudyType BriefSummary DetailedDescription EligibilityCriteria ArmGroupDescription InterventionDescription "
           "LocationStatus LocationCity LocationState LocationCountry LocationGeoPoint").split()
 OPEN = ("RECRUITING", "NOT_YET_RECRUITING")
@@ -109,6 +109,10 @@ def build(found, wanted, online):
                 at.append(index[key])
         r = {"id": nct, "t": p["identificationModule"]["briefTitle"], "c": p.get("conditionsModule", {}).get("conditions", [])[:4], "by": by, "lead": lead,
              "open": p["statusModule"]["overallStatus"] == OPEN[0], "type": p.get("designModule", {}).get("studyType", "").capitalize(), "h": bool(e.get("healthyVolunteers")), "age": age(e), "p": at}
+        r["d"] = p["statusModule"].get("studyFirstPostDateStruct", {}).get("date", "")
+        co = [x["name"] for x in [s["leadSponsor"]] + s.get("collaborators", []) if x.get("class") == "INDUSTRY" and x["name"] not in by]
+        if co:
+            r["co"] = co  # companies the registry lists on the study
         if nct in online:
             if norm(online[nct]) in norm(txt):
                 r["o"] = online[nct]

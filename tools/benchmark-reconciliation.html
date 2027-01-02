@@ -213,10 +213,10 @@
 
   <section id="catalog" hidden>
     <div class="note">
-      <p>Every benchmark in the disease index, indexed or excluded. An excluded benchmark
-      is one whose question text cannot be shown here, almost always a licence or a
-      credentialed source, and the reason is printed against it rather than left to be
-      guessed at.</p>
+      <p>Every benchmark the disease index looked at, included or left out. The index keeps
+      English questions with one exactly scorable answer, from benchmarks with a verified
+      source paper and a licence that lets the question be shown. The reason is printed
+      under each one it leaves out.</p>
     </div>
     <div class="scroll"><table id="catalog-table"></table></div>
   </section>
@@ -228,6 +228,10 @@
       Two copies that reword the question are not grouped, so every count here is a floor
       and not a total. A stem under eight words is thrown away, because "which of the
       following is true" is shared by five benchmarks asking five unrelated questions.</p>
+      <p><strong>What counts as a disagreement.</strong> One copy has to offer another
+      copy's answer and key something else. Pairs that match on wording but fail this test
+      are set aside and listed here.</p>
+      <div class="scroll" style="margin:0 0 14px"><table id="aside-table"></table></div>
       <p><strong>Why a cause and not an answer.</strong> Each case goes down a ladder of
       mechanical explanations, first match wins, so it lands in exactly one class. A case
       reaches a human only once no mechanical cause accounts for it. This follows
@@ -274,7 +278,7 @@
     truncated_option: "One copy's answer is cut off mid-sentence",
     translated_copy: "The same item in two languages",
     wording_variant: "Same answer, written twice",
-    no_option_in_common: "Same opening, different question",
+    different_question: "Same opening, different question",
     option_set_changed_between_releases: "The choices changed between releases",
     needs_a_source: "No mechanical cause: needs a source"
   };
@@ -428,7 +432,7 @@
       num(r.letter_differs_same_answer) + " name the same answer under a different letter. " +
       "In " + num(r.letter_differs_and_option_count_differs) + " of those the number of " +
       "choices changed too, which is what moves the letters.</p>" +
-      "<p>This matters because leaderboards score by letter. A copy that drops or adds one " +
+      "<p>Leaderboards score by letter. A copy that drops or adds one " +
       "option shifts every letter after it, so a model answering correctly can be marked " +
       "wrong by a key that was correct for a different edition of the same question.</p>";
 
@@ -438,9 +442,20 @@
        ["Every copy agrees on the letter and the answer", r.every_copy_agrees],
        ["Same answer, different letter", r.letter_differs_same_answer],
        ["…and the number of choices differs too", r.letter_differs_and_option_count_differs],
-       ["Copies name a different answer", r.answer_differs]]
+       ["Copies name a different answer", r.answer_differs],
+       ["Set aside: the same answer spelled differently, or a different question", r.set_aside]]
       .map(function (row) {
         return "<tr><td>" + esc(row[0]) + '</td><td class="num">' + num(row[1]) + "</td></tr>";
+      }).join("") + "</tbody>";
+  }
+
+  function drawAside() {
+    document.getElementById("aside-table").innerHTML =
+      "<thead><tr><th>Question</th><th>Answers keyed</th></tr></thead><tbody>" +
+      (DATA.set_aside || []).map(function (c) {
+        return "<tr><td>" + esc(c.stem) + '<span class="reason">' + esc(label(c.cause)) +
+          " (" + esc(c.benchmarks.join(", ")) + ")</span></td><td>" +
+          c.answers.map(esc).join("<br>") + "</td></tr>";
       }).join("") + "</tbody>";
   }
 
@@ -474,7 +489,7 @@
   function fillSelects() {
     var cause = document.getElementById("f-cause");
     (DATA.causes || []).forEach(function (c) {
-      if (!c.count) { return; }
+      if (!(DATA.cases || []).some(function (x) { return x.cause === c.cause; })) { return; }
       var o = document.createElement("option");
       o.value = c.cause;
       o.textContent = label(c.cause) + " (" + c.count + ")";
@@ -500,7 +515,9 @@
       num(s.benchmarks_in_catalog) + " in the index, " + num(s.items_indexed) +
       " items in all, of which <b>" + num(s.items_with_key_and_options) +
       "</b> publish both an answer key and their options and so can be compared at all. " +
-      "A further " + num(s.image_items_held_back) + " are held back because they need an image, " +
+      (s.image_items_held_back ? num(s.image_items_held_back) + " are held back because they need an image. " : "") +
+      "English questions only: " + num(s.translated_items_held_back) +
+      " from a translated release are held back, " +
       "which leaves " + num(s.items_compared) + " compared. Catalog verified " +
       esc(g.catalog_verified || "—") + ".";
   }
@@ -542,6 +559,7 @@
       fillSelects();
       tabs();
       drawDrift();
+      drawAside();
       drawCatalog();
       ["f-cause", "f-bench", "f-cross", "f-todo"].forEach(function (id) {
         document.getElementById(id).addEventListener("change", draw);

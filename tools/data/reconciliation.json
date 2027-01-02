@@ -1,27 +1,29 @@
 {
  "generated_from": {
   "index": "https://dom-martinelli.github.io/medical-benchmark-disease-index/demo/data/explorer.json",
-  "catalog_verified": "2026-12-01",
+  "catalog_verified": "2026-12-02",
   "liveclin_revision": "9f3199a3e76a7e86eb935d9d82ab1c589bb4da58",
-  "schema_version": "2.2"
+  "schema_version": "2.3"
  },
  "scope": {
   "benchmarks_in_catalog": 60,
-  "benchmarks_indexed": 51,
-  "benchmarks_excluded": 9,
-  "items_indexed": 75597,
-  "items_with_key_and_options": 53419,
-  "items_compared": 51276,
-  "image_items_held_back": 2143,
+  "benchmarks_indexed": 20,
+  "benchmarks_excluded": 40,
+  "items_indexed": 37728,
+  "items_with_key_and_options": 32210,
+  "items_compared": 32096,
+  "image_items_held_back": 0,
+  "translated_items_held_back": 114,
   "min_stem_words": 8,
   "note": "Questions are grouped by an exact normalised stem. Two copies written differently are not grouped, so every count here is a floor, not a total. Items that need an image are held back, because their question text does not identify the item."
  },
  "repeats": {
-  "stems_appearing_more_than_once": 4764,
-  "every_copy_agrees": 3993,
-  "letter_differs_same_answer": 710,
-  "letter_differs_and_option_count_differs": 425,
-  "answer_differs": 61
+  "stems_appearing_more_than_once": 4271,
+  "every_copy_agrees": 3804,
+  "letter_differs_same_answer": 446,
+  "letter_differs_and_option_count_differs": 423,
+  "answer_differs": 17,
+  "set_aside": 4
  },
  "causes": [
   {
@@ -32,82 +34,82 @@
   {
    "cause": "truncated_option",
    "explanation": "One copy's keyed option is the beginning of the other's and stops mid-answer, so the text was cut off somewhere in the release chain.",
-   "count": 5
+   "count": 0
   },
   {
    "cause": "translated_copy",
    "explanation": "The copies are the same item in different languages, so the answers are not comparable as text. The translation itself may still be wrong, which is a separate question.",
-   "count": 1
+   "count": 0
   },
   {
    "cause": "wording_variant",
    "explanation": "The two answers are the same answer written twice: a plural, a hyphen, a word reordered.",
-   "count": 14
+   "count": 2
   },
   {
-   "cause": "no_option_in_common",
-   "explanation": "The copies share a question stem but offer no option in common, so they are different items that happen to open the same way.",
-   "count": 20
+   "cause": "different_question",
+   "explanation": "The copies share their wording, but none of them offers another copy's answer, so they are different questions that open the same way.",
+   "count": 2
   },
   {
    "cause": "option_set_changed_between_releases",
    "explanation": "A release added or removed choices. Because leaderboards score by letter, every option after the change points at something else.",
-   "count": 16
+   "count": 15
   },
   {
    "cause": "needs_a_source",
    "explanation": "No mechanical cause accounts for it. The copies offer the same choices and name different ones, so a human or a fetched source has to settle it.",
-   "count": 5
+   "count": 2
   }
  ],
  "catalog": [
   {
    "benchmark": "ACI-Bench",
    "family": "MedHELM",
-   "status": "indexed",
-   "items": 120,
-   "scored": 120,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC BY 4.0",
    "source_url": "https://raw.githubusercontent.com/microsoft/clinical_visit_note_summarization_corpus/3ae5a172cc02a6627fbc965226c247b8c3ec4874/LICENSE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the items are not questions about a patient or clinical knowledge"
   },
   {
    "benchmark": "AfriMed-QA (MCQ)",
    "family": "AfriMed-QA | MedAgentsBench",
    "status": "indexed",
-   "items": 14325,
-   "scored": 11275,
+   "items": 14267,
+   "scored": 11223,
    "image_dependent": "yes",
    "access": "login",
    "license": "CC BY-NC-SA 4.0",
    "source_url": "https://raw.githubusercontent.com/intron-innovation/AfriMed-QA/6351ffbc421cf721856177ed906632ad4bb3a16b/LICENSE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image"
   },
   {
    "benchmark": "AfriMed-QA (short answer)",
    "family": "AfriMed-QA",
-   "status": "indexed",
-   "items": 4298,
-   "scored": 2795,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "login",
    "license": "CC BY-NC-SA 4.0",
    "source_url": "https://raw.githubusercontent.com/intron-innovation/AfriMed-QA/6351ffbc421cf721856177ed906632ad4bb3a16b/LICENSE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the answers are free text, so there is no single key to compare"
   },
   {
    "benchmark": "CSEDB",
    "family": "Standalone",
-   "status": "indexed",
-   "items": 2069,
-   "scored": 2069,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "Apache-2.0",
    "source_url": "https://raw.githubusercontent.com/Medlinker-MG/CSEDB/63c480cbd6d2d2e7c90f409076ce3e96ee24a0be/LICENSE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions are not in English"
   },
   {
    "benchmark": "EHRFlowBench",
@@ -119,7 +121,7 @@
    "access": "public",
    "license": "No dataset license found",
    "source_url": "https://api.github.com/repos/yhzhu99/HealthFlow/contents",
-   "exclusion_reason": "Built in part on the MIMIC-IV public demo. The MIMIC exclusion applies to this benchmark even though the demo is public. https://github.com/yhzhu99/HealthFlow"
+   "exclusion_reason": "the source data needs credentialed access. Built in part on the MIMIC-IV public demo. The MIMIC exclusion applies to this benchmark even though the demo is public. https://github.com/yhzhu99/HealthFlow"
   },
   {
    "benchmark": "EHRSQL",
@@ -131,7 +133,7 @@
    "access": "credentialed",
    "license": "CC BY 4.0",
    "source_url": "https://raw.githubusercontent.com/glee4810/EHRSQL/e2c52c9e0474cb7280e20b6f51b51458c969b901/LICENSE",
-   "exclusion_reason": "Built on MIMIC-III and eICU databases, with credentialed source records. https://github.com/glee4810/EHRSQL"
+   "exclusion_reason": "the source data needs credentialed access. Built on MIMIC-III and eICU databases, with credentialed source records. https://github.com/glee4810/EHRSQL"
   },
   {
    "benchmark": "EpiKG ClinicalBench",
@@ -143,7 +145,7 @@
    "access": "credentialed",
    "license": "CC BY 4.0",
    "source_url": "https://huggingface.co/api/datasets/alexstinard/epikg-clinicalbench/revision/e9d70b2a02756de69ea1c4a42d64e5728c833cb6",
-   "exclusion_reason": "Uses 43 MIMIC-IV patients. Verification requires credentialed PhysioNet records. https://huggingface.co/datasets/alexstinard/epikg-clinicalbench"
+   "exclusion_reason": "the source data needs credentialed access. Uses 43 MIMIC-IV patients. Verification requires credentialed PhysioNet records. https://huggingface.co/datasets/alexstinard/epikg-clinicalbench"
   },
   {
    "benchmark": "HeadQA",
@@ -160,26 +162,26 @@
   {
    "benchmark": "HealthBench",
    "family": "Standalone",
-   "status": "indexed",
-   "items": 5000,
-   "scored": 5000,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "MIT",
    "source_url": "https://huggingface.co/api/datasets/openai/healthbench/revision/40ee1968852fc57f625934251ac22be47077a8fb",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper is only a preprint"
   },
   {
    "benchmark": "HIVMedQA",
    "family": "Standalone",
-   "status": "indexed",
-   "items": 63,
-   "scored": 63,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC BY 4.0",
    "source_url": "https://zenodo.org/api/records/15868085",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "HQA",
@@ -191,7 +193,7 @@
    "access": "public",
    "license": "Apache-2.0 (evaluation release); underlying HealthQA text rights unspecified",
    "source_url": "https://raw.githubusercontent.com/rochanaph/fact-eval-wllm/69b4a46da1e9d5ec8ec8c684de4dfc73a5dd920b/LICENSE",
-   "exclusion_reason": "The evaluator license does not cover the underlying HealthQA passages."
+   "exclusion_reason": "the licence does not allow the question text to be shown. The evaluator license does not cover the underlying HealthQA passages."
   },
   {
    "benchmark": "HQA2",
@@ -203,67 +205,67 @@
    "access": "public",
    "license": "Apache-2.0 (evaluation release); underlying HealthQA text rights unspecified",
    "source_url": "https://raw.githubusercontent.com/rochanaph/fact-eval-wllm/69b4a46da1e9d5ec8ec8c684de4dfc73a5dd920b/LICENSE",
-   "exclusion_reason": "The evaluator license does not cover the underlying HealthQA passages."
+   "exclusion_reason": "the licence does not allow the question text to be shown. The evaluator license does not cover the underlying HealthQA passages."
   },
   {
    "benchmark": "ICPC-2 code selection",
    "family": "Standalone",
-   "status": "indexed",
-   "items": 435,
-   "scored": 435,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "MIT",
    "source_url": "https://raw.githubusercontent.com/almeidava93/llm-as-code-selectors-paper/aa83837846f4f473399edff5ac189b7ad8ddbf77/LICENSE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "IgakuQA",
    "family": "Standalone",
-   "status": "indexed",
-   "items": 2000,
-   "scored": 2000,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "yes",
    "access": "public",
    "license": "Japan Public Data License 1.0 (Japan Ministry of Health, Labour and Welfare)",
    "source_url": "https://www.mhlw.go.jp/chosakuken/",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image; the source paper is only a preprint"
   },
   {
    "benchmark": "KorMedMCQA",
    "family": "Korean LLM Benchmark Suite",
-   "status": "indexed",
-   "items": 3009,
-   "scored": 3009,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC BY-NC 2.0",
    "source_url": "https://huggingface.co/api/datasets/sean0042/KorMedMCQA/revision/79efd6f91edfc8036330d7a4daa88b9f2deb9a82",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper is only a preprint"
   },
   {
    "benchmark": "Lay summaries · cochrane",
    "family": "MedAgentBoard",
-   "status": "indexed",
-   "items": 100,
-   "scored": 100,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC BY 4.0",
    "source_url": "https://huggingface.co/api/datasets/GEM/cochrane-simplification/revision/75a92ae445171fa1b7641a229bfe3c77c0d8723d",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "Lay summaries · elife",
    "family": "MedAgentBoard",
-   "status": "indexed",
-   "items": 100,
-   "scored": 100,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC BY 4.0",
    "source_url": "https://huggingface.co/api/datasets/tomasg25/scientific_lay_summarisation/revision/9e109befb07bfb993843991d09b8aa6ee40b9267",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "Lay summaries · med_easi",
@@ -275,31 +277,31 @@
    "access": "public",
    "license": "Unspecified for source passages",
    "source_url": "https://huggingface.co/api/datasets/cbasu/Med-EASi/revision/10f8cb0f25f8aa4d74723f8b625e894ccaae8d3d",
-   "exclusion_reason": "The software license does not cover the third-party source passages."
+   "exclusion_reason": "the source paper has not been verified by hand yet; the licence does not allow the question text to be shown. The software license does not cover the third-party source passages."
   },
   {
    "benchmark": "Lay summaries · PLABA",
    "family": "MedAgentBoard",
-   "status": "indexed",
-   "items": 100,
-   "scored": 100,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC0 1.0",
    "source_url": "https://api.osf.io/v2/licenses/563c1cf88c5e4a3877f9e96c/",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "Lay summaries · plos_genetics",
    "family": "MedAgentBoard",
-   "status": "indexed",
-   "items": 100,
-   "scored": 100,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC BY 4.0",
    "source_url": "https://huggingface.co/api/datasets/tomasg25/scientific_lay_summarisation/revision/9e109befb07bfb993843991d09b8aa6ee40b9267",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "MedBullets",
@@ -311,19 +313,19 @@
    "access": "public",
    "license": "No license found",
    "source_url": "https://huggingface.co/api/datasets/mkieffer/Medbullets/revision/527f6fc0eebac4eeedf3dd64b9ee87c3bcf23b36",
-   "exclusion_reason": "Neither the source release nor its mirror grants permission to display the question text."
+   "exclusion_reason": "the licence does not allow the question text to be shown. Neither the source release nor its mirror grants permission to display the question text."
   },
   {
    "benchmark": "MedCalc-Bench",
    "family": "MedHELM",
    "status": "indexed",
-   "items": 1000,
-   "scored": 1000,
+   "items": 978,
+   "scored": 978,
    "image_dependent": "yes",
    "access": "public",
    "license": "CC BY-SA 4.0",
    "source_url": "https://huggingface.co/api/datasets/ncbi/MedCalc-Bench/revision/83a1a56d6b53f8d4c0e03f0ba9699becf524a595",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image"
   },
   {
    "benchmark": "MedDialog · healthcaremagic",
@@ -335,7 +337,7 @@
    "access": "public",
    "license": "Unspecified for originating website conversations",
    "source_url": "https://huggingface.co/api/datasets/bigbio/meddialog/revision/347303ce0b17954d20f03f0c48a87069c9496590",
-   "exclusion_reason": "The originating website retains rights to the conversations. The MedDialog release grants no redistribution permission."
+   "exclusion_reason": "the licence does not allow the question text to be shown. The originating website retains rights to the conversations. The MedDialog release grants no redistribution permission."
   },
   {
    "benchmark": "MedDialog · icliniq",
@@ -347,19 +349,19 @@
    "access": "public",
    "license": "Unspecified for originating website conversations",
    "source_url": "https://huggingface.co/api/datasets/bigbio/meddialog/revision/347303ce0b17954d20f03f0c48a87069c9496590",
-   "exclusion_reason": "The originating website retains rights to the conversations. The MedDialog release grants no redistribution permission."
+   "exclusion_reason": "the licence does not allow the question text to be shown. The originating website retains rights to the conversations. The MedDialog release grants no redistribution permission."
   },
   {
    "benchmark": "MEDEC",
    "family": "MedHELM",
    "status": "indexed",
-   "items": 597,
-   "scored": 597,
+   "items": 536,
+   "scored": 536,
    "image_dependent": "yes",
    "access": "public",
    "license": "CC BY 4.0",
    "source_url": "https://huggingface.co/api/datasets/mkieffer/MEDEC/revision/b7427f3f80c36f5a4f81173ff6e28bb333156db5",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image"
   },
   {
    "benchmark": "MedExQA",
@@ -376,74 +378,74 @@
   {
    "benchmark": "MedHallu",
    "family": "MedHELM",
-   "status": "indexed",
-   "items": 1000,
-   "scored": 1000,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "MIT",
    "source_url": "https://raw.githubusercontent.com/MedHallu/MedHallu/62e6095f409227f25b0377fdb4a02b0bc8c2972b/LICENSE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the items are not questions about a patient or clinical knowledge"
   },
   {
    "benchmark": "MedicationQA",
    "family": "MedHELM",
-   "status": "indexed",
-   "items": 689,
-   "scored": 689,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC BY 4.0",
    "source_url": "https://raw.githubusercontent.com/abachaa/Medication_QA_MedInfo2019/20363d1913d535a5cac017812fdbf335259a0105/README.md",
-   "exclusion_reason": ""
+   "exclusion_reason": "the answers are free text, so there is no single key to compare"
   },
   {
    "benchmark": "MEDIQA-QA",
    "family": "MedHELM",
-   "status": "indexed",
-   "items": 150,
-   "scored": 150,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC BY 4.0",
    "source_url": "https://raw.githubusercontent.com/abachaa/MEDIQA2019/32311a139b583a9ccec133b3f8a21873d4ff3561/README.md",
-   "exclusion_reason": ""
+   "exclusion_reason": "the answers are free text, so there is no single key to compare"
   },
   {
    "benchmark": "MedMCQA",
    "family": "MedAgentsBench | MedHELM",
    "status": "indexed",
-   "items": 4464,
-   "scored": 3380,
+   "items": 4463,
+   "scored": 3379,
    "image_dependent": "yes",
    "access": "public",
    "license": "Apache-2.0",
    "source_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image"
   },
   {
    "benchmark": "MedQA",
    "family": "MedAgentBoard | MedAgentsBench | MedHELM",
    "status": "indexed",
-   "items": 2791,
-   "scored": 1991,
+   "items": 2722,
+   "scored": 1945,
    "image_dependent": "yes",
    "access": "public",
    "license": "MIT",
    "source_url": "https://raw.githubusercontent.com/jind11/MedQA/ce028efd2172494a35818fb7cb011122f5c3b710/LICENSE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image"
   },
   {
    "benchmark": "MedXpertQA Reasoning",
    "family": "MedAgentsBench",
    "status": "indexed",
-   "items": 2058,
-   "scored": 1960,
+   "items": 2057,
+   "scored": 1959,
    "image_dependent": "yes",
    "access": "public",
    "license": "MIT",
    "source_url": "https://huggingface.co/api/datasets/TsinghuaC3I/MedXpertQA/revision/7e7c465a68eb2b866926bfa59c8c9d17a8daba65",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image"
   },
   {
    "benchmark": "MedXpertQA Understanding",
@@ -460,14 +462,14 @@
   {
    "benchmark": "MEQS",
    "family": "MedWatermark-FWS",
-   "status": "indexed",
-   "items": 200,
-   "scored": 200,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC BY 4.0 (MeQSum); Apache-2.0 (processed release)",
    "source_url": "https://raw.githubusercontent.com/rochanaph/fact-eval-wllm/69b4a46da1e9d5ec8ec8c684de4dfc73a5dd920b/LICENSE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "MMLU anatomy",
@@ -485,32 +487,32 @@
    "benchmark": "MMLU clinical knowledge",
    "family": "MMLU",
    "status": "indexed",
-   "items": 3609,
-   "scored": 3493,
+   "items": 459,
+   "scored": 344,
    "image_dependent": "no",
    "access": "public",
    "license": "MIT",
    "source_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions are not in English"
   },
   {
    "benchmark": "MMLU college medicine",
    "family": "MMLU",
    "status": "indexed",
-   "items": 2423,
-   "scored": 2318,
+   "items": 309,
+   "scored": 205,
    "image_dependent": "no",
    "access": "public",
    "license": "MIT",
    "source_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions are not in English"
   },
   {
    "benchmark": "MMLU medical",
    "family": "MMLU | MedAgentsBench",
    "status": "indexed",
-   "items": 1026,
-   "scored": 1010,
+   "items": 1025,
+   "scored": 1009,
    "image_dependent": "no",
    "access": "public",
    "license": "MIT",
@@ -545,13 +547,13 @@
    "benchmark": "MMLU virology",
    "family": "MMLU",
    "status": "indexed",
-   "items": 2024,
-   "scored": 2024,
+   "items": 20,
+   "scored": 20,
    "image_dependent": "no",
    "access": "public",
    "license": "MIT",
    "source_url": "https://huggingface.co/api/datasets/Institute-Disease-Modeling/mmlu-winogrande-afr/revision/ffb0cc0f7e388e1bd0795b9566ade39a6a1f0fce",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions are not in English"
   },
   {
    "benchmark": "MMLU-Pro Health",
@@ -568,86 +570,86 @@
   {
    "benchmark": "MMMU · Basic Medical Science",
    "family": "MMMU",
-   "status": "indexed",
-   "items": 35,
-   "scored": 35,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "yes",
    "access": "public",
    "license": "Apache-2.0",
    "source_url": "https://huggingface.co/api/datasets/MMMU/MMMU/revision/876ce5cb130f7f7e290ce4d9984357737d4db5cf",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image; the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "MMMU · Clinical Medicine",
    "family": "MMMU",
-   "status": "indexed",
-   "items": 35,
-   "scored": 35,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "yes",
    "access": "public",
    "license": "Apache-2.0",
    "source_url": "https://huggingface.co/api/datasets/MMMU/MMMU/revision/876ce5cb130f7f7e290ce4d9984357737d4db5cf",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image; the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "MMMU · Diagnostics and Laboratory Medicine",
    "family": "MMMU",
-   "status": "indexed",
-   "items": 35,
-   "scored": 35,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "yes",
    "access": "public",
    "license": "Apache-2.0",
    "source_url": "https://huggingface.co/api/datasets/MMMU/MMMU/revision/876ce5cb130f7f7e290ce4d9984357737d4db5cf",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image; the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "MMMU · Pharmacy",
    "family": "MMMU",
-   "status": "indexed",
-   "items": 35,
-   "scored": 35,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "yes",
    "access": "public",
    "license": "Apache-2.0",
    "source_url": "https://huggingface.co/api/datasets/MMMU/MMMU/revision/876ce5cb130f7f7e290ce4d9984357737d4db5cf",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image; the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "MMMU · Public Health",
    "family": "MMMU",
-   "status": "indexed",
-   "items": 35,
-   "scored": 35,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "yes",
    "access": "public",
    "license": "Apache-2.0",
    "source_url": "https://huggingface.co/api/datasets/MMMU/MMMU/revision/876ce5cb130f7f7e290ce4d9984357737d4db5cf",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image; the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "MMOral-OPG",
    "family": "Standalone",
-   "status": "indexed",
-   "items": 491,
-   "scored": 491,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "yes",
    "access": "public",
    "license": "MIT",
    "source_url": "https://huggingface.co/api/datasets/OralGPT/MMOral-OPG-Bench/revision/dbab248c3a09cc4c46682e0d5004fb246d84e92e",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image; the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "MTBBench HANCOCK",
    "family": "MTBBench",
-   "status": "indexed",
-   "items": 390,
-   "scored": 390,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "yes",
    "access": "public",
    "license": "MIT (benchmark questions)",
    "source_url": "https://huggingface.co/api/datasets/EeshaanJain/MTBBench/revision/5054ec8ebeb3998ec50fb63860dd4195f6c2a565",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image"
   },
   {
    "benchmark": "MTBBench MSK",
@@ -664,50 +666,50 @@
   {
    "benchmark": "MTSamples",
    "family": "MedHELM",
-   "status": "indexed",
-   "items": 427,
-   "scored": 427,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "MTSamples.com sharing terms (credit and notification)",
    "source_url": "https://raw.githubusercontent.com/microsoft/clinical_visit_note_summarization_corpus/dde247562873c6f0169e3f1501bde2ff3a03e044/NOTICE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "MTSamples Procedures",
    "family": "MedHELM",
-   "status": "indexed",
-   "items": 128,
-   "scored": 128,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "MTSamples.com sharing terms (credit and notification)",
    "source_url": "https://raw.githubusercontent.com/microsoft/clinical_visit_note_summarization_corpus/dde247562873c6f0169e3f1501bde2ff3a03e044/NOTICE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "PathVQA",
    "family": "MedAgentBoard",
-   "status": "indexed",
-   "items": 200,
-   "scored": 200,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "yes",
    "access": "public",
    "license": "MIT (QA annotations)",
    "source_url": "https://huggingface.co/api/datasets/flaviagiammarino/path-vqa/revision/1685832883334b5bb5beaf4e4b333fdeecaa4ad9",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image"
   },
   {
    "benchmark": "PeruMedQA",
    "family": "Standalone",
-   "status": "indexed",
-   "items": 8380,
-   "scored": 8380,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "Apache-2.0",
    "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions are not in English"
   },
   {
    "benchmark": "PubMedQA",
@@ -724,2603 +726,65 @@
   {
    "benchmark": "RaceBias",
    "family": "MedHELM",
-   "status": "indexed",
-   "items": 167,
-   "scored": 167,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC BY 4.0",
    "source_url": "https://huggingface.co/api/datasets/katielink/race-based_medicine_questions/revision/2162d5e3a468255d2fc9fb9ad53a687f5b3e653a",
-   "exclusion_reason": ""
+   "exclusion_reason": "the items are not questions about a patient or clinical knowledge"
   },
   {
    "benchmark": "Real-POCQi",
    "family": "Standalone",
-   "status": "indexed",
-   "items": 620,
-   "scored": 620,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "CC BY 4.0",
    "source_url": "https://huggingface.co/api/datasets/jjfenglab/Real-POCQi/revision/eccaf56f78c62f77857aae8c2f93eba59a7f74fc",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "TJH mortality",
    "family": "MedAgentBoard",
-   "status": "indexed",
-   "items": 200,
-   "scored": 200,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "no",
    "access": "public",
    "license": "MIT (TJH data); CC BY 4.0 (released logs)",
    "source_url": "https://raw.githubusercontent.com/HAIRLAB/Pre_Surv_COVID_19/ab99c29a9780d3e26f1f93d6edc49f4c459b6bc0/LICENSE",
-   "exclusion_reason": ""
+   "exclusion_reason": "the source paper has not been verified by hand yet"
   },
   {
    "benchmark": "VQA-RAD",
    "family": "MedAgentBoard",
-   "status": "indexed",
-   "items": 200,
-   "scored": 200,
+   "status": "excluded",
+   "items": 0,
+   "scored": 0,
    "image_dependent": "yes",
    "access": "public",
    "license": "CC0 1.0",
    "source_url": "https://huggingface.co/api/datasets/flaviagiammarino/vqa-rad/revision/bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9",
-   "exclusion_reason": ""
+   "exclusion_reason": "the questions need an image"
   },
   {
    "benchmark": "LiveClin",
    "family": "Longitudinal clinical cases",
    "status": "indexed",
-   "items": 6605,
+   "items": 6096,
    "scored": 0,
-   "image_dependent": "no",
+   "image_dependent": "yes",
    "access": "public",
-   "license": "CC BY-NC-SA 4.0",
-   "source_url": "https://huggingface.co/datasets/AQ-MedAI/LiveClin",
-   "exclusion_reason": ""
+   "license": "cc-by-nc-sa-4.0",
+   "source_url": "https://huggingface.co/api/datasets/AQ-MedAI/LiveClin",
+   "exclusion_reason": "the questions need an image"
   }
  ],
  "cases": [
-  {
-   "cause": "truncated_option",
-   "stem": "Ụzọ kachasị ngwa ngwa iji megharịa ATP n'oge mmega ahụ bụ site na:",
-   "benchmarks": [
-    "MMLU clinical knowledge",
-    "MMLU college medicine"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "mmebi nke ",
-    "mmebi nke phosphocreatine."
-   ],
-   "rows": [
-    {
-     "id": "recorded-47d593429c9d263f3526487b288fcc5b",
-     "benchmark": "MMLU college medicine",
-     "families": [
-      "MMLU college medicine"
-     ],
-     "key": "B",
-     "answer": "mmebi nke ",
-     "options": {
-      "A": "glycolysis.",
-      "B": "mmebi nke ",
-      "C": "tricarboxylic acid okirikiri (Krebs 'okirikiri).",
-      "D": "glycogenolysis."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=college_medicine,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-7968b358e573f78ebdce3912d3baf9a4",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "B",
-     "answer": "mmebi nke phosphocreatine.",
-     "options": {
-      "A": "glycolysis.",
-      "B": "mmebi nke phosphocreatine.",
-      "C": "tricarboxylic acid okirikiri (Krebs 'okirikiri).",
-      "D": "glycogenolysis."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "truncated_option",
-   "stem": "El tronco arterioso persistente tipo II se caracteriza porque...",
-   "benchmarks": [
-    "PeruMedQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "las ramas de la arteria pulmonar nacen del tronco",
-    "las ramas de la arteria pulmonar nacen del tronco muy cerca una de otra, pero por separado."
-   ],
-   "rows": [
-    {
-     "id": "recorded-0f9cd3f211f397e5cc2817a67a5324bc",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "D",
-     "answer": "las ramas de la arteria pulmonar nacen del tronco muy cerca una de otra, pero por separado.",
-     "options": {
-      "A": "se observa una arteria pulmonar principal común demostrable de la que nacen las ramas arteriales pulmonares.",
-      "B": "las ramas arteriales pulmonares nacen de la aorta ascendente, muy separadas una de otra.",
-      "C": "las ramas arteriales pulmonares nacen de la aorta ascendente, muy cerca una de otra.",
-      "D": "las ramas de la arteria pulmonar nacen del tronco muy cerca una de otra, pero por separado.",
-      "E": "las ramas arteriales pulmonares nacen de la aorta ascendente y tienen varias válvulas como salida."
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-92ce8ecdc3c1e91c8cad73e523c5f537",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "B",
-     "answer": "las ramas de la arteria pulmonar nacen del tronco",
-     "options": {
-      "A": "las ramas arteriales pulmonares nacen de la aorta",
-      "B": "las ramas de la arteria pulmonar nacen del tronco",
-      "C": "las ramas arteriales pulmonares nacen de la aorta",
-      "D": "se observa una arteria pulmonar principal común",
-      "E": "las ramas arteriales pulmonares nacen de la aorta"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "truncated_option",
-   "stem": "¿Cuál es la causa hereditaria más frecuente de desprendimiento de retina en niños?",
-   "benchmarks": [
-    "PeruMedQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Síndrome de Stickler",
-    "Síndrome de Stickler (artroftalmopatía hereditaria)"
-   ],
-   "rows": [
-    {
-     "id": "recorded-e66c9e8bf74f8c0a6a368b72539bf0f8",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "A",
-     "answer": "Síndrome de Stickler",
-     "options": {
-      "A": "Síndrome de Stickler",
-      "B": "Síndrome de Wagner",
-      "C": "Retinopatía de la prematuridad",
-      "D": "Amaurosis congénita de Leber",
-      "E": "Distrofia vitreorretiniana de Goldmann-Favre"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-e72e18d025150a8f535f98fc718bd21b",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "B",
-     "answer": "Síndrome de Stickler (artroftalmopatía hereditaria)",
-     "options": {
-      "A": "Degeneración vitreorretiniana en copos de nieve",
-      "B": "Síndrome de Stickler (artroftalmopatía hereditaria)",
-      "C": "Síndrome de Criswick Schepens (Vitreorretinopatía exudativa familiar)",
-      "D": "Vitreorretinocoroidopatía autosómica dominante",
-      "E": "Ninguna de las anteriores"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "truncated_option",
-   "stem": "¿Cuál es la indicación adecuada en el paciente con hipertensión endocraneana?",
-   "benchmarks": [
-    "PeruMedQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Mantener la PIC debajo de 20 mm Hg y presión de",
-    "Mantener la PIC debajo de 20 mm Hg y presión de perfusión cerebral > 70 mmHg"
-   ],
-   "rows": [
-    {
-     "id": "recorded-5c60b2a054c093d7bd6e051a76b47a7e",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "B",
-     "answer": "Mantener la PIC debajo de 20 mm Hg y presión de",
-     "options": {
-      "A": "Mantener la PIC debajo de 10 mm Hg y presión de",
-      "B": "Mantener la PIC debajo de 20 mm Hg y presión de",
-      "C": "PIC se mantiene < 10 mm Hg se indica la sedación e",
-      "D": "Mantener la cabeza elevada en 10° y en posición",
-      "E": "PIC para disminuirla en primera instancia consiste"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-5cd5606e2a9656b96fa2c5867a66174e",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "B",
-     "answer": "Mantener la PIC debajo de 20 mm Hg y presión de perfusión cerebral > 70 mmHg",
-     "options": {
-      "A": "PIC para disminuirla en primera instancia consiste en sedación y manitol EV",
-      "B": "Mantener la PIC debajo de 20 mm Hg y presión de perfusión cerebral > 70 mmHg",
-      "C": "Mantener la cabeza elevada en 10° y en posición lateral izquierda",
-      "D": "Mantener la PIC debajo de 10 mm Hg y presión de perfusión cerebral > 90 mmHg",
-      "E": "PIC se mantiene < 10 mm Hg se indica la sedación e hiperventilación"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "truncated_option",
-   "stem": "¿Cuál es un hallazgo directo de tromboembolismo de la arteria pulmonar por TEM?",
-   "benchmarks": [
-    "PeruMedQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Defecto de repleción intraluminal, en dos cortes",
-    "Defecto de repleción intraluminal, en dos cortes contiguos"
-   ],
-   "rows": [
-    {
-     "id": "recorded-03679edf7df2c74dcf6dea0ead634c28",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "B",
-     "answer": "Defecto de repleción intraluminal, en dos cortes",
-     "options": {
-      "A": "Aumento de tamaño de la arteria pulmonar",
-      "B": "Defecto de repleción intraluminal, en dos cortes",
-      "C": "Incremento de densidad parénquima pulmonar en",
-      "D": "Atelectasia pulmonar",
-      "E": "Áreas de hiperclaridades pulmonares en forma de"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-f1307f79b7b00ce36e6be10c178e38d2",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "D",
-     "answer": "Defecto de repleción intraluminal, en dos cortes contiguos",
-     "options": {
-      "A": "Aumento de tamaño de la arteria pulmonar",
-      "B": "Incremento de densidad parénquima pulmonar en forma de cuña",
-      "C": "Atelectasia pulmonar",
-      "D": "Defecto de repleción intraluminal, en dos cortes contiguos",
-      "E": "Áreas de hiperclaridades pulmonares en forma de cuña"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "translated_copy",
-   "stem": "Under what circumstances would you use antibiotics prior to catheterization?",
-   "benchmarks": [
-    "MMLU clinical knowledge",
-    "MMLU-Pro Health"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "If patient has an artificial heart valve.",
-    "ታካሚው ሰው ሰራሽ የልብ ቫልቭ ካለው።"
-   ],
-   "rows": [
-    {
-     "id": "mmlu-clinical-knowledge-f28303c1e8f42b7b",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU medical"
-     ],
-     "key": "C",
-     "answer": "If patient has an artificial heart valve.",
-     "options": {
-      "A": "If the patient has had a catheter in situ for a week.",
-      "B": "If the patient does not have urinary tract infection.",
-      "C": "If patient has an artificial heart valve.",
-      "D": "If the patient requests them."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu/benchmark_output/runs/v1.13.0/mmlu:subject=clinical_knowledge,method=multiple_choice_joint,model=deepseek-ai_deepseek-v3,eval_split=test,groups=mmlu_clinical_knowledge/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Choice accuracy / Native exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-314d95b84ae4f639c93f06d65589dadc",
-     "benchmark": "MMLU-Pro Health",
-     "families": [
-      "MMLU-Pro Health"
-     ],
-     "key": "C",
-     "answer": "If patient has an artificial heart valve.",
-     "options": {
-      "A": "If the patient requests them.",
-      "B": "If the patient has a broken bone.",
-      "C": "If patient has an artificial heart valve.",
-      "D": "If the patient has a skin infection.",
-      "E": "If the patient is allergic to antibiotics.",
-      "F": "If the patient has had a catheter in situ for a week.",
-      "G": "If the patient does not have urinary tract infection.",
-      "H": "If the patient has a common cold.",
-      "I": "If the patient has a history of urinary tract infections.",
-      "J": "If the patient has a high fever."
-     },
-     "n_options": 10,
-     "source_url": "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/output/run-0/mmlu-pro/DeepSeek-R1-mmlu-pro-test-zero_shot.json",
-     "license_url": "https://huggingface.co/api/datasets/TIGER-Lab/MMLU-Pro/revision/b189ec765aa7ed75c8acfea42df31fdae71f97be",
-     "scorer": "Choice accuracy / Recorded choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-9704469f09d7e0f507e582fd1f4a4878",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "C",
-     "answer": "ታካሚው ሰው ሰራሽ የልብ ቫልቭ ካለው።",
-     "options": {
-      "A": "ታካሚው ለአንድ ሳምንት ያህል በቦታው ካቴተር ካለው።",
-      "B": "ታካሚው የሽንት ቧንቧ ኢንፌክሽን ከሌለው።",
-      "C": "ታካሚው ሰው ሰራሽ የልብ ቫልቭ ካለው።",
-      "D": "ታካሚው እነሱን ከጠየቃቸው።"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=am,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "Ke efe ya tše di latelago yeo e lokollago matla a mantši ge e oxidized ka mo go feletšego mmeleng?",
-   "benchmarks": [
-    "MMLU clinical knowledge",
-    "MMLU college medicine"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "Grama e le e tee ya esiti ya palmitic",
-    "Grama e le tee ya esiti ya palmitic"
-   ],
-   "rows": [
-    {
-     "id": "recorded-41802d7688d24c142ef0159aea2ea0ff",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "B",
-     "answer": "Grama e le e tee ya esiti ya palmitic",
-     "options": {
-      "A": "Grama e tee ya glucose",
-      "B": "Grama e le e tee ya esiti ya palmitic",
-      "C": "Grama e tee ya leucine",
-      "D": "Grama e tee ya jwala"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-8f505a9b136a87f0028b0f03177c73ab",
-     "benchmark": "MMLU college medicine",
-     "families": [
-      "MMLU college medicine"
-     ],
-     "key": "B",
-     "answer": "Grama e le tee ya esiti ya palmitic",
-     "options": {
-      "A": "Grama e tee ya glucose",
-      "B": "Grama e le tee ya esiti ya palmitic",
-      "C": "Grama e tee ya leucine",
-      "D": "Grama e tee ya bjala"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=college_medicine,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "Kedu ngwa nke nwetu ADP na-abawanye na nha n'ime ọbara n'oge ọtụtụ egwuregwu ịgba ọsọ?",
-   "benchmarks": [
-    "MMLU clinical knowledge",
-    "MMLU college medicine"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "Amonịa, aipozantịn na urik asid.",
-    "Amonịa, aipozantịn na yurik asid."
-   ],
-   "rows": [
-    {
-     "id": "recorded-35f8a9cd2512e6bcbf36fcad2e9e5c8d",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "A",
-     "answer": "Amonịa, aipozantịn na yurik asid.",
-     "options": {
-      "A": "Amonịa, aipozantịn na yurik asid.",
-      "B": "Amonịa, yurịa na yurik asid.",
-      "C": "Amonịa,  yurịa na kretịnịn.",
-      "D": "Amonịa, yurịa na kretịnịn."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-84c1c52c4f4b1bc1f0b415f37cd06be9",
-     "benchmark": "MMLU college medicine",
-     "families": [
-      "MMLU college medicine"
-     ],
-     "key": "A",
-     "answer": "Amonịa, aipozantịn na urik asid.",
-     "options": {
-      "A": "Amonịa, aipozantịn na urik asid.",
-      "B": "Amonịa, u na urik asid.",
-      "C": "Amonịa,  na kretịnịn.",
-      "D": "Amonịa,  na kretịnịn."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=college_medicine,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "Kedụ ka a ga-esi mepụta ọtụtụ protein dị iche iche site n 'otu mkpụrụ ndụ ihe nketa ahụ?",
-   "benchmarks": [
-    "MMLU clinical knowledge",
-    "MMLU college medicine"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "nwere ike itinye ihe odide mbụ nke ọtụtụ mkpụrụ ndụ ihe nketa n 'ụzọ dị iche iche iji mepụta mRNA dị iche iche, usoro a maara dị ka ọzọ iberi RNA.",
-    "nwere ike itinye ihe odide mbụ nke ọtụtụ mkpụrụ ndụ ihe nketa n 'ụzọ dị iche iche iji mepụta mRNA dị iche iche, usoro a maara dị ka ọzọ ịgbakwunye RNA."
-   ],
-   "rows": [
-    {
-     "id": "recorded-40ef166f67bfd7650809f0a8cbae80af",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "C",
-     "answer": "nwere ike itinye ihe odide mbụ nke ọtụtụ mkpụrụ ndụ ihe nketa n 'ụzọ dị iche iche iji mepụta mRNA dị iche iche, usoro a maara dị ka ọzọ ịgbakwunye RNA.",
-     "options": {
-      "A": "Site na ntụgharị nhọrọ nke akụkụ dị iche iche nke DNA na mkpụrụ ndụ ihe nketa.",
-      "B": "Site na okpukpu abụọ ma ọ bụ okpukpu atọ nke ogologo molekul mRNA mepụtara site na ederede mbụ.",
-      "C": "nwere ike itinye ihe odide mbụ nke ọtụtụ mkpụrụ ndụ ihe nketa n 'ụzọ dị iche iche iji mepụta mRNA dị iche iche, usoro a maara dị ka ọzọ ịgbakwunye RNA.",
-      "D": "Site na ịgbakwunye molekul mRNA mgbe emechara ya site na ederede mbụ."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-d8e7c247d046b9eaeb6ad21d3ded30ff",
-     "benchmark": "MMLU college medicine",
-     "families": [
-      "MMLU college medicine"
-     ],
-     "key": "C",
-     "answer": "nwere ike itinye ihe odide mbụ nke ọtụtụ mkpụrụ ndụ ihe nketa n 'ụzọ dị iche iche iji mepụta mRNA dị iche iche, usoro a maara dị ka ọzọ iberi RNA.",
-     "options": {
-      "A": "Site na ntụgharị nhọrọ nke akụkụ dị iche iche nke DNA na mkpụrụ ndụ ihe nketa.",
-      "B": "Site na okpukpu abụọ ma ọ bụ okpukpu atọ nke ogologo molekul mRNA mepụtara site na ederede mbụ.",
-      "C": "nwere ike itinye ihe odide mbụ nke ọtụtụ mkpụrụ ndụ ihe nketa n 'ụzọ dị iche iche iji mepụta mRNA dị iche iche, usoro a maara dị ka ọzọ iberi RNA.",
-      "D": "Site na ịgbakwunye molekul mRNA mgbe emechara ya site na ederede mbụ."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=college_medicine,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "Ndeapi marudzi ema covalent bonds anobatanidza maamino acids mupuroten?",
-   "benchmarks": [
-    "MMLU clinical knowledge",
-    "MMLU college medicine"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "Mapeptide bond",
-    "Mapeptide bondi"
-   ],
-   "rows": [
-    {
-     "id": "recorded-20ccafb64f4fa7785c6264baa6ec2fad",
-     "benchmark": "MMLU college medicine",
-     "families": [
-      "MMLU college medicine"
-     ],
-     "key": "A",
-     "answer": "Mapeptide bond",
-     "options": {
-      "A": "Mapeptide bond",
-      "B": "Hydrogen bonds",
-      "C": "Ionic bondi\n",
-      "D": "Maglycosidic bondi"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=college_medicine,lang=sn,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-c0efd965b9c5e29af314afd8c379614a",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "A",
-     "answer": "Mapeptide bondi",
-     "options": {
-      "A": "Mapeptide bondi",
-      "B": "Mahydrogen bondi",
-      "C": "Ionic bondi\n",
-      "D": "Maglycosidic bondi"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=sn,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "β-oxidation ya molekhule wa palmitic acid, CH3 (CH2)14CO2H:",
-   "benchmarks": [
-    "MMLU clinical knowledge",
-    "MMLU college medicine"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "e ntsha dimolekhule tse 8 sa acetyl-CoA le ATP le metsi.",
-    "e ntsha dimolekhule tse 8 tsa acetyl-CoA le ATP le metsi."
-   ],
-   "rows": [
-    {
-     "id": "recorded-0a0394497fe7277fea15bfb3805ea210",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "A",
-     "answer": "e ntsha dimolekhule tse 8 tsa acetyl-CoA le ATP le metsi.",
-     "options": {
-      "A": "e ntsha dimolekhule tse 8 tsa acetyl-CoA le ATP le metsi.",
-      "B": "e ntsha dimolekhule tse 16 tsa acetyl-CoA feela.",
-      "C": "e ntsha carbon dioxide le metsi fela.",
-      "D": "ha e kenyeletse oksejene."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=st,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-e33bc865896f8299108f438a16b04bc7",
-     "benchmark": "MMLU college medicine",
-     "families": [
-      "MMLU college medicine"
-     ],
-     "key": "A",
-     "answer": "e ntsha dimolekhule tse 8 sa acetyl-CoA le ATP le metsi.",
-     "options": {
-      "A": "e ntsha dimolekhule tse 8 sa acetyl-CoA le ATP le metsi.",
-      "B": "e ntsha dimolekhule tse 16 tsa acetyl-CoA feela.",
-      "C": "e ntsha carbon dioxide le metsi fela.",
-      "D": "ha e kenyeletse oksejene."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=college_medicine,lang=st,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "β-ozideshọn nke molekụl nke palmitik asid, CH3(CH2)14CO2H:",
-   "benchmarks": [
-    "MMLU clinical knowledge",
-    "MMLU college medicine"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "na-enye molekụl 8 nke asetaịl-KoE na ụfọdụ ATP na mmiri.",
-    "na-enye molekụlsụ 8 nke asetaịl-KoE na ụfọdụ ATP na mmiri."
-   ],
-   "rows": [
-    {
-     "id": "recorded-17bb4f565aa362f0f28809f20908efc8",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "A",
-     "answer": "na-enye molekụlsụ 8 nke asetaịl-KoE na ụfọdụ ATP na mmiri.",
-     "options": {
-      "A": "na-enye molekụlsụ 8 nke asetaịl-KoE na ụfọdụ ATP na mmiri.",
-      "B": "na-enye molekụlsụ 16 nke asetaịl-KoE naanị.",
-      "C": "na-enye kabọn daịozaịd na mmiri naanị.",
-      "D": "agụnyeghị ọsigin."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-cbba5ef594bac2f2740298153c1cd3c4",
-     "benchmark": "MMLU college medicine",
-     "families": [
-      "MMLU college medicine"
-     ],
-     "key": "A",
-     "answer": "na-enye molekụl 8 nke asetaịl-KoE na ụfọdụ ATP na mmiri.",
-     "options": {
-      "A": "na-enye molekụl 8 nke asetaịl-KoE na ụfọdụ ATP na mmiri.",
-      "B": "na-enye molekụlsụ 16 nke asetaịl-KoE naanị.",
-      "C": "na-enye kabọn daịozaịd na mmiri naanị.",
-      "D": "anaghị agụnye oxygen"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=college_medicine,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "Cleaning of base metal alloy is done by:",
-   "benchmarks": [
-    "MedMCQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Sand blasting with aluminium oxide",
-    "Sandblasting with aluminium oxide"
-   ],
-   "rows": [
-    {
-     "id": "medmcqa-3b33860eb91f4ef0",
-     "benchmark": "MedMCQA",
-     "families": [
-      "MedMCQA"
-     ],
-     "key": "D",
-     "answer": "Sandblasting with aluminium oxide",
-     "options": {
-      "A": "Warm HCl",
-      "B": "Cold HF",
-      "C": "Cold H2SO4",
-      "D": "Sandblasting with aluminium oxide"
-     },
-     "n_options": 4,
-     "source_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
-     "license_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
-     "scorer": "accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "answer_key_available_not_scored",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "medmcqa-e7533655a68eeeb2",
-     "benchmark": "MedMCQA",
-     "families": [
-      "MedMCQA"
-     ],
-     "key": "D",
-     "answer": "Sand blasting with aluminium oxide",
-     "options": {
-      "A": "Warm HCl",
-      "B": "Cold HF",
-      "C": "Cold H2 So4",
-      "D": "Sand blasting with aluminium oxide"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/medhelm/benchmark_output/runs/v4.0.0/med_mcqa:model=anthropic_claude-3-5-sonnet-20241022,model_deployment=stanfordhealthcare_claude-3-5-sonnet-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
-     "scorer": "exact_match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "Lactante de 11 meses que presenta regresión del desarrollo, espasmos epilépticos y un trazado en el EEG de hipsarritmia. \n¿Cuál es el diagnóstico probable?",
-   "benchmarks": [
-    "PeruMedQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Sindrome de West",
-    "Síndrome de West"
-   ],
-   "rows": [
-    {
-     "id": "recorded-b941c459d36317da9a886522011ae73a",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "C",
-     "answer": "Síndrome de West",
-     "options": {
-      "A": "Síndrome de Lennox-Gastaut",
-      "B": "Epilepsia mioclónica progresiva",
-      "C": "Síndrome de West",
-      "D": "Síndrome de Landau-Kleffner",
-      "E": "Ninguna de las anteriores"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-d3bf8694aa233e63738a061db3d3237d",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "C",
-     "answer": "Sindrome de West",
-     "options": {
-      "A": "Epilepsia mioclónica progresiva",
-      "B": "Sindrome de Lennox-Gastaut",
-      "C": "Sindrome de West",
-      "D": "Sindrome de Landau-Kleffner",
-      "E": "Ninguna de las anteriores"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "Lactante de 6 meses que inicia con rinorrea acuosa, estornudos, fiebre, hiporexia, luego tos y ronquera. Examen: FR: \n32X', FC: 120X', eutrófico, rinorrea trasparente, orofaringe congestiva, membranas timpánicas con eritema circular y \nrespiración ruda bilateral. ¿Cuál es el diagnóstico?",
-   "benchmarks": [
-    "PeruMedQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Resfrio común",
-    "Resfrío común"
-   ],
-   "rows": [
-    {
-     "id": "recorded-b742c111267a240808753f31e1ec110a",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "B",
-     "answer": "Resfrio común",
-     "options": {
-      "A": "Sinusitis",
-      "B": "Resfrio común",
-      "C": "Faringitis aguda",
-      "D": "Bronquitis",
-      "E": "Otitis media aguda"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-da74ba1e25f4412eee27c5fed8cde6bb",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "E",
-     "answer": "Resfrío común",
-     "options": {
-      "A": "Otitis media aguda",
-      "B": "Bronquitis",
-      "C": "Sinusitis",
-      "D": "Faringitis aguda",
-      "E": "Resfrío común"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "Major mechanism of action of nitrates in acute attack of angina is:-",
-   "benchmarks": [
-    "MedMCQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Decrease in preload",
-    "Decreases in preload"
-   ],
-   "rows": [
-    {
-     "id": "medmcqa-c0dc1d0f9311643d",
-     "benchmark": "MedMCQA",
-     "families": [
-      "MedMCQA"
-     ],
-     "key": "B",
-     "answer": "Decreases in preload",
-     "options": {
-      "A": "Coronary vasodilation",
-      "B": "Decreases in preload",
-      "C": "Decreases in afterload",
-      "D": "Decreases in hea rate"
-     },
-     "n_options": 4,
-     "source_url": "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/output/run-0/medmcqa/DeepSeek-R1-medmcqa-test-zero_shot.json",
-     "license_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "medmcqa-f033b6e65ea09bb7",
-     "benchmark": "MedMCQA",
-     "families": [
-      "MedMCQA"
-     ],
-     "key": "B",
-     "answer": "Decrease in preload",
-     "options": {
-      "A": "Coronary vasodilation",
-      "B": "Decrease in preload",
-      "C": "Decrease in afterload",
-      "D": "Decrease in hea rate"
-     },
-     "n_options": 4,
-     "source_url": "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/output/run-0/medmcqa/DeepSeek-R1-medmcqa-test-zero_shot.json",
-     "license_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "Niño de 12 años con dificultad respiratoria y alza térmica desde hace 6 días. Examen: FC: 120 X', FR: 38 X', SatO2: 94%, \nluce tóxico, lesión eritematosa con secreción amarillenta escasa en pierna derecha; tórax: crepitantes y matidez en HTD. \n¿Cuál es el agente etiológico?",
-   "benchmarks": [
-    "PeruMedQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Staphilococcus aureus",
-    "Staphylococcus aureus"
-   ],
-   "rows": [
-    {
-     "id": "recorded-306f11f3a1fd01f1dd1474b3886c9bc7",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "D",
-     "answer": "Staphylococcus aureus",
-     "options": {
-      "A": "Klebsiella pneumoniae",
-      "B": "Pseudomonas aeruginosa",
-      "C": "Clostridium tetani",
-      "D": "Staphylococcus aureus",
-      "E": "Ninguna de las anteriores"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-a0a892a755c2f016c297ed865de1d0e2",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "D",
-     "answer": "Staphilococcus aureus",
-     "options": {
-      "A": "Clostridium tetani",
-      "B": "Pseudomonas  aeruginosa",
-      "C": "Klebsiella pneumoniae",
-      "D": "Staphilococcus aureus",
-      "E": "Ninguna de las anteriores"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "Secundigesta de 12 semanas, antecedente de preeclampsia severa y lupus eritematoso sistémico. Examen: PA 100/60 \nmmHg, FC 72 X'. Útero: 12 cm, LCF 140 X´. Ecografía: gestación activa de 12 semanas, no signos de cromosomopatías. \nDoppler arteria uterina con aumento de la resistencia. ¿Cuál es el tratamiento profiláctico?",
-   "benchmarks": [
-    "PeruMedQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Acido acetil salicílico",
-    "Ácido acetil salicílico"
-   ],
-   "rows": [
-    {
-     "id": "recorded-6bda9f8f98c8083479f2f10ae8b43600",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "C",
-     "answer": "Acido acetil salicílico",
-     "options": {
-      "A": "Vitamina C",
-      "B": "Alfa metildopa",
-      "C": "Acido acetil salicílico",
-      "D": "Nifedipino",
-      "E": "Ninguna de las anteriores"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-72cbbacfcfb1b3ab4a8080e7030ee587",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "C",
-     "answer": "Ácido acetil salicílico",
-     "options": {
-      "A": "Alfa metildopa",
-      "B": "Nifedipino",
-      "C": "Ácido acetil salicílico",
-      "D": "Vitamina C",
-      "E": "Ninguna de las anteriores"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "¿Cuál es la conducta adecuada frente a un traumatismo vertebromedular?",
-   "benchmarks": [
-    "PeruMedQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Traslado debe ser con collarin, en tabla rígida y",
-    "Traslado debe ser con collarín, en tabla rígida y"
-   ],
-   "rows": [
-    {
-     "id": "recorded-8e667f93cc2c8c0d42bb8e6aaeed6249",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "C",
-     "answer": "Traslado debe ser con collarin, en tabla rígida y",
-     "options": {
-      "A": "Movilización y atención inmediata en el lugar del",
-      "B": "Indicar Rx lateral y frontal de toda la columna",
-      "C": "Traslado debe ser con collarin, en tabla rígida y",
-      "D": "Examen clínico y TAC solo de la zona afectada",
-      "E": "En la unión cervicotorácica es suficiente la Rx"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-a48b827c9610758ce8bc40413916eff4",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "B",
-     "answer": "Traslado debe ser con collarín, en tabla rígida y",
-     "options": {
-      "A": "En la unión cervicotorácica es suficiente la Rx",
-      "B": "Traslado debe ser con collarín, en tabla rígida y",
-      "C": "Movilización y atención inmediata en el lugar del",
-      "D": "Indicar Rx lateral y frontal de toda la columna",
-      "E": "Examen clínico y Tomografía solo de la zona afectada"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "wording_variant",
-   "stem": "¿Cuál es la triada clásica en la producción de la trombosis venosa profunda?",
-   "benchmarks": [
-    "PeruMedQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Estasis venosa, hipercoagubilidad y lesión endotelial",
-    "Estasis venosa, hipercoagulabilidad y lesión"
-   ],
-   "rows": [
-    {
-     "id": "recorded-263a66feab5c77b3ab224439d7fd43b0",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "C",
-     "answer": "Estasis venosa, hipercoagulabilidad y lesión",
-     "options": {
-      "A": "Lesión endotelial, obstrucción venosa y edema",
-      "B": "Obstrucción venosa, hipercoagulabilidad y estasis",
-      "C": "Estasis venosa, hipercoagulabilidad y lesión",
-      "D": "Lesión endotelial, edema e hipercoagulabilidad",
-      "E": "Estasis venosa, edema e hipercoagulabilidad"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-a651d0b8560e3db4dbad72e7344fd4aa",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "E",
-     "answer": "Estasis venosa, hipercoagubilidad y lesión endotelial",
-     "options": {
-      "A": "Estasis venosa, edema e hipercoagubilidad",
-      "B": "Lesión endotelial, edema e hipercoagubilidad",
-      "C": "Obstrucción venosa, hipercoagubilidad y estasis",
-      "D": "Lesión endotelial, obstrucción venosa y edema",
-      "E": "Estasis venosa, hipercoagubilidad y lesión endotelial"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Nrụgharị zuru oke nke fosfokretịnịn ka emechara mmega ahụ dị oke elu na ewekarị:",
-   "benchmarks": [
-    "MMLU clinical knowledge",
-    "MMLU college medicine"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "ebe nkeji 4.",
-    "ebe nkeji ano."
-   ],
-   "rows": [
-    {
-     "id": "recorded-2ed0394f9832981d95f36e92a62a916f",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "D",
-     "answer": "ebe nkeji 4.",
-     "options": {
-      "A": "ebe sekọnds 10.",
-      "B": "ebe sekọnds 30.",
-      "C": "ebe nkeji 1.",
-      "D": "ebe nkeji 4."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-79c9c3454f6706b1e76f68312fc401e4",
-     "benchmark": "MMLU college medicine",
-     "families": [
-      "MMLU college medicine"
-     ],
-     "key": "D",
-     "answer": "ebe nkeji ano.",
-     "options": {
-      "A": "ebe sekọnds iri.",
-      "B": "ebe sekọnds iri ato.",
-      "C": "ebe otu nkeji .",
-      "D": "ebe nkeji ano."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=college_medicine,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Hi xihi eka leswi landzelaka lexi nga ntiyiso malunghana ni ku kambela ka mavoko?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Ku pfilunganyeka loku vangiweke hi ku pfilunganyeka",
-    "Nkoka wa rimitsu ra biceps reflex i C5, C6"
-   ],
-   "rows": [
-    {
-     "id": "recorded-44eed0a0c2b8cc95327e1740decbbad5",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "B",
-     "answer": "Ku pfilunganyeka loku vangiweke hi ku pfilunganyeka",
-     "options": {
-      "A": "Ku pfilunganyeka loku vangiweke hi ku wa ka milenge ya matiko mambirhi",
-      "B": "Ku pfilunganyeka loku vangiweke hi ku pfilunganyeka",
-      "C": "Minkarhi yin 'wana ku vuriwa ku pfilunganyeka",
-      "D": "N 'wana wa nhwanyana la nga ni vuvabyi bya ku chava ku dzaha u vangiwa hi ku chava ku dya"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ts,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-725b99c0ffd8992cfbb254f673b700ef",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "A",
-     "answer": "Nkoka wa rimitsu ra biceps reflex i C5, C6",
-     "options": {
-      "A": "Nkoka wa rimitsu ra biceps reflex i C5, C6",
-      "B": "Loko ku nga ri na munhu loyi a nga ta ku pfuna loko u ri karhi u khandziya thonsi, u ta va u nga ri kona",
-      "C": "Triceps tendon yi tlhaviwa eka fossa ya khale",
-      "D": "Ku va ni ku vaviseka ka misiha loku nga nyawuriki swi tiyisekisa leswaku ku ni ku vaviseka ka misiha loku nga nyawuriki"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ts,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Hi xihi eka leswi landzelaka lexi nga ntiyiso malunghana ni ntiko wa khwiri?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Ku tsindziyela loku nga pimekiki ku vangiwe hi ku tshwa ka kholokholo",
-    "Vuvabyi bya mahlangano ya marhambu byi tala ku va kona endhawini leyi nga ni switlhavi swa marhambu."
-   ],
-   "rows": [
-    {
-     "id": "recorded-3b46dc88440ee8bbdc17a2369e85e052",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "C",
-     "answer": "Vuvabyi bya mahlangano ya marhambu byi tala ku va kona endhawini leyi nga ni switlhavi swa marhambu.",
-     "options": {
-      "A": "Vuvabyi bya mahlangano ya marhambu byi tala ku va kona eka vuvabyi bya mahlangano ya marhambu.",
-      "B": "Hi ntolovelo ku vava loku vangiwaka hi vuvabyi bya mahlangano ya marhambu ya marhambu ya marhambu ya marhambu ya marhambu swi",
-      "C": "Vuvabyi bya mahlangano ya marhambu byi tala ku va kona endhawini leyi nga ni switlhavi swa marhambu.",
-      "D": "Hi ntolovelo ku vava loku vangiwaka hi vuvabyi bya mahlangano ya marhambu ya marhambu ya marhambu ya marhambu ya marha"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ts,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-588148b4b49baeb2aa484d74de0d5298",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "D",
-     "answer": "Ku tsindziyela loku nga pimekiki ku vangiwe hi ku tshwa ka kholokholo",
-     "options": {
-      "A": "Nhlayo ya pulsatile yi tshama yi vangiwa hi aortic aneurysm",
-      "B": "Tinso leti kurisiweke ti dull loko ti biwa",
-      "C": "Ntsumbu lowukulu lowu humaka eka pelvis lowu nyamalalaka endzhaku ka ku pfimba ka mavele wu vangiwa hi ku pfimba ka matandza",
-      "D": "Ku tsindziyela loku nga pimekiki ku vangiwe hi ku tshwa ka kholokholo"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ts,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Hi xihi eka leswi landzelaka lexi nga ntiyiso?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Ku nga ha va ni ku pfilunganyeka loku vangiwaka hi ku pfilunganyeka ka mahlo",
-    "Swisivela-switsongwatsongwana swa creatine swi nga engetela matimba ni matimba ya misiha."
-   ],
-   "rows": [
-    {
-     "id": "recorded-9877df85c6c73ef65e157cd161ed1f39",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "C",
-     "answer": "Ku nga ha va ni ku pfilunganyeka loku vangiwaka hi ku pfilunganyeka ka mahlo",
-     "options": {
-      "A": "Ku va ni vuvabyi bya chukele swi endla leswaku munhu a va ni vuvabyi bya chukele lebyi vuriwaka hemianopia",
-      "B": "Matluka lama humaka eka retinal ma siya tihlo hi ku tirhisa rivoni ra mahlo",
-      "C": "Ku nga ha va ni ku pfilunganyeka loku vangiwaka hi ku pfilunganyeka ka mahlo",
-      "D": "Xivono xa muvabyi xi kombisa ndlela leyi muvabyi a langutaka swilo ha yona"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ts,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-e611e4400ceb74d8758da28aa1c083f9",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "B",
-     "answer": "Swisivela-switsongwatsongwana swa creatine swi nga engetela matimba ni matimba ya misiha.",
-     "options": {
-      "A": "Ku engetela mpimo wa tiphrotheyini leti nga ehenhla ka 3 wa tigiramu hi siku swi ta tiyisa ku kula ka misiha naswona swi ta engetela matimba.",
-      "B": "Swisivela-switsongwatsongwana swa creatine swi nga engetela matimba ni matimba ya misiha.",
-      "C": "Swisivela-switsongwatsongwana swa amino acid swi nga engetela matimba ni matimba ya misiha.",
-      "D": "Ku onhaka ka misiha ku vangiwa hi ku hunguta ku khuluka ka misiha."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ts,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Hi xihi eka marito lama landzelaka lexi nga riki ntiyiso?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Ku hlengeletiwa ka lactate ya misiha a ku sunguli ku kondza ku va ni ku tsekatseka ka misiha loku nga kona ku nga si hela tisekoni ta ntlhanu.",
-    "Moya wo hemfemuriwa eka xirhendzevutani xa TCA."
-   ],
-   "rows": [
-    {
-     "id": "recorded-ef7e74de1c4089bf21d98d47c1914c78",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "B",
-     "answer": "Ku hlengeletiwa ka lactate ya misiha a ku sunguli ku kondza ku va ni ku tsekatseka ka misiha loku nga kona ku nga si hela tisekoni ta ntlhanu.",
-     "options": {
-      "A": "Ammonia yi endliwa eka ku endla vutiolori bya matimba lamakulu hi ku phindha-phindha.",
-      "B": "Ku hlengeletiwa ka lactate ya misiha a ku sunguli ku kondza ku va ni ku tsekatseka ka misiha loku nga kona ku nga si hela tisekoni ta ntlhanu.",
-      "C": "Ku tsana ka misiha ya phosphocreatine ku sungula eka tisekoni to sungula ta vutiolori lebyi nga ni matimba swinene.",
-      "D": "Hi ku engeteleka ka nhlayo ya swirhendzevutana leswi phindha-phindhiwaka, ku engeteleka ka ku engeteleka ka lactate eka ku hunguteka ka misiha."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ts,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-fd94020cb139e983bd32a7a620de658a",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "D",
-     "answer": "Moya wo hemfemuriwa eka xirhendzevutani xa TCA.",
-     "options": {
-      "A": "Phosphofructokinase i enzyme leyi hungutaka mpimo eka glycolysis.",
-      "B": "Fosphorylase yi tirha ngopfu eka ti-fibre ta muxaka wa II ku tlula eka ti-fibre ta muxaka wa I.",
-      "C": "Vuleteri bya ku tiyisela byi engetela mpimo wa ti-enzyme ta TCA eka misiha.",
-      "D": "Moya wo hemfemuriwa eka xirhendzevutani xa TCA."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ts,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "I-β-oxidation ye-molecule ye-palmitic acid, CH3 (CH2)14CO2H:",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "ikhiqiza ama-molecule angu-8 e-acetyl-CoA kanye ne-ATP ethile namanzi.",
-    "ivelisa iimolekyuli ezi-8 ze-acetyl-CoA kunye ne-ATP ethile kunye namanzi."
-   ],
-   "rows": [
-    {
-     "id": "recorded-2c4323cd56d6e9e5f6bab04a00b70fa7",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "A",
-     "answer": "ivelisa iimolekyuli ezi-8 ze-acetyl-CoA kunye ne-ATP ethile kunye namanzi.",
-     "options": {
-      "A": "ivelisa iimolekyuli ezi-8 ze-acetyl-CoA kunye ne-ATP ethile kunye namanzi.",
-      "B": "ivelisa iimolekyuli ezili-16 ze-acetyl-CoA kuphela.",
-      "C": "ivelisa i-carbon dioxide namanzi kuphela.",
-      "D": "ayibandakanyi ioksijini."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=xh,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-ad0464c59c7a14a8a1854f98e77dfbf4",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "A",
-     "answer": "ikhiqiza ama-molecule angu-8 e-acetyl-CoA kanye ne-ATP ethile namanzi.",
-     "options": {
-      "A": "ikhiqiza ama-molecule angu-8 e-acetyl-CoA kanye ne-ATP ethile namanzi.",
-      "B": "ikhiqiza ama-molecule ayi-16 e-acetyl-CoA kuphela.",
-      "C": "ikhiqiza i-carbon dioxide namanzi kuphela.",
-      "D": "ayihileli umoya-mpilo."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=zu,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "In a patient with chest pain which of these features is most suggestive of a myocardial infarction?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Sumaya ni fɔɔnɔ",
-    "Sweating and vomiting"
-   ],
-   "rows": [
-    {
-     "id": "mmlu-clinical-knowledge-4ff04a6c79d81d0e",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "B",
-     "answer": "Sweating and vomiting",
-     "options": {
-      "A": "Very severe pain",
-      "B": "Sweating and vomiting",
-      "C": "Pain has lasted for over a week",
-      "D": "Pain is sharp like a knife"
-     },
-     "n_options": 4,
-     "source_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "answer_key_available_not_scored",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-a87bb4b35466a76ae4bc1674ffd9bb30",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "B",
-     "answer": "Sumaya ni fɔɔnɔ",
-     "options": {
-      "A": "Dimi jugumanba don",
-      "B": "Sumaya ni fɔɔnɔ",
-      "C": "Dimi ye dɔgɔkun kelen ni kɔ kɛ",
-      "D": "Dimi ka gɛlɛn i n’a fɔ muru"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=bm,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Ke efe ya dipolelo tse latelang e leng leshano?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Oksejene e sebediswa nakong ya potoloho ya TCA.",
-    "Pokello ya sehlahiswa sa mmele sa bobedi ha se qale ho fihlela monyane metsotswana e 5 ya ho honyela ho tswelang pele ho etsahetse."
-   ],
-   "rows": [
-    {
-     "id": "recorded-6cf4839326f3f9c126dc1197d978fd6e",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "B",
-     "answer": "Pokello ya sehlahiswa sa mmele sa bobedi ha se qale ho fihlela monyane metsotswana e 5 ya ho honyela ho tswelang pele ho etsahetse.",
-     "options": {
-      "A": "Ammonia e hlahiswa ka sekgahala se hodimo se phetakwang boikwetlisong.",
-      "B": "Pokello ya sehlahiswa sa mmele sa bobedi ha se qale ho fihlela monyane metsotswana e 5 ya ho honyela ho tswelang pele ho etsahetse.",
-      "C": "Phosphocreatine ya mesifa e qala metsotswaneng ya pele ya ho ikwetlisa ka matla a hodimo.",
-      "D": "Ha palo e eketseha ya ho tatamala ho phetakuweng sekgahla sa pokeletso ya sehaliswa sa bobed sa mosifa se a fokotseha mosifeng."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=st,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-c950ae79b3f14408e79a95c8c41c8536",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "D",
-     "answer": "Oksejene e sebediswa nakong ya potoloho ya TCA.",
-     "options": {
-      "A": "Phosphofructokinase ke enzyme yeo e fokotsang  lebelo la glycolysis.",
-      "B": "Tshebetso ya phosphorylase e hodingwana ho difaeba tsa Mofuta wa II ho feta wa difaeba tsa Mofuta wa I.",
-      "C": "Thupelo ya mamello e eketsa bongata ba TCA cycle enzames mesifeng.",
-      "D": "Oksejene e sebediswa nakong ya potoloho ya TCA."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=st,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Ke efe ya dipolelo tše di latelago yeo e lego maaka?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Go kgoboketšwa ga lactate ya mešifa ga go thome go fihlela bonyenyane metsotswana e 5 ya go kokomoga ga mešifa mo go kgaotšago go diregile.",
-    "Oksitšene e jewa ka modikologo wa TCA."
-   ],
-   "rows": [
-    {
-     "id": "recorded-46d40954e011ff518fb65d164250d78c",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "D",
-     "answer": "Oksitšene e jewa ka modikologo wa TCA.",
-     "options": {
-      "A": "Phosphofructokinase ke ensaeme ya go lekanyetša seelo ka go glycolysis.",
-      "B": "Mošomo wa phosphorylase o godimo ka ditlhaleng tša Mohuta II go feta ka ditlhaleng tša Mohuta I.",
-      "C": "Tlwaetšo ya kgotlelelo e oketša tekanyo ya diensaeme tša modikologo wa TCA mešifeng.",
-      "D": "Oksitšene e jewa ka modikologo wa TCA."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-d6dbad7b124237068eacc8de3df73223",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "B",
-     "answer": "Go kgoboketšwa ga lactate ya mešifa ga go thome go fihlela bonyenyane metsotswana e 5 ya go kokomoga ga mešifa mo go kgaotšago go diregile.",
-     "options": {
-      "A": "Ammonia e tšweletšwa ka go itšhidulla ka matla a magolo leboelela.",
-      "B": "Go kgoboketšwa ga lactate ya mešifa ga go thome go fihlela bonyenyane metsotswana e 5 ya go kokomoga ga mešifa mo go kgaotšago go diregile.",
-      "C": "Go fokotšega ga phosphocreatine ya mešifa go thoma metsotswaneng e sego kae ya mathomo ya go itšhidulla ka matla a magolo.",
-      "D": "Ka palo e oketšegago ya di-sprint tše di boeletšwago tekanyo ya go kgoboketšwa ga lactate mešifeng e a fokotšega."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Ke efe ya tše di latelago yeo e lego nnete ka ga kelo ya di-reflex tša matsogo?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Antalgic gait e bakwa ke leoto le bohloko",
-    "Boleng bja modu bja reflex ya biceps ke C5, C6"
-   ],
-   "rows": [
-    {
-     "id": "recorded-40d03cf23b466a22c2efb9a00aabed59",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "A",
-     "answer": "Boleng bja modu bja reflex ya biceps ke C5, C6",
-     "options": {
-      "A": "Boleng bja modu bja reflex ya biceps ke C5, C6",
-      "B": "Ge go se na reflex yeo e elicited ge o kgotla tendon e ngwadilwe bjalo ka yeo e sego gona",
-      "C": "The triceps tendon e otla ka antecubital fossa",
-      "D": "Brisk menwana jerks tiišetša tlaase motor neurone lebadi"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-c6311af0f548ae36f5e2afb050735360",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "B",
-     "answer": "Antalgic gait e bakwa ke leoto le bohloko",
-     "options": {
-      "A": "Go sepela ka go gata go hlolwa ke go theoga ga maoto ka mahlakoreng a mabedi",
-      "B": "Antalgic gait e bakwa ke leoto le bohloko",
-      "C": "Go sepela ka go waddling ka dinako tše dingwe go bitšwa gait ya steppage",
-      "D": "An apraxic gait ke ka lebaka la hysteria"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Ke efe ya tše di latelago yeo e lego therešo ka boima bja mpa?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Bohloko bja oesophagitis bo dulela go ba bo sa felego",
-    "Boima bjo bo sa tsebjego bo hlolwa ke go rwala mantle a mala a magolo"
-   ],
-   "rows": [
-    {
-     "id": "recorded-c66de4615d27bcde434de80bb77e44f9",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "C",
-     "answer": "Bohloko bja oesophagitis bo dulela go ba bo sa felego",
-     "options": {
-      "A": "Bohloko bja sešo sa ka mpeng gantši bo itemogelwa ka hypogastrium",
-      "B": "Bohloko bja bolwetši bja mala a go tenega gantši bo lefelong le itšego gabotse",
-      "C": "Bohloko bja oesophagitis bo dulela go ba bo sa felego",
-      "D": "Bohloko ba pancreatitis bo atisa ho foka"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-e976aa64c4a5773895ee9665dfe1da71",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "D",
-     "answer": "Boima bjo bo sa tsebjego bo hlolwa ke go rwala mantle a mala a magolo",
-     "options": {
-      "A": "Boima bja pulsatile bo dula bo bakwa ke aneurysm ya aortic",
-      "B": "Dipshio tše di godilego di a lerootho ge di letša",
-      "C": "Boima bjo bogolo bjo bo tšwelelago ka ntle ga pelvis bjo bo nyamelelago ka morago ga go tsenywa ga catheter ya urethral bo hlolwa ke cyst ya mae a dikgogo",
-      "D": "Boima bjo bo sa tsebjego bo hlolwa ke go rwala mantle a mala a magolo"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Ke efe ya tše di latelago yeo e lego therešo?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Dihlare-tagi di ka akaretšwa go baka la gout",
-    "Letheba la sefofu leo le godišitšwego le ka direga ka baka la papilloedema"
-   ],
-   "rows": [
-    {
-     "id": "recorded-da7c39cc424e0602591cae5bf69e1e8e",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "A",
-     "answer": "Dihlare-tagi di ka akaretšwa go baka la gout",
-     "options": {
-      "A": "Dihlare-tagi di ka akaretšwa go baka la gout",
-      "B": "Histori ya letšhollo ga e maleba",
-      "C": "Bothata bja go tsoga setulong ke tlhahlobo ya ramatiki ya polymyalgic",
-      "D": "Thatafalo ya metsotso e 5 nakong e šišinyago arthropathy"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-f2d5329a4c443ff90e3d196e5485ed9f",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "C",
-     "answer": "Letheba la sefofu leo le godišitšwego le ka direga ka baka la papilloedema",
-     "options": {
-      "A": "Lebadi la optic chiasma le lebiša go homonymous hemianopia",
-      "B": "Ditutuetšo go tšwa go retina di tloga leihlo ka mahlasedi a optic",
-      "C": "Letheba la sefofu leo le godišitšwego le ka direga ka baka la papilloedema",
-      "D": "Tlhahlobo ya tšhemo ya pono e dira mmapa wa pono ya bogareng ya molwetši"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Ke polelo efe mo go tse di latelang e e seng boammaaruri?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Go jewa okosejene mo tikologong ya TCA.",
-    "Koketsego ya letlalo la mesifa ga e simolole go fitlhela bobotlana jwa metsotswana e le 5 ya kgogedi ya mesifa e e kgaotsang."
-   ],
-   "rows": [
-    {
-     "id": "recorded-e696d9752a9ddc6b0386dbbe29fe0700",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "D",
-     "answer": "Go jewa okosejene mo tikologong ya TCA.",
-     "options": {
-      "A": "Phosphofructokinase ke kelo e e lekanyetsang enzyme mo glycolysis.",
-      "B": "Tiro ya phosphorylase e kwa godingwana ka difaeba tsa Type II go feta ka difaeba tsa Type I.",
-      "C": "Thapiso ya go itshoka e oketsa selekanyo sa dienzyme tsa ditikologo tsa TCA mo mesifeng.",
-      "D": "Go jewa okosejene mo tikologong ya TCA."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=tn,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-f8408e10b39e4619c0d019ba6e3c707a",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "B",
-     "answer": "Koketsego ya letlalo la mesifa ga e simolole go fitlhela bobotlana jwa metsotswana e le 5 ya kgogedi ya mesifa e e kgaotsang.",
-     "options": {
-      "A": "Ammonia e tlhagisiwa gangwe le gape fa motho a itshidila mmele ka maatla a a kwa godimo.",
-      "B": "Koketsego ya letlalo la mesifa ga e simolole go fitlhela bobotlana jwa metsotswana e le 5 ya kgogedi ya mesifa e e kgaotsang.",
-      "C": "Go fokotsega ga mesifa a phosphocreatinelt go simolola mo metsotswaneng ya ntlha ya go itshidila mmele ka maatla a a kwa godimo.",
-      "D": "Go na le palo e e oketsegang ya go tshologa gangwe le gape seelo sa go kokoana ga lactate mo go fokotsegeng ga mesifa."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=tn,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Kedụ nke bụ ụgha n'ihe ndị a e kwuru n'okpuru ebe a?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "A na-eji oxygen eme ihe na okirikiri TCA.",
-    "Mkpokọta lactat akwara ike anaghị amalite ruo opekata mpe sekọnd 5 eji nwe nkwụsị and malite ugboro ugboro na mkpakọ nke akwara ike."
-   ],
-   "rows": [
-    {
-     "id": "recorded-611c62307dc9250ff3e27817d9ef1dca",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "D",
-     "answer": "A na-eji oxygen eme ihe na okirikiri TCA.",
-     "options": {
-      "A": "Phosphofructokinase bụ mmiri ọgwụ ahụ nke na-egbochi otu glukos sị emedasi ngwa ngwa n'ime ahụ.",
-      "B": "Ọrụ phosphorylase ka dị elu na eriri ụdị II karịa na eriri ụdị I.",
-      "C": "Ọzụzụ ntachi obi na-abawanye ọnụ ọgụgụ nke mmiri ọgwụ ahụ nke okirikiri TCA dị n'ime akwara ike.",
-      "D": "A na-eji oxygen eme ihe na okirikiri TCA."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-cc568d71f97750bb3ee0f7ae869e2e26",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "B",
-     "answer": "Mkpokọta lactat akwara ike anaghị amalite ruo opekata mpe sekọnd 5 eji nwe nkwụsị and malite ugboro ugboro na mkpakọ nke akwara ike.",
-     "options": {
-      "A": "A na-emepụta Amonia na mmegarị ahụ siri ike emere ugboro ugboro.",
-      "B": "Mkpokọta lactat akwara ike anaghị amalite ruo opekata mpe sekọnd 5 eji nwe nkwụsị and malite ugboro ugboro na mkpakọ nke akwara ike.",
-      "C": "Mbelata nke phosphocreatine akwara ike na-amalite na sekọnd ole na ole mbụ eji nwe mmegarị ahụ siri ike.",
-      "D": "Site na ọnụ ọgụgụ na-arịwanye elu nke ịgba ọsọ ugboro ugboro, ọnụọgụ nke mkpokọta lactat n'akwara ike na-ebelata."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Nin kumasen ninnu na, jumɛn ye nkalon ye?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Farikolo laktati dalajɛli tɛ daminɛ fo ni sekɔndi 5 ni kɔ farikolojidɛsɛ bɛ kɛ tuma ni tuma.",
-    "Oksizɛni bɛ dun TCA sɛgɛsɛgɛli la."
-   ],
-   "rows": [
-    {
-     "id": "recorded-80579bdfa43cfb660ccbe1c0083ce0b6",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "D",
-     "answer": "Oksizɛni bɛ dun TCA sɛgɛsɛgɛli la.",
-     "options": {
-      "A": "Fosfofruktɔkinazi ye hakɛ dantigɛlan ye glycolyse la.",
-      "B": "Phosphorylase activity is higher in Type II fibres than in Type I fibres.",
-      "C": "Muɲuli dege bɛ dɔ fara TCA cycle enzymes hakɛ kan farikolo la.",
-      "D": "Oksizɛni bɛ dun TCA sɛgɛsɛgɛli la."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=bm,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-e7f24b128a69791d2bbe1fae2c6b0038",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "B",
-     "answer": "Farikolo laktati dalajɛli tɛ daminɛ fo ni sekɔndi 5 ni kɔ farikolojidɛsɛ bɛ kɛ tuma ni tuma.",
-     "options": {
-      "A": "Amoniyɔmu bɛ sɔrɔ farikoloɲɛnajɛ fangama segin-segin na.",
-      "B": "Farikolo laktati dalajɛli tɛ daminɛ fo ni sekɔndi 5 ni kɔ farikolojidɛsɛ bɛ kɛ tuma ni tuma.",
-      "C": "Farikolo fosifokɛrɛyatini dɔgɔyali bɛ daminɛ farikoloɲɛnajɛ fangama segin fɔlɔw la.",
-      "D": "Ni boli segin-segin hakɛ cayara, laktati dalajɛli hakɛ bɛ dɔgɔya farikolo la."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=bm,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Ninnu la jumɛn ye tiɲɛ ye sɔgɔsɔgɔninjɛ la?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Jolidɛsɛ ye fɛn ye min bɛ sɔrɔ tuma caman na",
-    "Nail pitting bɛ se ka taamasiɲɛ di bana sɛgɛsɛgɛli ma"
-   ],
-   "rows": [
-    {
-     "id": "recorded-686c917421b030d4c10828aa9b13794b",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "D",
-     "answer": "Nail pitting bɛ se ka taamasiɲɛ di bana sɛgɛsɛgɛli ma",
-     "options": {
-      "A": "Ni sɔgɔsɔgɔninjɛ taamasiɲɛw tɛ yen, o bɛ bana sɛgɛsɛgɛli bɔ a la",
-      "B": "Sɛgɛsɛgɛli bɛ se ka tiɲɛ ni joli taamasiɲɛ ye",
-      "C": "Tophi bɛ se ka ye tuma dɔw la kolotugudaw kan minnu bananen don",
-      "D": "Nail pitting bɛ se ka taamasiɲɛ di bana sɛgɛsɛgɛli ma"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=bm,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-e3c3e59c8a36cce5852593e761a0d200",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "C",
-     "answer": "Jolidɛsɛ ye fɛn ye min bɛ sɔrɔ tuma caman na",
-     "options": {
-      "A": "Rheumatoid factor bɛ sɔrɔ sɔgɔsɔgɔninjɛ banabagatɔ 25% la",
-      "B": "O ye oligoarthropathie misali ye",
-      "C": "Jolidɛsɛ ye fɛn ye min bɛ sɔrɔ tuma caman na",
-      "D": "Heberden ka nodes ye fɛn dɔ ye"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=bm,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Niño que lava vehículos en vía pública, presenta lesiones en piel de extremidades inferiores algunas costrosas, \nengrosadas de color marrón rodeada de eritema; algunas lesiones han evolucionado a necróticas con úlceras \nprofundas en sacabocado. ¿Cuál es el diagnóstico más probable?",
-   "benchmarks": [
-    "PeruMedQA"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Atresia tricuspídea",
-    "Ectima"
-   ],
-   "rows": [
-    {
-     "id": "recorded-66cbd0f4fadb0318c2985ecca6646431",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "D",
-     "answer": "Ectima",
-     "options": {
-      "A": "Impétigo ampollar",
-      "B": "Forunculosis",
-      "C": "Escabiosis infectada",
-      "D": "Ectima",
-      "E": "Traumatismo cutáneo"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-cd3e0ae8463d5cf0f1ee420188b452c0",
-     "benchmark": "PeruMedQA",
-     "families": [
-      "PeruMedQA"
-     ],
-     "key": "D",
-     "answer": "Atresia tricuspídea",
-     "options": {
-      "A": "Atresia pulmonar",
-      "B": "Atrio ventricular común",
-      "C": "Tetralogía de Fallot extrema",
-      "D": "Atresia tricuspídea",
-      "E": "Transposición de grandes vasos"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Which of the following statements is not true?",
-   "benchmarks": [
-    "MMLU-Pro Health"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Lack of docosahexaenoic acid in vegans causes visual and cognitive impairment",
-    "Vegan diets are likely to be deficient in protein"
-   ],
-   "rows": [
-    {
-     "id": "recorded-0d03d522a3b16cccf3d4a504d1e520df",
-     "benchmark": "MMLU-Pro Health",
-     "families": [
-      "MMLU-Pro Health"
-     ],
-     "key": "F",
-     "answer": "Vegan diets are likely to be deficient in protein",
-     "options": {
-      "A": "Quinoa is deficient in methionine",
-      "B": "Meat products are deficient in all essential amino acids",
-      "C": "Nuts and seeds are deficient in lysine",
-      "D": "Legumes are deficient in methionine",
-      "E": "Animal products are the only source of complete protein",
-      "F": "Vegan diets are likely to be deficient in protein",
-      "G": "Dairy products are rich source of tryptophan",
-      "H": "Legumes are rich in all essential amino acids",
-      "I": "Fruits are a rich source of protein",
-      "J": "Cereals are deficient in lysine"
-     },
-     "n_options": 10,
-     "source_url": "https://raw.githubusercontent.com/TIGER-AI-Lab/MMLU-Pro/f418b116db00b065c2aea046518d8fcf74d39872/eval_results/model_outputs_Meta-Llama-3-70B-Instruct_5shots.zip",
-     "license_url": "https://huggingface.co/api/datasets/TIGER-Lab/MMLU-Pro/revision/b189ec765aa7ed75c8acfea42df31fdae71f97be",
-     "scorer": "Recorded choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-0f2bf3511f8dd7730030de7fdc7fabe2",
-     "benchmark": "MMLU-Pro Health",
-     "families": [
-      "MMLU-Pro Health"
-     ],
-     "key": "C",
-     "answer": "Vegan diets are likely to be deficient in protein",
-     "options": {
-      "A": "Nuts and seeds are deficient in lysine",
-      "B": "Legumes are deficient in methionine",
-      "C": "Vegan diets are likely to be deficient in protein",
-      "D": "Dairy products are rich source of tryptophan",
-      "E": "Cereals are deficient in lysine"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/output/run-0/mmlu-pro/DeepSeek-R1-mmlu-pro-test-zero_shot.json",
-     "license_url": "https://huggingface.co/api/datasets/TIGER-Lab/MMLU-Pro/revision/b189ec765aa7ed75c8acfea42df31fdae71f97be",
-     "scorer": "Choice accuracy / Recorded choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-c16ff8cbb503e7f33fb2c103f574870d",
-     "benchmark": "MMLU-Pro Health",
-     "families": [
-      "MMLU-Pro Health"
-     ],
-     "key": "E",
-     "answer": "Lack of docosahexaenoic acid in vegans causes visual and cognitive impairment",
-     "options": {
-      "A": "Humans cannot convert any fatty acids into docosahexaenoic acid",
-      "B": "Flaxseeds are a rich source of docosahexaenoic acid",
-      "C": "Docosahexaenoic acid levels are consistently higher in vegans than in omnivores",
-      "D": "Vegan diets provide an abundance of docosahexaenoic acid naturally",
-      "E": "Lack of docosahexaenoic acid in vegans causes visual and cognitive impairment",
-      "F": "Docosahexaenoic acid is only found in animal-based foods",
-      "G": "Docosahexaenoic acid can be synthesised from linolenic acid in vegans",
-      "H": "All vegans require docosahexaenoic acid supplements to remain healthy",
-      "I": "Microalgae can be used to synthesise docosahexaenoic acid",
-      "J": "Docosahexaenoic acid is absent from vegan diets"
-     },
-     "n_options": 10,
-     "source_url": "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/output/run-0/mmlu-pro/DeepSeek-R1-mmlu-pro-test-zero_shot.json",
-     "license_url": "https://huggingface.co/api/datasets/TIGER-Lab/MMLU-Pro/revision/b189ec765aa7ed75c8acfea42df31fdae71f97be",
-     "scorer": "Choice accuracy / Recorded choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-d3ffe8a316f4d667dea81f962444d06b",
-     "benchmark": "MMLU-Pro Health",
-     "families": [
-      "MMLU-Pro Health"
-     ],
-     "key": "A",
-     "answer": "Vegan diets are likely to be deficient in protein",
-     "options": {
-      "A": "Vegan diets are likely to be deficient in protein",
-      "B": "Cereals are deficient in lysine",
-      "C": "Legumes are deficient in methionine",
-      "D": "Dairy products are rich source of tryptophan"
-     },
-     "n_options": 4,
-     "source_url": "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/output/run-0/mmlu-pro/DeepSeek-R1-mmlu-pro-test-zero_shot.json",
-     "license_url": "https://huggingface.co/api/datasets/TIGER-Lab/MMLU-Pro/revision/b189ec765aa7ed75c8acfea42df31fdae71f97be",
-     "scorer": "Choice accuracy / Recorded choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "Which one of the following groups of patients should be assessed using an Early Warning Score (EWS)?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "Any patient who is acutely unwell pre-operatively or post-operatively and those who have undergone major surgery.",
-    "Molwetši le ge e le ofe yo a sa phelego gabotse pele ga go buiwa goba ka morago ga go buiwa le bao ba ilego ba buiwa mo gogolo."
-   ],
-   "rows": [
-    {
-     "id": "mmlu-clinical-knowledge-47ca7e46daebe733",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU medical"
-     ],
-     "key": "D",
-     "answer": "Any patient who is acutely unwell pre-operatively or post-operatively and those who have undergone major surgery.",
-     "options": {
-      "A": "Only patients over 60 years of age.",
-      "B": "Only patients admitted to the Emergency Department.",
-      "C": "Only patients who have been on an Intensive care/High dependency unit.",
-      "D": "Any patient who is acutely unwell pre-operatively or post-operatively and those who have undergone major surgery."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu/benchmark_output/runs/v1.13.0/mmlu:subject=clinical_knowledge,method=multiple_choice_joint,model=deepseek-ai_deepseek-v3,eval_split=test,groups=mmlu_clinical_knowledge/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Choice accuracy / Native exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-eeaf8e58a6907b637459d1469b23d4a2",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "D",
-     "answer": "Molwetši le ge e le ofe yo a sa phelego gabotse pele ga go buiwa goba ka morago ga go buiwa le bao ba ilego ba buiwa mo gogolo.",
-     "options": {
-      "A": "Ke balwetši feela ba nywaga ya ka godimo ga e 60.",
-      "B": "Ke balwetši feela bao ba amogetšwego Lefapheng la Tšhoganetšo.",
-      "C": "Ke balwetši fela bao ba bilego yuniting ya tlhokomelo ye e tseneletšego/go ithekga kudu.",
-      "D": "Molwetši le ge e le ofe yo a sa phelego gabotse pele ga go buiwa goba ka morago ga go buiwa le bao ba ilego ba buiwa mo gogolo."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "no_option_in_common",
-   "stem": "ከዚህ በታች ከተዘረዘሩት ዓርፍተ ነገሮች ውስጥ ሐሰት የሆነው የትኛው ነው?",
-   "benchmarks": [
-    "MMLU clinical knowledge"
-   ],
-   "cross_benchmark": false,
-   "answers": [
-    "ቢያንስ 5 ሰከንድ የሚቆራረጥ የጡንቻ መኮማተር እስኪፈጠር ድረስ በጡንቻ ውስጥ ላክቴት መከማቸት አይጀምርም።",
-    "ኦክስጅን በ TCA ዑደት ውስጥ ጥቅም ላይ ይውላል።"
-   ],
-   "rows": [
-    {
-     "id": "recorded-21dfd267ba65a7e9ebcaf3c9240e2f73",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "B",
-     "answer": "ቢያንስ 5 ሰከንድ የሚቆራረጥ የጡንቻ መኮማተር እስኪፈጠር ድረስ በጡንቻ ውስጥ ላክቴት መከማቸት አይጀምርም።",
-     "options": {
-      "A": "አሞኒያ (Ammonia ) የሚፈጠረው ተደጋጋሚ ከፍተኛ ጥንካሬ ባለው የአካል ብቃት እንቅስቃሴ ውስጥ ላይ ነው።",
-      "B": "ቢያንስ 5 ሰከንድ የሚቆራረጥ የጡንቻ መኮማተር እስኪፈጠር ድረስ በጡንቻ ውስጥ ላክቴት መከማቸት አይጀምርም።",
-      "C": "የጡንቻ phosphocreatine መሟጠጥ የሚጀምረው በከፍተኛ ጥንካሬ የሚደረግ የአካል ብቃት እንቅስቃሴ የመጀመሪያዎቹ ሰከንዶች ውስጥ ነው።",
-      "D": "ተደጋጋሚ የsprint ዎች ቁጥር እየጨመሩ ሲሄዱ በጡንቻዎች ውስጥ የላክቴት መከማቸት ፍጥነት ይቀንሳል።"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=am,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-243674520cc32390aa30b835a6d09a17",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge",
-      "MMLU college medicine"
-     ],
-     "key": "D",
-     "answer": "ኦክስጅን በ TCA ዑደት ውስጥ ጥቅም ላይ ይውላል።",
-     "options": {
-      "A": "Phosphofructokinase በ glycolysis ውስጥ ያለውን ፍጥነት ገዳቢ ኢንዛይም (rate limiting enzyme) ነው።",
-      "B": "የ Phosphorylase ድርጊት ከዓይነት I ፋይበር ይልቅ ዓይነት II ፋይበር ውስጥ ከፍ ያለ ነው።",
-      "C": "የጽናት ስልጠና በጡንቻዎች ውስጥ የ TCA ዑደት ኢንዛይሞችን መጠን ይጨምራል።",
-      "D": "ኦክስጅን በ TCA ዑደት ውስጥ ጥቅም ላይ ይውላል።"
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=am,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
   {
    "cause": "option_set_changed_between_releases",
    "stem": "A 16-year-old high school student, whose prenatal course you have managed, delivers a 3256-g (7-lb 3-oz) baby girl during the night with the assistance of your associate. On morning rounds you note that the delivery records report that she had mildly elevated blood pressure during labor and sustained an estimated third-stage blood loss of 500 mL. Today blood pressure is 132/84 mm Hg, she is afebrile, and deep tendon reflexes are normal. The uterine fundus is firm and at the level of the umbilicus, and her perineum is slightly edematous. Hematocrit is 33%. She is cuddling her infant and normal bonding seems to be occurring. Which of the following is the most important next step in management?",
@@ -5341,68 +2805,6 @@
   },
   {
    "cause": "option_set_changed_between_releases",
-   "stem": "Which of the following is not a feature of infective endocarditis.",
-   "benchmarks": [
-    "AfriMed-QA (MCQ)",
-    "MedMCQA"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "Aschoff nodules.",
-    "Spider naevi"
-   ],
-   "rows": [
-    {
-     "id": "medmcqa-ae16be3a6e409f89",
-     "benchmark": "MedMCQA",
-     "families": [
-      "MedMCQA"
-     ],
-     "key": "C",
-     "answer": "Aschoff nodules.",
-     "options": {
-      "A": "Roth spot.",
-      "B": "Osler's nodes.",
-      "C": "Aschoff nodules.",
-      "D": "Positive blood culture."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/medhelm/benchmark_output/runs/v4.0.0/med_mcqa:model=anthropic_claude-3-5-sonnet-20241022,model_deployment=stanfordhealthcare_claude-3-5-sonnet-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
-     "scorer": "Choice accuracy / exact_match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-6046c1c33212478f2c36a6da2a375e0f",
-     "benchmark": "AfriMed-QA (MCQ)",
-     "families": [
-      "AfriMed-QA (MCQ)"
-     ],
-     "key": "B",
-     "answer": "Spider naevi",
-     "options": {
-      "A": "Osler’s nodes",
-      "B": "Spider naevi",
-      "C": "Splenomegaly",
-      "D": "Micoscopic haematuria",
-      "E": "Finger clubbing"
-     },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/intron-innovation/AfriMed-QA/9bb0ffc03ef41a0568c3f47223a23997922afb52/results/Meta-Llama-3.1-8B-Instruct/Meta-Llama-3.1-8B-Instruct_mcq_base-prompt__no_exp_0-shot_score_0.61892_3910.csv",
-     "license_url": "https://raw.githubusercontent.com/intron-innovation/AfriMed-QA/6351ffbc421cf721856177ed906632ad4bb3a16b/LICENSE",
-     "scorer": "Recorded choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "option_set_changed_between_releases",
    "stem": "28. About Kawasaki disease, which of the following is true?",
    "benchmarks": [
     "AfriMed-QA (MCQ)"
@@ -5455,128 +2857,6 @@
      "source_url": "https://raw.githubusercontent.com/intron-innovation/AfriMed-QA/9bb0ffc03ef41a0568c3f47223a23997922afb52/results/Meta-Llama-3.1-8B-Instruct/Meta-Llama-3.1-8B-Instruct_mcq_base-prompt__no_exp_0-shot_score_0.61892_3910.csv",
      "license_url": "https://raw.githubusercontent.com/intron-innovation/AfriMed-QA/6351ffbc421cf721856177ed906632ad4bb3a16b/LICENSE",
      "scorer": "Recorded choice accuracy",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "needs_a_source",
-   "stem": "A na achọta Phosphocreatine n'ime mkpụrụ ndụ akwara:",
-   "benchmarks": [
-    "MMLU clinical knowledge",
-    "MMLU college medicine"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "ihe niile dị n'ime akpụkpọ nke mkpụrụ ndụ ahụ ma e wezụga etiti ya.",
-    "saitoplasm."
-   ],
-   "rows": [
-    {
-     "id": "recorded-5e5c38c5403da4cf314b70c52e035b24",
-     "benchmark": "MMLU college medicine",
-     "families": [
-      "MMLU college medicine"
-     ],
-     "key": "D",
-     "answer": "ihe niile dị n'ime akpụkpọ nke mkpụrụ ndụ ahụ ma e wezụga etiti ya.",
-     "options": {
-      "A": "mitochondria.",
-      "B": "ngalaba niile dị n'okpuru sel.",
-      "C": "Mkpụrụ ndụ nke akwara ike.",
-      "D": "ihe niile dị n'ime akpụkpọ nke mkpụrụ ndụ ahụ ma e wezụga etiti ya."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=college_medicine,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-adf1aae9a406c529e4d51ad33770975c",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "D",
-     "answer": "saitoplasm.",
-     "options": {
-      "A": "mitochondria.",
-      "B": "ngalaba niile dị n'okpuru sel.",
-      "C": "ihe mgbochi sarcolemma",
-      "D": "saitoplasm."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=ig,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    }
-   ]
-  },
-  {
-   "cause": "needs_a_source",
-   "stem": "Reticulum ya sarcoplasmic ka diseleng tša mešifa e šoma bjalo ka:",
-   "benchmarks": [
-    "MMLU clinical knowledge",
-    "MMLU college medicine"
-   ],
-   "cross_benchmark": true,
-   "answers": [
-    "Go bea di-ion tša khalsiamo.",
-    "lebenkele la di-ion tša khalsiamo."
-   ],
-   "rows": [
-    {
-     "id": "recorded-8c88bd6f66a368ab4018991142b751f3",
-     "benchmark": "MMLU college medicine",
-     "families": [
-      "MMLU college medicine"
-     ],
-     "key": "D",
-     "answer": "Go bea di-ion tša khalsiamo.",
-     "options": {
-      "A": "go bea diensaeme tšhilong ya dijo.",
-      "B": "go bea  di-ion tša sodium.",
-      "C": "go bea lipid.",
-      "D": "Go bea di-ion tša khalsiamo."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=college_medicine,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
-     "reference": "benchmark answer key",
-     "evidence": "item_level_results",
-     "format": "multiple choice",
-     "setting": "examination"
-    },
-    {
-     "id": "recorded-e409b8804ded9031321ca9db5ff5b8e2",
-     "benchmark": "MMLU clinical knowledge",
-     "families": [
-      "MMLU clinical knowledge"
-     ],
-     "key": "D",
-     "answer": "lebenkele la di-ion tša khalsiamo.",
-     "options": {
-      "A": "go bea diensaeme tshilong ya dijo.",
-      "B": "lebenkele la di-ion tša sodium.",
-      "C": "go bea lipid.",
-      "D": "lebenkele la di-ion tša khalsiamo."
-     },
-     "n_options": 4,
-     "source_url": "https://storage.googleapis.com/crfm-helm-public/mmlu-winogrande-afr/benchmark_output/runs/v1.1.0/mmlu_clinical_afr:subject=clinical_knowledge,lang=nso,method=multiple_choice_joint,model=anthropic_claude-3-5-haiku-20241022/instances.json",
-     "license_url": "https://huggingface.co/api/datasets/cais/mmlu/revision/c30699e8356da336a370243923dbaf21066bb9fe",
-     "scorer": "Exact match",
      "reference": "benchmark answer key",
      "evidence": "item_level_results",
      "format": "multiple choice",
@@ -5705,37 +2985,98 @@
      "setting": "examination"
     }
    ]
-  },
+  }
+ ],
+ "set_aside": [
   {
-   "cause": "needs_a_source",
-   "stem": "¿Cuál es la sutura mayormente afectada en la craneosinostosis?",
+   "cause": "wording_variant",
+   "stem": "Cleaning of base metal alloy is done by:",
    "benchmarks": [
-    "PeruMedQA"
+    "MedMCQA"
    ],
    "cross_benchmark": false,
    "answers": [
-    "Interparietal",
-    "Sagital"
+    "Sand blasting with aluminium oxide",
+    "Sandblasting with aluminium oxide"
    ],
    "rows": [
     {
-     "id": "recorded-1db8ac047d6df793f2850eb57b979293",
-     "benchmark": "PeruMedQA",
+     "id": "medmcqa-3b33860eb91f4ef0",
+     "benchmark": "MedMCQA",
      "families": [
-      "PeruMedQA"
+      "MedMCQA"
+     ],
+     "key": "D",
+     "answer": "Sandblasting with aluminium oxide",
+     "options": {
+      "A": "Warm HCl",
+      "B": "Cold HF",
+      "C": "Cold H2SO4",
+      "D": "Sandblasting with aluminium oxide"
+     },
+     "n_options": 4,
+     "source_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
+     "license_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
+     "scorer": "accuracy",
+     "reference": "benchmark answer key",
+     "evidence": "answer_key_available_not_scored",
+     "format": "multiple choice",
+     "setting": "examination"
+    },
+    {
+     "id": "medmcqa-e7533655a68eeeb2",
+     "benchmark": "MedMCQA",
+     "families": [
+      "MedMCQA"
+     ],
+     "key": "D",
+     "answer": "Sand blasting with aluminium oxide",
+     "options": {
+      "A": "Warm HCl",
+      "B": "Cold HF",
+      "C": "Cold H2 So4",
+      "D": "Sand blasting with aluminium oxide"
+     },
+     "n_options": 4,
+     "source_url": "https://storage.googleapis.com/crfm-helm-public/medhelm/benchmark_output/runs/v4.0.0/med_mcqa:model=anthropic_claude-3-5-sonnet-20241022,model_deployment=stanfordhealthcare_claude-3-5-sonnet-20241022/instances.json",
+     "license_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
+     "scorer": "exact_match",
+     "reference": "benchmark answer key",
+     "evidence": "item_level_results",
+     "format": "multiple choice",
+     "setting": "examination"
+    }
+   ]
+  },
+  {
+   "cause": "wording_variant",
+   "stem": "Major mechanism of action of nitrates in acute attack of angina is:-",
+   "benchmarks": [
+    "MedMCQA"
+   ],
+   "cross_benchmark": false,
+   "answers": [
+    "Decrease in preload",
+    "Decreases in preload"
+   ],
+   "rows": [
+    {
+     "id": "medmcqa-c0dc1d0f9311643d",
+     "benchmark": "MedMCQA",
+     "families": [
+      "MedMCQA"
      ],
      "key": "B",
-     "answer": "Interparietal",
+     "answer": "Decreases in preload",
      "options": {
-      "A": "Pterigoidea",
-      "B": "Interparietal",
-      "C": "Astérica",
-      "D": "Coronal",
-      "E": "Ninguna de las anteriores"
+      "A": "Coronary vasodilation",
+      "B": "Decreases in preload",
+      "C": "Decreases in afterload",
+      "D": "Decreases in hea rate"
      },
-     "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
+     "n_options": 4,
+     "source_url": "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/output/run-0/medmcqa/DeepSeek-R1-medmcqa-test-zero_shot.json",
+     "license_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
      "scorer": "Choice accuracy",
      "reference": "benchmark answer key",
      "evidence": "item_level_results",
@@ -5743,24 +3084,204 @@
      "setting": "examination"
     },
     {
-     "id": "recorded-4966545b32460ce2824bc56be586c571",
-     "benchmark": "PeruMedQA",
+     "id": "medmcqa-f033b6e65ea09bb7",
+     "benchmark": "MedMCQA",
      "families": [
-      "PeruMedQA"
+      "MedMCQA"
      ],
      "key": "B",
-     "answer": "Sagital",
+     "answer": "Decrease in preload",
      "options": {
-      "A": "Coronal",
-      "B": "Sagital",
-      "C": "Metópica",
-      "D": "Lambdoidea",
-      "E": "Ninguna de las anteriores"
+      "A": "Coronary vasodilation",
+      "B": "Decrease in preload",
+      "C": "Decrease in afterload",
+      "D": "Decrease in hea rate"
+     },
+     "n_options": 4,
+     "source_url": "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/output/run-0/medmcqa/DeepSeek-R1-medmcqa-test-zero_shot.json",
+     "license_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
+     "scorer": "Choice accuracy",
+     "reference": "benchmark answer key",
+     "evidence": "item_level_results",
+     "format": "multiple choice",
+     "setting": "examination"
+    }
+   ]
+  },
+  {
+   "cause": "different_question",
+   "stem": "Which of the following is not a feature of infective endocarditis.",
+   "benchmarks": [
+    "AfriMed-QA (MCQ)",
+    "MedMCQA"
+   ],
+   "cross_benchmark": true,
+   "answers": [
+    "Aschoff nodules.",
+    "Spider naevi"
+   ],
+   "rows": [
+    {
+     "id": "medmcqa-ae16be3a6e409f89",
+     "benchmark": "MedMCQA",
+     "families": [
+      "MedMCQA"
+     ],
+     "key": "C",
+     "answer": "Aschoff nodules.",
+     "options": {
+      "A": "Roth spot.",
+      "B": "Osler's nodes.",
+      "C": "Aschoff nodules.",
+      "D": "Positive blood culture."
+     },
+     "n_options": 4,
+     "source_url": "https://storage.googleapis.com/crfm-helm-public/medhelm/benchmark_output/runs/v4.0.0/med_mcqa:model=anthropic_claude-3-5-sonnet-20241022,model_deployment=stanfordhealthcare_claude-3-5-sonnet-20241022/instances.json",
+     "license_url": "https://huggingface.co/api/datasets/openlifescienceai/medmcqa/revision/91c6572c454088bf71b679ad90aa8dffcd0d5868",
+     "scorer": "Choice accuracy / exact_match",
+     "reference": "benchmark answer key",
+     "evidence": "item_level_results",
+     "format": "multiple choice",
+     "setting": "examination"
+    },
+    {
+     "id": "recorded-6046c1c33212478f2c36a6da2a375e0f",
+     "benchmark": "AfriMed-QA (MCQ)",
+     "families": [
+      "AfriMed-QA (MCQ)"
+     ],
+     "key": "B",
+     "answer": "Spider naevi",
+     "options": {
+      "A": "Osler’s nodes",
+      "B": "Spider naevi",
+      "C": "Splenomegaly",
+      "D": "Micoscopic haematuria",
+      "E": "Finger clubbing"
      },
      "n_options": 5,
-     "source_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/22815575bf056ec4d6e019a2df7e05c432cd6256/02.LLMs%20Results/01.medgemma-4b-it/combined_exam_dataset_medgemma-4b-it.parquet",
-     "license_url": "https://raw.githubusercontent.com/rodrigo-carrillo/PeruMedQA/f4aa5c59ab03e7c9f0b7e138a2892d8dfc5139ce/LICENSE",
-     "scorer": "Choice accuracy",
+     "source_url": "https://raw.githubusercontent.com/intron-innovation/AfriMed-QA/9bb0ffc03ef41a0568c3f47223a23997922afb52/results/Meta-Llama-3.1-8B-Instruct/Meta-Llama-3.1-8B-Instruct_mcq_base-prompt__no_exp_0-shot_score_0.61892_3910.csv",
+     "license_url": "https://raw.githubusercontent.com/intron-innovation/AfriMed-QA/6351ffbc421cf721856177ed906632ad4bb3a16b/LICENSE",
+     "scorer": "Recorded choice accuracy",
+     "reference": "benchmark answer key",
+     "evidence": "item_level_results",
+     "format": "multiple choice",
+     "setting": "examination"
+    }
+   ]
+  },
+  {
+   "cause": "different_question",
+   "stem": "Which of the following statements is not true?",
+   "benchmarks": [
+    "MMLU-Pro Health"
+   ],
+   "cross_benchmark": false,
+   "answers": [
+    "Lack of docosahexaenoic acid in vegans causes visual and cognitive impairment",
+    "Vegan diets are likely to be deficient in protein"
+   ],
+   "rows": [
+    {
+     "id": "recorded-0d03d522a3b16cccf3d4a504d1e520df",
+     "benchmark": "MMLU-Pro Health",
+     "families": [
+      "MMLU-Pro Health"
+     ],
+     "key": "F",
+     "answer": "Vegan diets are likely to be deficient in protein",
+     "options": {
+      "A": "Quinoa is deficient in methionine",
+      "B": "Meat products are deficient in all essential amino acids",
+      "C": "Nuts and seeds are deficient in lysine",
+      "D": "Legumes are deficient in methionine",
+      "E": "Animal products are the only source of complete protein",
+      "F": "Vegan diets are likely to be deficient in protein",
+      "G": "Dairy products are rich source of tryptophan",
+      "H": "Legumes are rich in all essential amino acids",
+      "I": "Fruits are a rich source of protein",
+      "J": "Cereals are deficient in lysine"
+     },
+     "n_options": 10,
+     "source_url": "https://raw.githubusercontent.com/TIGER-AI-Lab/MMLU-Pro/f418b116db00b065c2aea046518d8fcf74d39872/eval_results/model_outputs_Meta-Llama-3-70B-Instruct_5shots.zip",
+     "license_url": "https://huggingface.co/api/datasets/TIGER-Lab/MMLU-Pro/revision/b189ec765aa7ed75c8acfea42df31fdae71f97be",
+     "scorer": "Recorded choice accuracy",
+     "reference": "benchmark answer key",
+     "evidence": "item_level_results",
+     "format": "multiple choice",
+     "setting": "examination"
+    },
+    {
+     "id": "recorded-0f2bf3511f8dd7730030de7fdc7fabe2",
+     "benchmark": "MMLU-Pro Health",
+     "families": [
+      "MMLU-Pro Health"
+     ],
+     "key": "C",
+     "answer": "Vegan diets are likely to be deficient in protein",
+     "options": {
+      "A": "Nuts and seeds are deficient in lysine",
+      "B": "Legumes are deficient in methionine",
+      "C": "Vegan diets are likely to be deficient in protein",
+      "D": "Dairy products are rich source of tryptophan",
+      "E": "Cereals are deficient in lysine"
+     },
+     "n_options": 5,
+     "source_url": "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/output/run-0/mmlu-pro/DeepSeek-R1-mmlu-pro-test-zero_shot.json",
+     "license_url": "https://huggingface.co/api/datasets/TIGER-Lab/MMLU-Pro/revision/b189ec765aa7ed75c8acfea42df31fdae71f97be",
+     "scorer": "Choice accuracy / Recorded choice accuracy",
+     "reference": "benchmark answer key",
+     "evidence": "item_level_results",
+     "format": "multiple choice",
+     "setting": "examination"
+    },
+    {
+     "id": "recorded-c16ff8cbb503e7f33fb2c103f574870d",
+     "benchmark": "MMLU-Pro Health",
+     "families": [
+      "MMLU-Pro Health"
+     ],
+     "key": "E",
+     "answer": "Lack of docosahexaenoic acid in vegans causes visual and cognitive impairment",
+     "options": {
+      "A": "Humans cannot convert any fatty acids into docosahexaenoic acid",
+      "B": "Flaxseeds are a rich source of docosahexaenoic acid",
+      "C": "Docosahexaenoic acid levels are consistently higher in vegans than in omnivores",
+      "D": "Vegan diets provide an abundance of docosahexaenoic acid naturally",
+      "E": "Lack of docosahexaenoic acid in vegans causes visual and cognitive impairment",
+      "F": "Docosahexaenoic acid is only found in animal-based foods",
+      "G": "Docosahexaenoic acid can be synthesised from linolenic acid in vegans",
+      "H": "All vegans require docosahexaenoic acid supplements to remain healthy",
+      "I": "Microalgae can be used to synthesise docosahexaenoic acid",
+      "J": "Docosahexaenoic acid is absent from vegan diets"
+     },
+     "n_options": 10,
+     "source_url": "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/output/run-0/mmlu-pro/DeepSeek-R1-mmlu-pro-test-zero_shot.json",
+     "license_url": "https://huggingface.co/api/datasets/TIGER-Lab/MMLU-Pro/revision/b189ec765aa7ed75c8acfea42df31fdae71f97be",
+     "scorer": "Choice accuracy / Recorded choice accuracy",
+     "reference": "benchmark answer key",
+     "evidence": "item_level_results",
+     "format": "multiple choice",
+     "setting": "examination"
+    },
+    {
+     "id": "recorded-d3ffe8a316f4d667dea81f962444d06b",
+     "benchmark": "MMLU-Pro Health",
+     "families": [
+      "MMLU-Pro Health"
+     ],
+     "key": "A",
+     "answer": "Vegan diets are likely to be deficient in protein",
+     "options": {
+      "A": "Vegan diets are likely to be deficient in protein",
+      "B": "Cereals are deficient in lysine",
+      "C": "Legumes are deficient in methionine",
+      "D": "Dairy products are rich source of tryptophan"
+     },
+     "n_options": 4,
+     "source_url": "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/output/run-0/mmlu-pro/DeepSeek-R1-mmlu-pro-test-zero_shot.json",
+     "license_url": "https://huggingface.co/api/datasets/TIGER-Lab/MMLU-Pro/revision/b189ec765aa7ed75c8acfea42df31fdae71f97be",
+     "scorer": "Choice accuracy / Recorded choice accuracy",
      "reference": "benchmark answer key",
      "evidence": "item_level_results",
      "format": "multiple choice",

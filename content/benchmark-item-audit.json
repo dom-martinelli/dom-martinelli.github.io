@@ -74,14 +74,14 @@
  ],
  "items": [
   "a live monitor that re-reads the published benchmarks on Hugging Face every morning and lists what is broken, with the rows it read stated for every split: [tools/benchmark-monitor.html](../tools/benchmark-monitor.html)",
-  "a reconciliation page across every benchmark in the disease index, 51 of them: the questions that appear in more than one place carrying more than one answer, each with its copies, their keys, their source files, and the cause of the discrepancy rather than a verdict on which answer is right: [tools/benchmark-reconciliation.html](../tools/benchmark-reconciliation.html)",
+  "a reconciliation page across the 20 English question sets in the disease index: 17 questions that appear in more than one place carrying more than one answer, each with its copies, their keys, their source files, and the cause of the discrepancy rather than a verdict on which answer is right: [tools/benchmark-reconciliation.html](../tools/benchmark-reconciliation.html)",
   "nine checks in `qa/dataset_checks.py`, each with its own controls, plus a report that joins them against the scored items",
   "committed baselines for six question sets, so a change upstream fails a test",
   "a test suite on this website: 227 checks over the content files and the generated html, and 203 browser tests on Chrome and mobile Safari, both running on every push. The first run found three bugs that were live: two project links resolving to a path that did not exist, and a page rendering one bullet per character because a field was written as text where a list belonged.",
   "a one-page test plan, including what is deliberately not tested and why"
  ],
  "not_shown": [
-  "judging a discrepancy means reading the question, so every case on the reconciliation page appears with both copies and all their options. The disease index only carries benchmarks whose licence permits the question text to be shown; the nine it excludes are listed with the reason, and none of their text appears here.",
+  "judging a discrepancy means reading the question, so every case on the reconciliation page appears with both copies and all their options. The disease index only carries benchmarks whose licence permits the question text to be shown; the 40 it leaves out are listed with the reason, and none of their text appears here.",
   "no label on the reconciliation page has been validated by a clinician. The index reports zero human-validated labels, so the residue that no mechanical cause explains is a reading list and not a result."
  ],
  "links": [

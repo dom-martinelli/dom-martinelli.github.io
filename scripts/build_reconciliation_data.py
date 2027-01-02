@@ -47,6 +47,23 @@ MIN_STEM_WORDS = 8
 # disagreement: a plural, a hyphen, a translation revised by one word.
 SAME_ANSWER_RATIO = 0.85
 
+# The index drops a question written in another language, but HELM's African
+# MMLU release leaves some questions in English and translates only the
+# choices, so those rows get through. Its run names carry the language.
+TRANSLATED_RUN = re.compile(r"[:,]lang=(?!en\b)")
+
+# The reason codes the index publishes, in the words of its selection rules.
+EXCLUSION_REASONS = {
+    "preprint_only": "the source paper is only a preprint",
+    "source_paper_unverified": "the source paper has not been verified by hand yet",
+    "not_english": "the questions are not in English",
+    "not_closed_ended": "the answers are free text, so there is no single key to compare",
+    "not_patient_question": "the items are not questions about a patient or clinical knowledge",
+    "needs_image": "the questions need an image",
+    "credentialed_data": "the source data needs credentialed access",
+    "text_not_licensed": "the licence does not allow the question text to be shown",
+}
+
 
 # ---------------------------------------------------------------------------
 # reading the index
@@ -159,8 +176,8 @@ CAUSES = [
         "The two answers are the same answer written twice: a plural, a hyphen, a word reordered.",
     ),
     (
-        "no_option_in_common",
-        "The copies share a question stem but offer no option in common, so they are different items that happen to open the same way.",
+        "different_question",
+        "The copies share their wording, but none of them offers another copy's answer, so they are different questions that open the same way.",
     ),
     (
         "option_set_changed_between_releases",
@@ -171,6 +188,24 @@ CAUSES = [
         "No mechanical cause accounts for it. The copies offer the same choices and name different ones, so a human or a fetched source has to settle it.",
     ),
 ]
+
+
+# Matched on wording, but not a disagreement about the answer. These are counted
+# and listed on the page so that nothing leaves the total without a reason.
+SET_ASIDE = {"translated_copy", "wording_variant", "different_question"}
+
+
+def contradicts(rows: list[dict]) -> bool:
+    """True when some copy offers another copy's answer and keys a different one.
+
+    "Which of the following is not a feature of infective endocarditis" is asked
+    by two benchmarks with two sets of choices and two correct answers. Neither
+    copy offers the other's answer, so neither key says the other is wrong.
+    """
+    sides = [
+        (norm(strip_enum(answer_text(r))), {norm(strip_enum(v)) for v in (r.get("o") or {}).values()}) for r in rows
+    ]
+    return any(a != b and b in offered for a, offered in sides for b, _ in sides)
 
 
 def classify(rows: list[dict]) -> str:
@@ -190,15 +225,27 @@ def classify(rows: list[dict]) -> str:
     if len({script_of(a) for a in raw if script_of(a)}) > 1:
         return "translated_copy"
 
-    if all(difflib.SequenceMatcher(None, answers[0], a).ratio() > SAME_ANSWER_RATIO for a in answers[1:]):
-        return "wording_variant"
+    # A copy that offers both answers treats them as two choices, however alike
+    # they look: hyperkalemia and hypokalemia are one letter pair apart.
+    if not contradicts(rows):
+        same_numbers = len({tuple(re.findall(r"\d+", a)) for a in answers}) == 1
+        if same_numbers and all(
+            difflib.SequenceMatcher(None, answers[0], a).ratio() > SAME_ANSWER_RATIO for a in answers[1:]
+        ):
+            return "wording_variant"
+        return "different_question"
 
     sets = [{norm(strip_enum(v)) for v in (r.get("o") or {}).values()} for r in rows]
-    if not set.intersection(*sets):
-        return "no_option_in_common"
     if len({len(s) for s in sets}) > 1:
         return "option_set_changed_between_releases"
     return "needs_a_source"
+
+
+def exclusion_reason(raw: object) -> str:
+    """"needs_image, preprint_only" or "text_not_licensed · detail", in words."""
+    codes, _, detail = str(raw or "").partition(" · ")
+    words = "; ".join(EXCLUSION_REASONS.get(c.strip(), c.strip()) for c in codes.split(",") if c.strip())
+    return f"{words}. {detail}" if detail else words
 
 
 def row_out(item: dict) -> dict:
@@ -238,8 +285,10 @@ def main(argv: list[str] | None = None) -> int:
     # 32 different patients. The index flags these per item, not per benchmark,
     # which matters: MedQA and MedMCQA each carry a handful of image items
     # inside sets that are otherwise textual.
-    comparable = [i for i in keyed if not i.get("img")]
-    image_held_back = len(keyed) - len(comparable)
+    textual = [i for i in keyed if not i.get("img")]
+    image_held_back = len(keyed) - len(textual)
+    comparable = [i for i in textual if not TRANSLATED_RUN.search(str(i.get("url") or ""))]
+    translated_held_back = len(textual) - len(comparable)
 
     groups: dict[str, list[dict]] = collections.defaultdict(list)
     for item in comparable:
@@ -256,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("control term 'patient' matched no stem; the matcher is broken, not the data")
 
     agree = letter_only = letter_only_optcount = 0
-    cases = []
+    cases, set_aside = [], []
     for stem, rows in repeated.items():
         letters = {r.get("k") for r in rows}
         answers = {norm(strip_enum(answer_text(r))) for r in rows}
@@ -270,7 +319,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         cause = classify(rows)
         benchmarks = sorted({r.get("s") for r in rows})
-        cases.append(
+        (set_aside if cause in SET_ASIDE else cases).append(
             {
                 "cause": cause,
                 "stem": next(r.get("q") for r in rows),
@@ -282,7 +331,8 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     order = {name: n for n, (name, _) in enumerate(CAUSES)}
-    cases.sort(key=lambda c: (order.get(c["cause"], 99), not c["cross_benchmark"], c["stem"][:80]))
+    for found in (cases, set_aside):
+        found.sort(key=lambda c: (order.get(c["cause"], 99), not c["cross_benchmark"], c["stem"][:80]))
 
     catalog = [
         {
@@ -295,7 +345,7 @@ def main(argv: list[str] | None = None) -> int:
             "access": c.get("access"),
             "license": c.get("license"),
             "source_url": c.get("source_url"),
-            "exclusion_reason": c.get("exclusion_reason") or "",
+            "exclusion_reason": exclusion_reason(c.get("exclusion_reason")),
         }
         for c in manifest.get("catalog", [])
     ]
@@ -315,6 +365,7 @@ def main(argv: list[str] | None = None) -> int:
             "items_with_key_and_options": len(keyed),
             "items_compared": len(comparable),
             "image_items_held_back": image_held_back,
+            "translated_items_held_back": translated_held_back,
             "min_stem_words": MIN_STEM_WORDS,
             "note": (
                 "Questions are grouped by an exact normalised stem. Two copies written differently are not "
@@ -328,13 +379,15 @@ def main(argv: list[str] | None = None) -> int:
             "letter_differs_same_answer": letter_only,
             "letter_differs_and_option_count_differs": letter_only_optcount,
             "answer_differs": len(cases),
+            "set_aside": len(set_aside),
         },
         "causes": [
-            {"cause": name, "explanation": why, "count": sum(1 for c in cases if c["cause"] == name)}
+            {"cause": name, "explanation": why, "count": sum(1 for c in cases + set_aside if c["cause"] == name)}
             for name, why in CAUSES
         ],
         "catalog": catalog,
         "cases": cases,
+        "set_aside": set_aside,
     }
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -343,7 +396,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  {len(keyed)} items carry both an answer key and options")
     print(f"  {len(repeated)} stems appear more than once; {agree} agree outright")
     print(f"  {letter_only} disagree on the letter alone ({letter_only_optcount} because the option count changed)")
-    print(f"  {len(cases)} disagree on the answer itself:")
+    print(f"  {len(cases)} disagree on the answer itself, {len(set_aside)} more set aside:")
     for entry in report["causes"]:
         print(f"      {entry['count']:4}  {entry['cause']}")
     print(f"wrote {args.out.relative_to(REPO)}")
